@@ -1,0 +1,475 @@
+{% extends 'ai_web_admin/base.html' %}
+
+{% block title %}Quotes - AI Web System{% endblock %}
+
+{% block extra_css %}
+<style>
+    .dashboard-layout {
+        display: grid;
+        grid-template-columns: 300px 1fr;
+        gap: 2rem;
+        align-items: start;
+    }
+    
+    .calendar-panel {
+        background: white;
+        border-radius: 12px;
+        padding: 1.5rem;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        position: sticky;
+        top: 2rem;
+    }
+    
+    .calendar-title {
+        font-size: 1.1rem;
+        font-weight: 600;
+        margin-bottom: 1.5rem;
+        color: #2d3748;
+    }
+    
+    .month-navigation {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1rem;
+    }
+    
+    .month-nav-btn {
+        background: #3b82f6;
+        color: white;
+        border: none;
+        padding: 0.5rem;
+        border-radius: 6px;
+        cursor: pointer;
+        width: 35px;
+        height: 35px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+    }
+    
+    .month-nav-btn:hover {
+        background: #2563eb;
+    }
+    
+    .current-month {
+        font-weight: 600;
+        color: #2d3748;
+    }
+    
+    .calendar-days {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 4px;
+        margin-top: 0.5rem;
+    }
+    
+    .calendar-weekday {
+        text-align: center;
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: #718096;
+        padding: 0.25rem 0;
+    }
+    
+    .calendar-day {
+        aspect-ratio: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        border-radius: 6px;
+        font-size: 0.85rem;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+    
+    .calendar-day.empty {
+        background: transparent;
+    }
+    
+    .calendar-day.has-quotes {
+        background: #e6f3ff;
+    }
+    
+    .calendar-day.has-quotes:hover {
+    .calendar-day.active { background: #3b82f6 !important; color: white; }
+    .calendar-day.active .day-number { color: white; }
+        background: #bfdbfe;
+        transform: scale(1.05);
+    }
+    
+    .day-number {
+        font-weight: 500;
+        color: #2d3748;
+    }
+    
+    
+    .calendar-stats {
+        margin-top: 1.5rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid #e2e8f0;
+    }
+    
+    .stat-item {
+        display: flex;
+        justify-content: space-between;
+        padding: 0.75rem;
+        background: #f7fafc;
+        border-radius: 6px;
+        margin-bottom: 0.5rem;
+    }
+    
+    .stat-label {
+        color: #4a5568;
+    }
+    
+    .stat-value {
+        font-weight: 600;
+        color: #3b82f6;
+    }
+    
+    .quotes-section {
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        overflow: hidden;
+    }
+    
+    .quotes-header {
+        padding: 1.5rem;
+        border-bottom: 1px solid #e2e8f0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    
+    .quotes-title {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: #2d3748;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+    
+    .quotes-count-badge {
+        background: linear-gradient(135deg, #60a5fa, #3b82f6);
+        color: white;
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        font-size: 0.85rem;
+    }
+    
+    .quotes-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+    
+    .quotes-table th {
+        background: #f7fafc;
+        padding: 1rem;
+        text-align: left;
+        font-weight: 600;
+        color: #4a5568;
+        border-bottom: 2px solid #e2e8f0;
+    }
+    
+    .quotes-table td {
+        padding: 1rem;
+        border-bottom: 1px solid #e2e8f0;
+    }
+    
+    .quotes-table tr:hover {
+        background: #f7fafc;
+    }
+    
+    .day-count {
+        background: #3b82f6;
+        color: white;
+        padding: 0.15rem 0.4rem;
+        border-radius: 10px;
+        font-size: 0.7rem;
+        font-weight: 600;
+        margin-top: 2px;
+    }
+    
+    .country-flag {
+        font-size: 1.2rem;
+        margin-right: 0.5rem;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+{% csrf_token %}
+<div class="dashboard-layout">
+    <div class="calendar-panel">
+        <div class="calendar-title">
+            <i class="fas fa-calendar"></i> Calendar
+        </div>
+        
+        <div class="month-navigation">
+            <a href="?year={{ prev_year }}&month={{ prev_month }}" class="month-nav-btn">
+                <i class="fas fa-chevron-left"></i>
+            </a>
+            <span class="current-month">{{ month_name }} {{ year }}</span>
+            <a href="?year={{ next_year }}&month={{ next_month }}" class="month-nav-btn">
+                <i class="fas fa-chevron-right"></i>
+            </a>
+        </div>
+        
+        <div class="calendar-days">
+            <div class="calendar-weekday">Mon</div>
+            <div class="calendar-weekday">Tue</div>
+            <div class="calendar-weekday">Wed</div>
+            <div class="calendar-weekday">Thu</div>
+            <div class="calendar-weekday">Fri</div>
+            <div class="calendar-weekday">Sat</div>
+            <div class="calendar-weekday">Sun</div>
+            
+            {% for week in calendar_data %}
+                {% for day_data in week %}
+                    <div class="calendar-day {% if day_data.day == 0 %}empty{% elif day_data.count > 0 %}has-quotes{% endif %}" {% if day_data.day != 0 %}data-date="{{ year }}-{{ month|stringformat:'02d' }}-{{ day_data.day|stringformat:'02d' }}"{% endif %}>
+                        {% if day_data.day != 0 %}
+                            <span class="day-number">{{ day_data.day }}</span>
+                            {% if day_data.count > 0 %}
+                                <span class="day-count">{{ day_data.count }}</span>
+                            {% endif %}
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            {% endfor %}
+        </div>
+        
+        </div>
+    
+    <div class="main-content">
+    <div class="quotes-section">
+        <div class="quotes-header">
+            <div class="quotes-title">
+                All Quotes
+                
+            </div>
+        </div>
+        
+        <table class="quotes-table">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Country</th>
+                    <th>Language</th>
+                    <th>IP</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>From</th>
+                    <th>To</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+                        <tbody>
+                {% for quote in all_quotes %}
+                <tr data-id="{{ quote.id }}" data-date="{{ quote.created_at|date:'Y-m-d' }}">
+                    <td>{{ quote.created_at|date:"m/d/Y" }}</td>
+                    <td>{{ quote.created_at|date:"H:i" }}</td>
+                    <td>
+                        {% if quote.country %}
+                            <span class="country-flag">
+                                {% if quote.country == "United States" or quote.country == "USA" %}🇺🇸
+                                {% elif quote.country == "Russia" %}🇷🇺
+                                {% elif quote.country == "Ukraine" %}🇺🇦
+                                {% elif quote.country == "Poland" %}🇵🇱
+                                {% elif quote.country == "Germany" %}🇩🇪
+                                {% elif quote.country == "France" %}🇫🇷
+                                {% elif quote.country == "United Kingdom" or quote.country == "UK" %}🇬🇧
+                                {% elif quote.country == "Canada" %}🇨🇦
+                                {% elif quote.country == "China" %}🇨🇳
+                                {% else %}🌍{% endif %}
+                            </span>
+                            {{ quote.country }}
+                        {% else %}
+                            —
+                        {% endif %}
+                    </td>
+                    <td><span style="font-family: monospace;">{{ quote.ip_address|default:"—" }}</span></td>
+                    <td>{{ quote.first_name }} {{ quote.last_name }}</td>
+                    <td>{{ quote.email }}</td>
+                    <td>{{ quote.phone_number }}</td>
+                    <td>{{ quote.get_origin_port_display }}</td>
+                    <td>{{ quote.get_destination_port_display }}</td>
+                    <td style="white-space: nowrap;">
+                        <button class="btn btn-secondary view-quote-btn" data-quote-id="{{ quote.id }}" style="padding: 0.25rem 0.5rem; font-size: 0.75rem; margin-right: 0.25rem;" title="View">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                        <button class="btn btn-danger delete-quote-btn" data-quote-id="{{ quote.id }}" style="padding: 0.25rem 0.5rem; font-size: 0.75rem;" title="Delete">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="10" style="text-align: center; padding: 2rem; color: #999;">
+                        No quotes for this month
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+        </div>
+</div>
+</div>
+
+<!-- Modal -->
+<div class="modal" id="quoteModal" style="display:none; position:fixed; z-index:1000; left:0; top:0; width:100%; height:100%; background:rgba(0,0,0,0.5); align-items:center; justify-content:center;">
+    <div class="modal-content" style="background:white; border-radius:12px; padding:2rem; max-width:600px; width:90%; max-height:80vh; overflow-y:auto; position:relative;">
+        <button class="modal-close modal-close-btn" style="position:absolute; top:1rem; right:1rem; background:#e2e8f0; border:none; width:30px; height:30px; border-radius:50%; cursor:pointer; font-size:1.2rem;">&times;</button>
+        <h2 style="font-size:1.5rem; font-weight:600; margin-bottom:1.5rem; color:#2d3748;">Quote Details</h2>
+        <div id="modalBody"></div>
+    </div>
+</div>
+
+
+<script>
+// Global functions
+function showQuoteModal(quoteId) {
+    console.log('showQuoteModal called with ID:', quoteId);
+    var row = document.querySelector('tr[data-id="' + quoteId + '"]');
+    console.log('Found row:', row);
+    if (!row) {
+        console.error('Row not found for quote ID:', quoteId);
+        return;
+    }
+    
+    var cells = row.querySelectorAll('td');
+    var modalBody = document.getElementById('modalBody');
+    modalBody.innerHTML = '<div class="detail-row"><div class="detail-label">Date:</div><div class="detail-value">' + cells[0].textContent + '</div></div>' +
+        '<div class="detail-row"><div class="detail-label">Time:</div><div class="detail-value">' + cells[1].textContent + '</div></div>' +
+        '<div class="detail-row"><div class="detail-label">Country:</div><div class="detail-value">' + cells[2].innerHTML + '</div></div>' +
+        '<div class="detail-row"><div class="detail-label">IP:</div><div class="detail-value">' + cells[3].textContent + '</div></div>' +
+        '<div class="detail-row"><div class="detail-label">Name:</div><div class="detail-value">' + cells[4].textContent + '</div></div>' +
+        '<div class="detail-row"><div class="detail-label">Email:</div><div class="detail-value">' + cells[5].textContent + '</div></div>' +
+        '<div class="detail-row"><div class="detail-label">Phone:</div><div class="detail-value">' + cells[6].textContent + '</div></div>' +
+        '<div class="detail-row"><div class="detail-label">From:</div><div class="detail-value">' + cells[7].textContent + '</div></div>' +
+        '<div class="detail-row"><div class="detail-label">To:</div><div class="detail-value">' + cells[8].textContent + '</div></div>';
+    
+    document.getElementById('quoteModal').style.display = "flex";
+    console.log('Modal opened');
+}
+
+function closeModal() {
+    document.getElementById('quoteModal').style.display = "none";
+}
+
+function deleteQuote(quoteId) {
+    if (!confirm('Delete this quote?')) return;
+    
+    var csrfToken = document.querySelector('[name=csrfmiddlewaretoken]').value;
+    fetch('/admin-ai-web-system/quotes/delete/' + quoteId + '/', {
+        method: 'POST',
+        headers: { 'X-CSRFToken': csrfToken }
+    })
+    .then(function(r) { return r.json(); })
+    .then(function(data) {
+        if (data.success) {
+            document.querySelector('tr[data-id="' + quoteId + '"]').remove();
+            alert('Deleted!');
+        } else {
+            alert('Error: ' + (data.error || 'Unknown'));
+        }
+    })
+    .catch(function(e) { alert('Error: ' + e); });
+}
+
+function initQuotesPage() {
+    console.log('Quotes page loaded');
+    
+    // Calendar day click
+    document.querySelectorAll('.calendar-day.has-quotes').forEach(function(day) {
+        day.addEventListener('click', function() {
+            var date = this.dataset.date;
+            console.log('Clicked date:', date);
+            if (!date) return;
+            
+            document.querySelectorAll('.calendar-day').forEach(function(d) { d.classList.remove('active'); });
+            this.classList.add('active');
+            
+            var rows = document.querySelectorAll('.quotes-table tbody tr[data-date]');
+            console.log('Total rows:', rows.length);
+            var visibleCount = 0;
+            rows.forEach(function(row) {
+                console.log('Row date:', row.dataset.date);
+                if (row.dataset.date === date) {
+                    row.style.display = '';
+                    visibleCount++;
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+            console.log('Visible rows:', visibleCount);
+        });
+    });
+    
+    // View button click
+    var viewButtons = document.querySelectorAll('.view-quote-btn');
+    console.log('View buttons found:', viewButtons.length);
+    viewButtons.forEach(function(btn) {
+        btn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            var quoteId = this.getAttribute('data-quote-id');
+            console.log('View button clicked, quote ID:', quoteId);
+            showQuoteModal(quoteId);
+        });
+    });
+    
+    // Delete button click
+    var deleteButtons = document.querySelectorAll('.delete-quote-btn');
+    console.log('Delete buttons found:', deleteButtons.length);
+    deleteButtons.forEach(function(btn) {
+        btn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            var quoteId = this.getAttribute('data-quote-id');
+            console.log('Delete button clicked, quote ID:', quoteId);
+            deleteQuote(quoteId);
+        });
+    });
+    
+    // Row click
+    document.querySelectorAll('.quotes-table tbody tr[data-id]').forEach(function(row) {
+        row.addEventListener('click', function(e) {
+            if (e.target.closest('.btn')) return;
+            showQuoteModal(this.dataset.id);
+        });
+    });
+    
+    // Modal close button
+    var closeBtn = document.querySelector('.modal-close-btn');
+    if (closeBtn) {
+        closeBtn.addEventListener('click', closeModal);
+    }
+    
+    // Modal close on outside click
+    document.getElementById('quoteModal').addEventListener('click', function(e) {
+        if (e.target === this) closeModal();
+    });
+    
+    // ESC key to close modal
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') closeModal();
+    });
+    
+    console.log('All event listeners attached');
+}
+
+// Call immediately when script loads
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initQuotesPage);
+} else {
+    initQuotesPage();
+}
+
+</script>
+{% endblock %}

@@ -1,0 +1,607 @@
+{% extends 'ai_web_admin/base.html' %}
+
+{% block title %}Quotes - AI Web System{% endblock %}
+
+{% block extra_css %}
+<style>
+    .dashboard-layout {
+        display: grid;
+        grid-template-columns: 300px 1fr;
+        gap: 2rem;
+        align-items: start;
+    }
+    
+    /* Filters Panel */
+    .filters-panel {
+        background: white;
+        border-radius: 12px;
+        padding: 0.75rem;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        position: sticky;
+        top: 2rem;
+    }
+    
+    .filters-title {
+        font-size: 1.1rem;
+        font-weight: 600;
+        margin-bottom: 1rem;
+        color: #2d3748;
+    }
+    
+    /* Calendar */
+    .calendar-section {
+        margin-bottom: 1rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid #e2e8f0;
+    }
+    
+    .month-navigation {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1rem;
+    }
+    
+    .month-nav-btn {
+        background: #3b82f6;
+        color: white;
+        border: none;
+        padding: 0.4rem;
+        border-radius: 6px;
+        cursor: pointer;
+        width: 35px;
+        height: 35px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+    }
+    
+    .month-nav-btn:hover {
+        background: #2563eb;
+    }
+    
+    .current-month {
+        font-weight: 600;
+        color: #2d3748;
+    }
+    
+    .calendar-days {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 1px;
+        margin-top: 0.5rem;
+    }
+    
+    .calendar-weekday {
+        text-align: center;
+        font-size: 0.7rem;
+        font-weight: 600;
+        color: #718096;
+        padding: 0.25rem 0;
+    }
+    
+    .calendar-day {
+        aspect-ratio: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        border-radius: 6px;
+        font-size: 0.7rem;
+        cursor: pointer;
+        transition: all 0.2s;
+        position: relative;
+    }
+    
+    .calendar-day.empty {
+        background: transparent;
+        cursor: default;
+    }
+    
+    .calendar-day.has-quotes {
+        background: #e6f3ff;
+    }
+    
+    .calendar-day.has-quotes:hover {
+        background: #bfdbfe;
+        transform: scale(1.05);
+    }
+    
+    .calendar-day.active {
+        background: #3b82f6 !important;
+        color: white;
+    }
+    
+    .day-number {
+        font-weight: 500;
+        color: #2d3748;
+    }
+    
+    .calendar-day.active .day-number {
+        color: white;
+    }
+    
+    .day-count {
+        font-size: 0.7rem;
+        color: #3b82f6;
+        background: white;
+        padding: 2px 6px;
+        border-radius: 10px;
+        font-weight: 600;
+        margin-top: 2px;
+    }
+    
+    .calendar-day.active .day-count {
+        background: white;
+        color: #3b82f6;
+    }
+    
+    /* Country Filter */
+    .country-filter {
+        margin-bottom: 1rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid #e2e8f0;
+    }
+    
+    .filter-label {
+        display: block;
+        margin-bottom: 0.75rem;
+        font-weight: 500;
+        color: #4a5568;
+        font-size: 0.9rem;
+    }
+    
+    .country-btn {
+        display: block;
+        width: 100%;
+        padding: 0.5rem 0.75rem;
+        margin-bottom: 0.5rem;
+        background: #f7fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 0.7rem;
+        text-align: left;
+        transition: all 0.2s;
+    }
+    
+    .country-btn:hover {
+        background: #edf2f7;
+    }
+    
+    .country-btn.active {
+        background: #4299e1;
+        color: white;
+        border-color: #4299e1;
+    }
+    
+    /* Date Range */
+    .filter-group {
+        margin-bottom: 1rem;
+    }
+    
+    .form-control {
+        width: 100%;
+        padding: 0.75rem;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        font-size: 0.9rem;
+    }
+    
+    .form-control:focus {
+        outline: none;
+        border-color: #3b82f6;
+        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    }
+    
+    /* Main Section */
+    .quotes-section {
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        overflow: hidden;
+    }
+    
+    .quotes-header {
+        padding: 0.75rem;
+        border-bottom: 1px solid #e2e8f0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    
+    .quotes-title {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: #2d3748;
+    }
+    
+    .quotes-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+    
+    .quotes-table thead th {
+        background: #f7fafc;
+        padding: 0.75rem;
+        text-align: left;
+        font-weight: 600;
+        color: #2d3748;
+        border-bottom: 2px solid #e2e8f0;
+        font-size: 0.7rem;
+    }
+    
+    .quotes-table tbody td {
+        padding: 0.75rem;
+        border-bottom: 1px solid #e2e8f0;
+        font-size: 0.9rem;
+        color: #4a5568;
+    }
+    
+    .quotes-table tbody tr:hover {
+        background: #f7fafc;
+    }
+    
+    .btn {
+        padding: 0.75rem 1.5rem;
+        border-radius: 8px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.3s;
+        border: none;
+        font-size: 0.9rem;
+    }
+    
+    .btn-primary {
+        background: #3b82f6;
+        color: white;
+    }
+    
+    .btn-primary:hover {
+        background: #2563eb;
+    }
+    
+    .btn-secondary {
+        background: #e2e8f0;
+        color: #4a5568;
+    }
+    
+    .btn-secondary:hover {
+        background: #cbd5e0;
+    }
+    
+    .btn-danger {
+        background: #ef4444;
+        color: white;
+    }
+    
+    .btn-danger:hover {
+        background: #dc2626;
+    }
+    
+    .country-flag {
+        font-size: 1.2rem;
+        margin-right: 0.5rem;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="dashboard-layout">
+    <!-- Filters Panel (Left) -->
+    <aside class="filters-panel">
+        <h2 class="filters-title"><i class="fas fa-calendar"></i> Calendar & Filters</h2>
+        
+        <!-- Calendar -->
+        <div class="calendar-section">
+            <div class="month-navigation">
+                <a href="?year={{ prev_year }}&month={{ prev_month }}" class="month-nav-btn">
+                    <i class="fas fa-chevron-left"></i>
+                </a>
+                <span class="current-month">{{ month_name }} {{ year }}</span>
+                <a href="?year={{ next_year }}&month={{ next_month }}" class="month-nav-btn">
+                    <i class="fas fa-chevron-right"></i>
+                </a>
+            </div>
+            
+            <div class="calendar-days">
+                <div class="calendar-weekday">Mon</div>
+                <div class="calendar-weekday">Tue</div>
+                <div class="calendar-weekday">Wed</div>
+                <div class="calendar-weekday">Thu</div>
+                <div class="calendar-weekday">Fri</div>
+                <div class="calendar-weekday">Sat</div>
+                <div class="calendar-weekday">Sun</div>
+                
+                {% for week in calendar_data %}
+                    {% for day_data in week %}
+                        {% if day_data.day == 0 %}
+                            <div class="calendar-day empty"></div>
+                        {% else %}
+                            <div class="calendar-day {% if day_data.count > 0 %}has-quotes{% endif %}" 
+                                 data-date="{{ day_data.date }}" 
+                                 onclick="filterByDate('{{ day_data.date }}')">
+                                <span class="day-number">{{ day_data.day }}</span>
+                                {% if day_data.count > 0 %}
+                                    <span class="day-count">{{ day_data.count }}</span>
+                                {% endif %}
+                            </div>
+                        {% endif %}
+                    {% endfor %}
+                {% endfor %}
+            </div>
+        </div>
+        
+        <!-- Country Filter -->
+        <div class="country-filter">
+            <label class="filter-label"><i class="fas fa-globe"></i> Filter by Language</label>
+            <button class="country-btn active" onclick="filterByLanguage('')">
+                🌐 All Languages
+            </button>
+            {% for lang in languages %}
+            <button class="country-btn" onclick="filterByLanguage('{{ lang.language }}')">
+                {% if lang.language == 'uk' %}🇺🇦
+                {% elif lang.language == 'ru' %}🇷🇺
+                {% elif lang.language == 'pl' %}🇵🇱
+                {% elif lang.language == 'es' %}🇪🇸
+                {% elif lang.language == 'de' %}🇩🇪
+                {% elif lang.language == 'fr' %}🇫🇷
+                {% elif lang.language == 'tr' %}🇹🇷
+                {% elif lang.language == 'ar' %}🇸🇦
+                {% else %}🇬🇧{% endif %}
+                {{ lang.language_name }} ({{ lang.count }})
+            </button>
+            {% endfor %}
+        </div>
+        
+        <!-- Date Range -->
+        <div class="filter-group">
+            <label class="filter-label"><i class="fas fa-calendar-alt"></i> Date Range</label>
+            <form method="GET" id="dateForm">
+                <div style="margin-bottom: 0.5rem;">
+                    <label style="font-size: 0.8rem; color: #718096;">From:</label>
+                    <input type="date" name="date_from" class="form-control" value="{{ date_from }}">
+                </div>
+                <div style="margin-bottom: 0.75rem;">
+                    <label style="font-size: 0.8rem; color: #718096;">To:</label>
+                    <input type="date" name="date_to" class="form-control" value="{{ date_to }}">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">
+                    <i class="fas fa-check"></i> Apply
+                </button>
+            </form>
+        </div>
+    </aside>
+    
+    <!-- Main Content (Right) -->
+    <div class="quotes-section">
+        <div class="quotes-header">
+            <div class="quotes-title">
+                All Quotes ({{ total_quotes }})
+            </div>
+        </div>
+        
+        <table class="quotes-table">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Language</th>
+                    <th>Country</th>
+                    <th>IP</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>From</th>
+                    <th>To</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for quote in all_quotes %}
+                <tr data-id="{{ quote.id }}" data-date="{{ quote.created_at|date:'Y-m-d' }}" data-language="{{ quote.language }}">
+                    <td>{{ quote.created_at|date:"m/d/Y" }}</td>
+                    <td>{{ quote.created_at|date:"H:i" }}</td>
+                    <td>
+                        {% if quote.language == 'uk' %}🇺🇦
+                        {% elif quote.language == 'ru' %}🇷🇺
+                        {% elif quote.language == 'pl' %}🇵🇱
+                        {% elif quote.language == 'es' %}🇪🇸
+                        {% elif quote.language == 'de' %}🇩🇪
+                        {% elif quote.language == 'fr' %}🇫🇷
+                        {% elif quote.language == 'tr' %}🇹🇷
+                        {% elif quote.language == 'ar' %}🇸🇦
+                        {% else %}🇬🇧{% endif %}
+                    </td>
+                    <td>
+                        {% if quote.country %}
+                            <span class="country-flag">
+                                {% if quote.country == "United States" or quote.country == "USA" %}🇺🇸
+                                {% elif quote.country == "Russia" %}🇷🇺
+                                {% elif quote.country == "Ukraine" %}🇺🇦
+                                {% elif quote.country == "Poland" %}🇵🇱
+                                {% elif quote.country == "Germany" %}🇩🇪
+                                {% elif quote.country == "France" %}🇫🇷
+                                {% elif quote.country == "United Kingdom" or quote.country == "UK" %}🇬🇧
+                                {% elif quote.country == "Canada" %}🇨🇦
+                                {% elif quote.country == "China" %}🇨🇳
+                                {% else %}🌍{% endif %}
+                            </span>
+                            {{ quote.country }}
+                        {% else %}
+                            —
+                        {% endif %}
+                    </td>
+                    <td><span style="font-family: monospace;">{{ quote.ip_address|default:"—" }}</span></td>
+                    <td>{{ quote.first_name }} {{ quote.last_name }}</td>
+                    <td>{{ quote.email }}</td>
+                    <td>{{ quote.phone_number }}</td>
+                    <td>{{ quote.get_origin_port_display }}</td>
+                    <td>{{ quote.get_destination_port_display }}</td>
+                    <td style="white-space: nowrap;">
+                        <button class="btn btn-secondary view-quote-btn" data-quote-id="{{ quote.id }}" style="padding: 0.25rem 0.5rem; font-size: 0.7rem; margin-right: 0.25rem;" title="View">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                        <button class="btn btn-danger delete-quote-btn" data-quote-id="{{ quote.id }}" style="padding: 0.25rem 0.5rem; font-size: 0.7rem;" title="Delete">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </td>
+                    <td style="display:none;" class="project-description">{{ quote.project_description }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="11" style="text-align: center; padding: 2rem; color: #999;">
+                        No quotes found
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Modal -->
+<div id="quoteModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:1000; align-items:center; justify-content:center;">
+    <div style="background:white; border-radius:12px; padding:2rem; max-width:600px; width:90%; position:relative;">
+        <button class="modal-close-btn" style="position:absolute; top:1rem; right:1rem; background:#e2e8f0; border:none; width:30px; height:30px; border-radius:50%; cursor:pointer; font-size:1.2rem;">&times;</button>
+        <h2 style="font-size:1.5rem; font-weight:600; margin-bottom:1.5rem; color:#2d3748;">Quote Details</h2>
+        <div id="modalBody"></div>
+    </div>
+</div>
+
+<script>
+// Filter by date
+function filterByDate(date) {
+    const rows = document.querySelectorAll('.quotes-table tbody tr[data-id]');
+    document.querySelectorAll('.calendar-day').forEach(d => d.classList.remove('active'));
+    document.querySelector('.calendar-day[data-date="' + date + '"]').classList.add('active');
+    
+    rows.forEach(row => {
+        row.style.display = row.dataset.date === date ? '' : 'none';
+    });
+}
+
+// Filter by country
+function filterByLanguage(language) {
+    const rows = document.querySelectorAll('.quotes-table tbody tr[data-id]');
+    document.querySelectorAll('.country-btn').forEach(b => b.classList.remove('active'));
+    event.target.classList.add('active');
+    
+    rows.forEach(row => {
+        if (country === '') {
+            row.style.display = '';
+        } else {
+            row.style.display = row.dataset.language === language ? '' : 'none';
+        }
+    });
+}
+
+function showQuoteModal(quoteId) {
+    var row = document.querySelector('tr[data-id="' + quoteId + '"]');
+    if (!row) return;
+    
+    var cells = row.querySelectorAll('td');
+    var projectDesc = row.querySelector('.project-description');
+    var projectText = projectDesc ? projectDesc.textContent.trim() : '';
+    
+    var html = '<div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem">';
+    html += '<div><strong>Date:</strong> ' + cells[0].textContent + '</div>';
+    html += '<div><strong>Time:</strong> ' + cells[1].textContent + '</div>';
+    html += '<div><strong>Language:</strong> ' + cells[2].textContent + '</div>';
+    html += '<div><strong>Country:</strong> ' + cells[3].innerHTML + '</div>';
+    html += '<div><strong>IP:</strong> ' + cells[4].textContent + '</div>';
+    html += '<div><strong>Name:</strong> ' + cells[5].textContent + '</div>';
+    html += '<div><strong>Email:</strong> ' + cells[6].textContent + '</div>';
+    html += '<div><strong>Phone:</strong> ' + cells[7].textContent + '</div>';
+    html += '<div><strong>From:</strong> ' + cells[8].textContent + '</div>';
+    html += '<div><strong>To:</strong> ' + cells[9].textContent + '</div>';
+    html += '</div>';
+    
+    if (projectText) {
+        html += '<div style="margin-top:1rem;padding:1rem;background:#f7fafc;border-radius:8px">';
+        html += '<strong>Project Description:</strong>';
+        html += '<p style="margin-top:0.5rem;white-space:pre-wrap">' + projectText + '</p>';
+        html += '</div>';
+    }
+    
+    document.getElementById('modalBody').innerHTML = html;
+    document.getElementById('quoteModal').style.display = 'flex';
+}
+
+function closeModal() {
+    document.getElementById('quoteModal').style.display = "none";
+}
+
+function deleteQuote(quoteId) {
+    if (!confirm('Delete this quote?')) return;
+    
+    // Get CSRF token from cookie
+    function getCookie(name) {
+        let cookieValue = null;
+        if (document.cookie && document.cookie !== '') {
+            const cookies = document.cookie.split(';');
+            for (let i = 0; i < cookies.length; i++) {
+                const cookie = cookies[i].trim();
+                if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                    cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                    break;
+                }
+            }
+        }
+        return cookieValue;
+    }
+    
+    const csrftoken = getCookie('csrftoken');
+    
+    fetch('/admin-ai-web-system/quotes/delete/' + quoteId + '/', {
+        method: 'POST',
+        headers: {
+            'X-CSRFToken': csrftoken,
+            'Content-Type': 'application/json'
+        }
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            location.reload();
+        } else {
+            alert('Error: ' + data.error);
+        }
+    })
+    .catch(error => {
+        console.error('Delete error:', error);
+        alert('Failed to delete quote. Check console for details.');
+    });
+}
+
+function initQuotesPage() {
+    document.querySelectorAll('.view-quote-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            showQuoteModal(this.dataset.quoteId);
+        });
+    });
+    
+    document.querySelectorAll('.delete-quote-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            deleteQuote(this.dataset.quoteId);
+        });
+    });
+    
+    document.querySelector('.modal-close-btn').addEventListener('click', closeModal);
+    document.getElementById('quoteModal').addEventListener('click', function(e) {
+        if (e.target === this) closeModal();
+    });
+    
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') closeModal();
+    });
+}
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initQuotesPage);
+} else {
+    initQuotesPage();
+}
+</script>
+{% endblock %}

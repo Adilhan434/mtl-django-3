@@ -1,0 +1,257 @@
+{% extends 'ai_web_admin/base.html' %}
+
+{% block title %}Edit Post - AI Web System{% endblock %}
+
+{% block extra_css %}
+<style>
+    .form-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 0.75rem;
+    }
+    
+    .form-full {
+        grid-column: 1 / -1;
+    }
+    
+    .form-group {
+        margin-bottom: 0.5rem;
+    }
+    
+    .form-label {
+        font-size: 0.75rem;
+        font-weight: 500;
+        margin-bottom: 0.25rem;
+        display: block;
+    }
+    
+    .form-control {
+        padding: 0.375rem 0.5rem;
+        font-size: 0.8rem;
+        width: 100%;
+    }
+    
+    textarea.form-control {
+        min-height: 60px;
+        resize: vertical;
+    }
+    
+    .card {
+        margin-bottom: 0.75rem;
+    }
+    
+    .card-header {
+        padding: 0.75rem 1rem;
+        background: #f7fafc;
+    }
+    
+    .card-header h1 {
+        font-size: 1.1rem;
+        margin: 0;
+    }
+    
+    .card-header h2 {
+        font-size: 0.9rem;
+        margin: 0;
+        font-weight: 600;
+    }
+    
+    .char-counter {
+        font-size: 0.7rem;
+        color: #718096;
+        margin-top: 0.15rem;
+    }
+    
+    .action-buttons {
+        position: sticky;
+        bottom: 0;
+        background: white;
+        padding: 0.75rem 1rem;
+        border-top: 2px solid #e2e8f0;
+        display: flex;
+        gap: 0.5rem;
+        justify-content: flex-end;
+        box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+    }
+    
+    .btn {
+        padding: 0.375rem 0.75rem;
+        font-size: 0.8rem;
+    }
+    
+    @media (max-width: 1024px) {
+        .form-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header">
+        <h1 class="card-title"><i class="fas fa-edit"></i> Edit Post: {{ page.port_name }}</h1>
+        <a href="{% url 'ai_web_admin:port_pages_dashboard' %}" class="btn btn-secondary">
+            <i class="fas fa-arrow-left"></i> Back to Posts
+        </a>
+    </div>
+</div>
+
+<form method="POST" enctype="multipart/form-data" id="postForm">
+    {% csrf_token %}
+    
+    <div class="card">
+        <div class="card-header">
+            <h2 class="card-title">Basic Information</h2>
+        </div>
+        
+        <div class="form-grid">
+            <div class="form-group">
+                <label class="form-label">Port Name <span style="color: red;">*</span></label>
+                <input type="text" name="port_name" class="form-control" value="{{ page.port_name }}" required>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Port Code (Slug) <span style="color: red;">*</span></label>
+                <input type="text" name="port_code" class="form-control" value="{{ page.port_code }}" required>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Language <span style="color: red;">*</span></label>
+                <select name="language" class="form-control" required>
+                    {% for lang in languages %}
+                        <option value="{{ lang.id }}" {% if lang.id == page.language.id %}selected{% endif %}>
+                            {{ lang.name }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Country</label>
+                <input type="text" name="country" class="form-control" value="{{ page.country }}">
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Continent</label>
+                <select name="continent" class="form-control">
+                    <option value="">Select continent...</option>
+                    <option value="Asia" {% if page.continent == 'Asia' %}selected{% endif %}>Asia</option>
+                    <option value="Europe" {% if page.continent == 'Europe' %}selected{% endif %}>Europe</option>
+                    <option value="Africa" {% if page.continent == 'Africa' %}selected{% endif %}>Africa</option>
+                    <option value="North America" {% if page.continent == 'North America' %}selected{% endif %}>North America</option>
+                    <option value="South America" {% if page.continent == 'South America' %}selected{% endif %}>South America</option>
+                    <option value="Australia" {% if page.continent == 'Australia' %}selected{% endif %}>Australia</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Port Image</label>
+                {% if page.port_image %}
+                    <div style="margin-bottom: 0.5rem;">
+                        <img src="{{ page.port_image.url }}" style="max-width: 200px; border-radius: 6px;">
+                    </div>
+                {% endif %}
+                <input type="file" name="port_image" class="form-control" accept="image/*">
+            </div>
+        </div>
+    </div>
+    
+    <div class="card">
+        <div class="card-header">
+            <h2 class="card-title">SEO Settings</h2>
+        </div>
+        
+        <div class="form-grid">
+            <div class="form-group form-full">
+                <label class="form-label">Meta Title <span style="color: red;">*</span></label>
+                <input type="text" name="meta_title" class="form-control" maxlength="60" id="metaTitle" value="{{ page.meta_title }}" required>
+                <div class="char-counter"><span id="metaTitleCount">{{ page.meta_title|length }}</span>/60 characters</div>
+            </div>
+            
+            <div class="form-group form-full">
+                <label class="form-label">Meta Description <span style="color: red;">*</span></label>
+                <textarea name="meta_description" class="form-control" rows="3" maxlength="160" id="metaDescription" required>{{ page.meta_description }}</textarea>
+                <div class="char-counter"><span id="metaDescCount">{{ page.meta_description|length }}</span>/160 characters</div>
+            </div>
+            
+            <div class="form-group form-full">
+                <label class="form-label">H1 Title <span style="color: red;">*</span></label>
+                <input type="text" name="h1_title" class="form-control" value="{{ page.h1_title }}" required>
+            </div>
+        </div>
+    </div>
+    
+    <div class="card">
+        <div class="card-header">
+            <h2 class="card-title">Content Sections</h2>
+        </div>
+        
+        <div class="form-group">
+            <label class="form-label">Introduction <span style="color: red;">*</span></label>
+            <textarea name="introduction" class="form-control" rows="5" required>{{ page.introduction }}</textarea>
+        </div>
+        
+        <div class="form-group">
+            <label class="form-label">Why Choose MTL <span style="color: red;">*</span></label>
+            <textarea name="why_choose_mtl" class="form-control" rows="5" required>{{ page.why_choose_mtl }}</textarea>
+        </div>
+        
+        <div class="form-group">
+            <label class="form-label">Shipping Methods <span style="color: red;">*</span></label>
+            <textarea name="shipping_methods" class="form-control" rows="5" required>{{ page.shipping_methods }}</textarea>
+        </div>
+        
+        <div class="form-group">
+            <label class="form-label">About Port <span style="color: red;">*</span></label>
+            <textarea name="about_port" class="form-control" rows="5" required>{{ page.about_port }}</textarea>
+        </div>
+        
+        <div class="form-group">
+            <label class="form-label">Shipping Process <span style="color: red;">*</span></label>
+            <textarea name="shipping_process" class="form-control" rows="5" required>{{ page.shipping_process }}</textarea>
+        </div>
+        
+        <div class="form-group">
+            <label class="form-label">Required Documents <span style="color: red;">*</span></label>
+            <textarea name="required_documents" class="form-control" rows="5" required>{{ page.required_documents }}</textarea>
+        </div>
+        
+        <div class="form-group">
+            <label class="form-label">FAQ Section <span style="color: red;">*</span></label>
+            <textarea name="faq_section" class="form-control" rows="5" required>{{ page.faq_section }}</textarea>
+        </div>
+    </div>
+    
+    <div class="action-buttons">
+        <button type="button" class="btn btn-secondary" onclick="window.location.href='{% url 'ai_web_admin:port_pages_dashboard' %}'">
+            <i class="fas fa-times"></i> Cancel
+        </button>
+        <button type="button" class="btn btn-primary" onclick="previewPost()">
+            <i class="fas fa-eye"></i> Preview
+        </button>
+        <button type="submit" name="action" value="save_draft" class="btn btn-secondary">
+            <i class="fas fa-save"></i> Save as Draft
+        </button>
+        <button type="submit" name="action" value="publish" class="btn btn-success">
+            <i class="fas fa-check-circle"></i> Publish
+        </button>
+    </div>
+</form>
+
+<script>
+// Character counters
+document.getElementById('metaTitle').addEventListener('input', function() {
+    document.getElementById('metaTitleCount').textContent = this.value.length;
+});
+
+document.getElementById('metaDescription').addEventListener('input', function() {
+    document.getElementById('metaDescCount').textContent = this.value.length;
+});
+
+// Preview function
+function previewPost() {
+    window.open('/ports/{{ page.port_code }}/', '_blank');
+}
+</script>
+{% endblock %}

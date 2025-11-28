@@ -1,0 +1,50 @@
+# 🌐 ЯЗЫКИ И ПРАВИЛА URL
+
+## СПИСОК ЯЗЫКОВ:
+
+1. English (en) - ОСНОВНОЙ
+2. Ukrainian (uk)
+3. Polish (pl)
+4. German (de)
+5. Uzbek (uz)
+6. Tajik (tg)
+7. Turkmen (tk)
+8. Belarusian (be)
+9. Kazakh (kk)
+10. Russian (ru)
+11. Arabic (ar)
+12. French (fr)
+13. Spanish (es)
+14. Kuwaiti Arabic (ar_kw)
+15. Niger French (fr_ne)
+
+---
+
+## ПРАВИЛА URL:
+
+**English (основной):**
+- БЕЗ префикса: `/ports/baku/`
+- Пример: `https://mtlworld.net/ports/baku/`
+
+**Все остальные языки:**
+- С префиксом: `/{lang}/ports/baku/`
+- Примеры:
+  - Ukrainian: `/uk/ports/baku/`
+  - Russian: `/ru/ports/baku/`
+  - Polish: `/pl/ports/baku/`
+
+**НЕ используйте:**
+- ❌ `/en/ports/baku/`
+- ❌ `/ports/baku/?lang=uk`
+
+---
+
+## СТРУКТУРА:
+
+English: `/{page}/{slug}/`
+Другие: `/{lang}/{page}/{slug}/`
+
+Примеры:
+- `/ports/baku/` (English)
+- `/uk/ports/baku/` (Ukrainian)
+- `/ru/ports/baku/` (Russian)

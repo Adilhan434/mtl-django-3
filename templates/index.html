@@ -1,0 +1,799 @@
+{% extends "base.html" %}
+{% load static %}
+{% load custom_filters %}
+
+{% block content %}
+    <section id="track" class="relative w-full h-[1000px] md:h-[900px] sm:h-[800px] bg-gray-100">
+        <div id="map" class="absolute top-0 left-0 w-full h-full z-10"></div>
+
+        <div id="mobile-tracking-toggle" style="display: none !important;">
+            <img src="{% static 'images/trcak.svg' %}" alt="Track" title="Track|Quote|Services">
+        </div>
+
+        <div class="absolute top-0 left-0 h-full flex items-center p-4 md:p-8 pointer-events-none w-full pad-left mobile-hgt" style="z-index: 5000;">
+            <div id="panel" class="bg-white bg-opacity-90 backdrop-blur-lg rounded-2xl shadow-2xl w-full max-w-md p-6 pointer-events-auto">
+                <div id="close-panel-button" class="absolute top-4 right-4 cursor-pointer hidden">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-400 hover:text-gray-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </div>
+                <div class="flex border-b border-gray-200 mb-4">
+                    <button data-tab="tracking" class="tab-button flex-1 py-3 text-sm font-medium border-b-2 border-blue-500 text-blue-600 translate" data-translate-key="tracking">Tracking</button>
+                    <button data-tab="quotes" class="tab-button flex-1 py-3 text-sm font-medium border-b-2 border-transparent text-gray-500 hover:text-blue-600 transition translate" data-translate-key="quotes">Quotes</button>
+                    <button data-tab="services" class="tab-button flex-1 py-3 text-sm font-medium border-b-2 border-transparent text-gray-500 hover:text-blue-600 transition translate" data-translate-key="services">Services</button>
+                    </div>
+
+                <div id="tab-content">
+                    <div id="tracking" class="tab-pane">
+                        <h2 class="text-xl font-bold mb-4 text-blue-700 translate" data-translate-key="track_your_shipment">Track Your Shipment</h2>
+                        <p class="text-gray-600 text-sm mb-4 translate" data-translate-key="track_description">Enter your VIN code or container number to see the current status.</p>
+                        <input type="text" id="vin-input" placeholder="Enter VIN code or container num" class="w-full bg-gray-100 border border-gray-300 rounded-lg px-4 py-2 mb-2 text-black focus:outline-none focus:ring-2 focus:ring-blue-500" data-translate-placeholder-key="vin_placeholder">
+                        <div id="vin-error-message" class="hidden text-red-600 text-sm mb-3 p-2 bg-red-50 rounded-lg border border-red-200"></div>
+                        <button id="track-vin-button" class="w-full bg-blue-600 text-white text-center py-3 px-6 rounded-lg hover:bg-blue-700 transition-colors" data-translate-key="track_button">Track</button>
+                    </div>
+
+                    <div id="quotes" class="tab-pane hidden">
+                        <h2 class="text-xl font-bold mb-4 text-blue-700 translate" data-translate-key="get_quick_quote">Get a Quick Quote</h2>
+                        <p class="text-gray-600 text-sm mb-2 translate" data-translate-key="quote_description">Fill in the details below for an instant shipping quote.</p>
+
+                        <form id="email-form" name="email-form" data-name="Email Form" class="space-y-4" method="POST" action="{% url 'index' lang %}">
+                            {% csrf_token %}
+
+                            <div id="personal-info">
+                                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                    <div>
+                                        <label for="{{ form1.first_name.id_for_label }}" class="block text-gray-700 mb-1 text-sm" data-translate-key="first_name">FIRST NAME *</label>
+                                        {{ form1.first_name }}
+                                        {{ form1.first_name.errors }}
+                                    </div>
+                                    <div>
+                                        <label for="{{ form1.last_name.id_for_label }}" class="block text-gray-700 mb-1 text-sm" data-translate-key="last_name">LAST NAME *</label>
+                                        {{ form1.last_name }}
+                                        {{ form1.last_name.errors }}
+                                    </div>
+                                    <div>
+                                        <label for="{{ form1.phone_number.id_for_label }}" class="block text-gray-700 mb-1 text-sm" data-translate-key="phone_number">PHONE NUMBER *</label>
+                                        {{ form1.phone_number }}
+                                        {{ form1.phone_number.errors }}
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                    <div>
+                                        <label for="{{ form1.email.id_for_label }}" class="block text-gray-700 mb-1 text-sm" data-translate-key="email_address">EMAIL ADDRESS *</label>
+                                        {{ form1.email }}
+                                        {{ form1.email.errors }}
+                                    </div>
+                                    <div>
+                                        <label for="{{ form1.company_name.id_for_label }}" class="block text-gray-700 mb-1 text-sm" data-translate-key="company_name">COMPANY NAME</label>
+                                        {{ form1.company_name }}
+                                        {{ form1.company_name.errors }}
+                                    </div>
+                                    <div>
+                                        <label for="{{ form1.how_find_us.id_for_label }}" class="block text-gray-700 mb-1 text-sm" data-translate-key="how_find_us">FOUND VIA? *</label>
+                                        {{ form1.how_find_us }}
+                                        {{ form1.how_find_us.errors }}
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div id="shipping-details">
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div>
+                                        <label for="{{ form1.origin_port.id_for_label }}" class="block text-gray-700 mb-1 text-sm" data-translate-key="origin_port">ORIGIN *</label>
+                                        {{ form1.origin_port }}
+                                        {{ form1.origin_port.errors }}
+                                    </div>
+                                    <div>
+                                        <label for="{{ form1.destination_port.id_for_label }}" class="block text-gray-700 mb-1 text-sm" data-translate-key="destination_port">DESTINATION *</label>
+                                        {{ form1.destination_port }}
+                                        {{ form1.destination_port.errors }}
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div id="project-desc">
+                                <div>
+                                    <label for="{{ form1.project_description.id_for_label }}" class="block text-gray-700 mb-1 text-sm" data-translate-key="describe_project">
+                                        Please, describe your project:<br>
+                                        <span class="text-gray-500 text-xs" data-translate-key="project_details">indicate the deadline, attach the necessary documents, special requirements, etc.</span>
+                                    </label>
+                                    {{ form1.project_description }}
+                                    {{ form1.project_description.errors }}
+                                </div>
+
+                                <div class="bg-gray-100 p-3 rounded-lg mt-4">
+                                    <label for="{{ form1.sms_agreement.id_for_label }}" class="flex items-start text-xs">
+                                        {{ form1.sms_agreement }}
+                                        <span class="ml-2 text-gray-600" data-translate-key="sms_agreement">
+                                            I agree to receive text messages related to my shipment. Message frequency may vary. Message and data rates may apply. Reply STOP to unsubscribe. Reply HELP for support. See our
+                                            <a href="#" target="_blank" class="text-blue-600 hover:underline">Privacy Policy</a>.
+                                        </span>
+                                    </label>
+                                    {{ form1.sms_agreement.errors }}
+                                </div>
+                            </div>
+
+                            <button type="submit" class="w-full bg-blue-600 text-white text-center py-3 px-6 rounded-lg hover:bg-blue-700 transition-colors" data-translate-key="submit_quote" name="form_type" value="quote1">
+                                Submit Quote Request
+                            </button>
+                        </form>
+                    </div>
+
+                   <div id="services" class="tab-pane hidden">
+                        <h2 class="text-2xl font-bold mb-6 text-blue-700 translate" data-translate-key="our_premium_services">Our Premium Services</h2>
+
+                        <div class="grid grid-cols-1 md:grid-cols-1 gap-4">
+                            <div class="service-card group">
+                                <h3 class="service-title text-gray-800" data-translate-key="dispatch_with_mtl">Dispatch car with Marine Transport Logistics</h3>
+                                <a href="https://app.mtlworld.com/" target="_blank" class="service-link text-blue-600 group-hover:translate-x-1" data-translate-key="make_appointment">
+                                    Make appointments
+                                    <svg class="w-4 h-4 ml-1 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                                    </svg>
+                                </a>
+                            </div>
+
+                            <div class="service-card group">
+                                <h3 class="service-title text-gray-800" data-translate-key="deliver_yourself">Delivering cars yourself</h3>
+                                <a href="https://app.mtlworld.com/delivery" target="_blank" class="service-link text-blue-600 group-hover:translate-x-1" data-translate-key="make_appointment">
+                                    Make appointments
+                                    <svg class="w-4 h-4 ml-1 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="pt-4 pl-2 border-t border-gray-200 relative pc-style" style="z-index: 500;">
+            <p class="text-xs text-gray-500 mb-1">
+                <i class="fas fa-mouse-pointer mr-1"></i>
+                <span data-translate-key="ctrl_scroll">CTRL + Scroll to zoom</span>
+            </p>
+            <p class="text-xs text-gray-500">
+                <i class="fas fa-arrows-alt mr-1"></i>
+                <span data-translate-key="drag_move">Drag to move</span>
+            </p>
+        </div>
+    </section>
+
+    <section class="py-20 bg-white" id="why-mtl">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="order-2 lg:order-1">
+                    <div class="relative rounded-3xl overflow-hidden shadow-2xl">
+                        <img src="{% static 'images/mor_kont.jpg' %}" alt="Marine Transport Logistics Headquarters" class="w-full h-[500px] object-cover" loading="lazy">
+                        <div class="absolute inset-0 bg-blue-900 bg-opacity-10"></div>
+                        <div class="absolute bottom-6 left-6 bg-white bg-opacity-90 rounded-xl p-4">
+                            <h3 class="text-xl font-bold text-gray-800" data-translate-key="since_1993">Since 1993</h3>
+                            <p class="text-gray-600" data-translate-key="family_owned">Family-owned logistics excellence</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="order-1 lg:order-2">
+                    <div class="text-center lg:text-left">
+                        <h2 class="text-4xl font-bold text-blue-700 mb-6" data-translate-key="why_mtl_title">Why Marine Transport Logistics?</h2>
+                        <p class="text-lg text-gray-700 mb-8 leading-relaxed" data-translate-key="why_mtl_desc">
+                            MARINE TRANSPORT LOGISTICS INC is a privately owned and operated corporation,
+                            family-founded in 1993 in New York, USA. We organically grew from a single person
+                            startup into a fully mature full-service logistics business with headquarters in New York.
+                        </p>
+
+                        <div class="grid grid-cols-2 gap-6">
+                            <div class="text-center p-4 bg-gray-50 rounded-xl shadow-lg">
+                                <div class="text-3xl font-bold text-blue-600"><span class="counter-animate" data-target="20000" data-suffix="+">0</span></div>
+                                <div class="text-sm text-gray-600" data-translate-key="teus_shipped">TEUs Shipped Annually</div>
+                            </div>
+                            <div class="text-center p-4 bg-gray-50 rounded-xl shadow-lg">
+                                <div class="text-3xl font-bold text-blue-600"><span class="counter-animate" data-target="30" data-suffix="+">0</span></div>
+                                <div class="text-sm text-gray-600" data-translate-key="dedicated_employees">Dedicated Employees</div>
+                            </div>
+                            <div class="text-center p-4 bg-gray-50 rounded-xl shadow-lg">
+                                <div class="text-3xl font-bold text-blue-600"><span class="counter-animate" data-target="6">0</span></div>
+                                <div class="text-sm text-gray-600" data-translate-key="acres_facilities">Acres of Facilities</div>
+                            </div>
+                            <div class="text-center p-4 bg-gray-50 rounded-xl shadow-lg">
+                                <div class="text-3xl font-bold text-blue-600" data-translate-key="global">Global</div>
+                                <div class="text-sm text-gray-600" data-translate-key="worldwide_coverage">Worldwide Coverage</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-gray-50" id="what-we-offer">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <div class="text-center lg:text-left">
+                        <h2 class="text-4xl font-bold text-blue-700 mb-6" data-translate-key="what_we_offer_title">What Do We Offer?</h2>
+                        <p class="text-lg text-gray-700 mb-8 leading-relaxed" data-translate-key="what_we_offer_desc">
+                            MTL offers comprehensive door-to-door logistics solutions for domestic and international customers,
+                            delivering any cargo anywhere in the world efficiently and cost-effectively.
+                        </p>
+
+                        <div class="space-y-4">
+                            <div class="flex items-center p-4 bg-white rounded-xl shadow">
+                                <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mr-4">
+                                    <i class="fas fa-check text-blue-600"></i>
+                                </div>
+                                <span class="text-gray-800 font-medium" data-translate-key="offer_1">Door-to-door services worldwide</span>
+                            </div>
+                            <div class="flex items-center p-4 bg-white rounded-xl shadow">
+                                <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mr-4">
+                                    <i class="fas fa-check text-blue-600"></i>
+                                </div>
+                                <span class="text-gray-800 font-medium" data-translate-key="offer_2">Multimodal transportation</span>
+                            </div>
+                            <div class="flex items-center p-4 bg-white rounded-xl shadow">
+                                <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mr-4">
+                                    <i class="fas fa-check text-blue-600"></i>
+                                </div>
+                                <span class="text-gray-800 font-medium" data-translate-key="offer_3">Complete documentation handling</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="relative rounded-3xl overflow-hidden shadow-2xl">
+                        <img src="{% static 'images/maersk.jpg' %}" alt="MTL Logistics Services" class="w-full h-[500px] object-cover" loading="lazy">
+                        <div class="absolute inset-0 bg-blue-900 bg-opacity-10"></div>
+                        <div class="absolute top-6 right-6 bg-white bg-opacity-90 rounded-xl p-4">
+                            <h3 class="text-xl font-bold text-gray-800" data-translate-key="premium_services_card">Premium Services</h3>
+                            <p class="text-gray-600" data-translate-key="global_solutions_card">Global logistics solutions</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+
+    <section class="py-20 bg-gray-50" id="services-block">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-blue-700 mb-4" data-translate-key="our_services_title">Our Services</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto" data-translate-key="our_services_desc">
+                    Comprehensive MARINE TRANSPORT LOGISTICS solutions tailored to your needs
+                </p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white rounded-3xl p-8 shadow-2xl hover:shadow-xl transition-all duration-300 hover:-translate-y-2">
+                    <div class="w-20 h-20 bg-blue-100 rounded-2xl flex items-center justify-center mb-6 mx-auto">
+                        <i class="fas fa-truck-loading text-3xl text-blue-600"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 text-center mb-4" data-translate-key="service_self_delivery_title">Self Delivery</h3>
+                    <p class="text-gray-600 text-center mb-6" data-translate-key="service_self_delivery_desc">Deliver your vehicle to our facility</p>
+                    <a href="https://app.mtlworld.com/" target="_blank" class="w-full bg-blue-600 text-white text-center py-3 px-6 rounded-lg hover:bg-blue-700 transition-colors" style="display: block" data-translate-key="service_schedule_btn">
+                        Schedule Appointment
+                    </a>
+                </div>
+                <div class="bg-white rounded-3xl p-8 shadow-2xl hover:shadow-xl transition-all duration-300 hover:-translate-y-2">
+                    <div class="w-20 h-20 bg-blue-100 rounded-2xl flex items-center justify-center mb-6 mx-auto">
+                        <i class="fas fa-shipping-fast text-3xl text-blue-600"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 text-center mb-4" data-translate-key="service_dispatch_title">MTL Dispatch</h3>
+                    <p class="text-gray-600 text-center mb-6" data-translate-key="service_dispatch_desc">Professional vehicle dispatch services</p>
+                    <a href="https://app.mtlworld.com/delivery" target="_blank" class="w-full bg-blue-600 text-white text-center py-3 px-6 rounded-lg hover:bg-blue-700 transition-colors" style="display: block" data-translate-key="service_get_started_btn">
+                        Get Started
+                    </a>
+                </div>
+                <div class="bg-white rounded-3xl p-8 shadow-2xl hover:shadow-xl transition-all duration-300 hover:-translate-y-2">
+                    <div class="w-20 h-20 bg-blue-100 rounded-2xl flex items-center justify-center mb-6 mx-auto">
+                        <i class="fas fa-calculator text-3xl text-blue-600"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 text-center mb-4" data-translate-key="service_quotes_title">Instant Quotes</h3>
+                    <p class="text-gray-600 text-center mb-6" data-translate-key="service_quotes_desc">Get competitive pricing instantly</p>
+                    <button onclick="openQuoteModal()" class="w-full bg-blue-600 text-white text-center py-3 px-6 rounded-lg hover:bg-blue-700 transition-colors" style="display: block" data-translate-key="service_request_quote_btn">
+                        Request Quote
+                    </button>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-16">
+                <div class="bg-white rounded-3xl p-8 border-gray-200 border shadow">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mr-4">
+                            <i class="fas fa-globe text-xl text-blue-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-800" data-translate-key="service_global_title">Global Coverage</h3>
+                    </div>
+                    <p class="text-gray-600" data-translate-key="service_global_desc">Worldwide shipping to all major ports and destinations</p>
+                </div>
+                <div class="bg-white rounded-3xl p-8 border-gray-200 border shadow">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mr-4">
+                            <i class="fas fa-lock text-xl text-blue-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-800" data-translate-key="service_secure_title">Secure Handling</h3>
+                    </div>
+                    <p class="text-gray-600" data-translate-key="service_secure_desc">24/7 monitored facilities with advanced security systems</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="quoteModal" class="fixed inset-0 bg-black bg-opacity-60 backdrop-blur-lg hidden items-center justify-center p-4" style="z-index: 7000;">
+        <div class="bg-white rounded-3xl shadow-2xl w-full max-w-4xl max-h-[90vh] overflow-y-auto">
+            <div class="sticky top-0 bg-white rounded-t-3xl p-6 border-b border-gray-200 z-10">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 bg-blue-100 rounded-2xl flex items-center justify-center">
+                            <i class="fas fa-calculator text-xl text-blue-600"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-800" data-translate-key="modal_quote_title">Request a Quote</h3>
+                    </div>
+                    <button onclick="closeQuoteModal()" class="text-gray-400 hover:text-gray-600 text-2xl">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="p-6">
+                <form id="quoteForm" method="POST" action="{% url 'index' lang %}" class="space-y-6">
+                    {% csrf_token %}
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="{{ form2.first_name.id_for_label }}" class="block text-gray-800 font-semibold mb-2" data-translate-key="modal_fname">First Name *</label>
+                            {{ form2.first_name }}
+                            {{ form2.first_name.errors }}
+                        </div>
+                        <div>
+                            <label for="{{ form2.last_name.id_for_label }}" class="block text-gray-800 font-semibold mb-2" data-translate-key="modal_lname">Last Name *</label>
+                            {{ form2.last_name }}
+                            {{ form2.last_name.errors }}
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="{{ form2.phone_number.id_for_label }}" class="block text-gray-800 font-semibold mb-2" data-translate-key="phone_numberl">Phone Number *</label>
+                            {{ form2.phone_number }}
+                            {{ form2.phone_number.errors }}
+                        </div>
+                        <div>
+                            <label for="{{ form2.emai.id_for_label }}" class="block text-gray-800 font-semibold mb-2" data-translate-key="email_addressl">Email Address *</label>
+                            {{ form2.email }}
+                            {{ form2.email.errors }}
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="{{ form2.company_name.id_for_label }}" class="block text-gray-800 font-semibold mb-2" data-translate-key="company_namel">Company Name</label>
+                            {{ form2.company_name }}
+                            {{ form2.company_name.errors }}
+                        </div>
+                        <div>
+                            <label for="{{ form2.how_find_us.id_for_label }}" class="block text-gray-800 font-semibold mb-2" data-translate-key="how_find_usl">How did you find us? *</label>
+                            {{ form2.how_find_us }}
+                            {{ form2.how_find_us.errors }}
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="{{ form2.origin_port.id_for_label }}" class="block text-gray-800 font-semibold mb-2" data-translate-key="origin_portl">Origin Port *</label>
+                            {{ form2.origin_port }}
+                            {{ form2.origin_port.errors }}
+                        </div>
+                        <div>
+                            <label for="{{ form2.destination_port.id_for_label }}" class="block text-gray-800 font-semibold mb-2" data-translate-key="destination_portl">Destination Port *</label>
+                            {{ form2.destination_port }}
+                            {{ form2.destination_port.errors }}
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="{{ form2.project_description.id_for_label }}" class="block text-gray-800 font-semibold mb-2" data-translate-key="modal_project_desc_label">
+                            Please, describe your project:
+                        </label>
+                        <p class="text-gray-600 text-sm mb-3" data-translate-key="modal_project_desc_details">
+                            Indicate the deadline, attach the necessary documents, special requirements, etc.
+                        </p>
+                        {{ form2.project_description }}
+                        {{ form2.project_description.errors }}
+                    </div>
+                    <div class="bg-gray-100 p-4 rounded-xl border border-gray-200">
+                         <label for="{{ form2.sms_agreement.id_for_label }}" class="flex items-start">
+                            {{ form2.sms_agreement }}&nbsp;
+                            <span class="text-gray-700 text-sm" data-translate-key="modal_sms_agreement">
+                                I agree to receive text messages related to my shipment. Message frequency may vary.
+                                Message and data rates may apply. Reply STOP to unsubscribe. Reply HELP for support.
+                                See our <a href="#" target="_blank" class="text-blue-600 hover:underline" data-translate-key="privacy_policy_link">Privacy Policy</a>.
+                            </span>
+                        </label>
+                        {{ form2.sms_agreement.errors }}
+                    </div>
+
+                    <div class="text-center">
+                        <button type="submit" class="bg-blue-600 text-white px-8 py-4 rounded-xl hover:bg-blue-700 transition-colors font-semibold text-lg" name="form_type" value="quote2">
+                            <i class="fas fa-paper-plane mr-2"></i>
+                            <span data-translate-key="submit_quote">Submit Quote Request</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openQuoteModal() {
+            document.getElementById('quoteModal').classList.remove('hidden');
+            document.getElementById('quoteModal').classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeQuoteModal() {
+            document.getElementById('quoteModal').classList.add('hidden');
+            document.getElementById('quoteModal').classList.remove('flex');
+            document.body.style.overflow = 'auto';
+        }
+
+        document.getElementById('quoteModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeQuoteModal();
+            }
+        });
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeQuoteModal();
+            }
+        });
+    </script>
+
+    <section class="py-20 bg-white" id="free-estimate">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="order-2 lg:order-2">
+                    <div class="relative rounded-3xl overflow-hidden shadow-2xl">
+                        <img src="{% static 'images/contact.jpg' %}" alt="MTL Customer Service" class="w-full h-[500px] object-cover" loading="lazy">
+                        <div class="absolute inset-0 bg-blue-900 bg-opacity-10"></div>
+                        <div class="absolute bottom-6 right-6 bg-white bg-opacity-90 rounded-xl p-4">
+                            <h3 class="text-xl font-bold text-gray-800" data-translate-key="24/7">24/7 Support</h3>
+                            <p class="text-gray-600" data-translate-key="always">Always here to help</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="order-1 lg:order-1">
+                    <div class="text-center lg:text-left">
+                        <h2 class="text-4xl font-bold text-blue-700 mb-6" data-translate-key="free_estimate_title">Call Now for a Free Estimate</h2>
+                        <p class="text-lg text-gray-700 mb-8 leading-relaxed" data-translate-key="free_estimate_description">
+                            Ready to ship? Get a competitive quote for your automotive purchase with our transparent pricing
+                            and professional service.
+                        </p>
+
+                        <div class="space-y-4 mb-8">
+                            <div class="flex items-center justify-center lg:justify-start">
+                                <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mr-4">
+                                    <i class="fas fa-phone text-blue-600"></i>
+                                </div>
+                                <div>
+                                    <a href="tel:+12018588600" class="text-xl font-bold text-gray-700 hover:text-blue-600">+1 (201) 858 8600</a>
+                                    <p class="text-gray-600 text-sm" data-translate-key="time-est">Mon-Fr: 8AM-7PM EST</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-center lg:justify-start">
+                                <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mr-4">
+                                    <i class="fas fa-envelope text-blue-600"></i>
+                                </div>
+                                <div>
+                                    <a href="mailto:support@mtlworld.com" class="text-xl font-semibold text-gray-700 hover:text-blue-600">support@mtlworld.com</a>
+                                    <p class="text-gray-600 text-sm" data-translate-key="response24">Response within 24 hours</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <a href="tel:+12018588600" class="bg-blue-600 text-white text-center py-3 px-6 rounded-lg hover:bg-blue-700 transition-colors w-100">
+                            <i class="fas fa-phone mr-3"></i>
+                            <span data-translate-key="call-now-us">Call Now</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-gray-50" id="cars-for-sale">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-blue-700 mb-4" data-translate-key="cars_for_sale_title">Cars for Sale</h2>
+                <div class="flex items-center justify-center gap-2 text-gray-600 flex-col-e">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span data-translate-key="car_delivery_location">Vehicle for delivery: </span>
+                    <a href="https://fit-hub-team.store/#:~:text=921%20Delancy%20St%2C%20Newark%2C%20NJ%2007105%2C%20USA" target="_blank" class="text-blue-600 hover:underline">
+                        921 Delancy St, Newark, NJ 07105, USA
+                    </a>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                {% for car in cars_for_sale %}
+                <div class="bg-white rounded-3xl overflow-hidden shadow-2xl hover:shadow-xl transition-all duration-300 hover:-translate-y-2">
+                    <a href="{{ car.link|default:'#' }}" target="_blank" class="block">
+                        <div class="relative h-48 overflow-hidden">
+                            {% if car.car_image %}
+                                <img src="{{ car.car_image.url }}"
+                                     alt="{{ car.title }}"
+                                     class="w-full h-full object-cover transition-transform duration-300 hover:scale-105" loading="lazy">
+                            {% else %}
+                                <div class="w-full h-full bg-gray-100 flex items-center justify-center">
+                                    <i class="fas fa-car text-4xl text-gray-400"></i>
+                                </div>
+                            {% endif %}
+
+                            <div class="absolute top-4 right-4">
+                                <span class="px-3 py-1 rounded-full text-sm font-semibold {% if car.is_available %}bg-green-100 text-green-800{% else %}bg-red-100 text-red-800{% endif %}">
+                                    {% if car.is_available %}<span data-translate-key="car_available">Available</span>{% else %}<span data-translate-key="car_sold">Sold</span>{% endif %}
+                                </span>
+                            </div>
+
+                            {% if car.is_free %}
+                            <div class="absolute top-4 left-4">
+                                <span class="px-3 py-1 rounded-full text-sm font-semibold bg-blue-100 text-blue-800" data-translate-key="free">
+                                    FREE
+                                </span>
+                            </div>
+                            {% endif %}
+                        </div>
+
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-gray-800 mb-3 line-clamp-2">{{ car.title }}</h3>
+
+                            <div class="space-y-2 mb-4">
+                                <div class="flex items-center gap-2 text-gray-600">
+                                    <i class="fas fa-barcode w-4"></i>
+                                    <span class="text-sm"><span data-translate-key="vin_label">VIN:</span> {{ car.vin }}</span>
+                                </div>
+                                <div class="flex items-center gap-2 text-gray-600">
+                                    <i class="fas fa-map-marker-alt w-4"></i>
+                                    <span class="text-sm">{{ car.location }}</span>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="text-2xl font-bold text-blue-600">
+                                    {% if car.price is None %}
+                                        <span data-translate-key="free">FREE</span>
+                                    {% elif car.is_free %}
+                                        <span data-translate-key="free">FREE</span>
+                                    {% else %}
+                                        ${{ car.price|floatformat:0 }}
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            <div class="bg-blue-600 text-white text-center py-3 px-6 rounded-lg hover:bg-blue-700 transition-colors" data-translate-key="car_view">
+                                View Details
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                {% empty %}
+                <div class="col-span-full text-center py-12">
+                    <div class="w-20 h-20 bg-gray-100 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-car text-3xl text-gray-600"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4" data-translate-key="no-car">No Cars Available</h3>
+                    <p class="text-gray-600" data-translate-key="no-car-check">Check back later for new inventory</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-white" id="visit-office">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <div class="text-center lg:text-left">
+                        <h2 class="text-4xl font-bold text-blue-700 mb-6" data-translate-key="visit">Visit Our Office</h2>
+                        <p class="text-lg text-gray-700 mb-8 leading-relaxed" data-translate-key="visit-info">
+                            Come see us at our headquarters in Newark, NJ. We're conveniently located and ready
+                            to assist you with all your logistics needs in our modern facilities.
+                        </p>
+
+                        <div class="space-y-4 mb-8">
+                            <div class="flex items-center p-4 bg-gray-50 rounded-xl">
+                                <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mr-4">
+                                    <i class="fas fa-building text-blue-600"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-800" data-translate-key="headquarters">MTL Headquarters</h4>
+                                    <p class="text-gray-600">300 West Service Road</p>
+                                    <p class="text-gray-500">Staten Island, NY 10314</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center p-4 bg-gray-50 rounded-xl">
+                                <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mr-4">
+                                    <i class="fas fa-clock text-blue-600"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-800" data-translate-key="business_hours">Business Hours</h4>
+                                    <p class="text-gray-600" data-translate-key="working">Monday - Friday: 6:00 AM - 9:00 PM</p>
+                                    <p class="text-gray-500" data-translate-key="no-working">Saturday - Sunday: Day off</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="relative rounded-3xl overflow-hidden shadow-2xl">
+                        <div class="contacts__map w-full h-[500px]">
+                            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3029.9812698113265!2d-74.19643622335744!3d40.58616884530832!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c24b600f9ec555%3A0x3f5d3b5862d91897!2s300%20West%20Service%20Road%2C%20Staten%20Island%2C%20NY%2010314%2C%20USA!5e0!3m2!1sen!2sus!4v1757453191007!5m2!1sen!2sus" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="py-12 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-wrap justify-center items-center gap-8">
+                <a href="https://www.bbb.org/us/nj/bayonne/profile/freight-forwarding/marine-transport-logistics-inc-0221-90021142"
+                   target="_blank"
+                   class="group">
+                    <div class="bg-white rounded-xl p-6 w-40 h-32 flex items-center justify-center transition-transform hover:scale-105 shadow">
+                        <img src="{% static 'images/footer_1.png' %}" alt="BBB Accreditation" class="max-w-full max-h-16 object-contain" loading="lazy">
+                    </div>
+                </a>
+
+                <a href="https://us.norton.com/"
+                   target="_blank"
+                   class="group">
+                    <div class="bg-white rounded-xl p-6 w-40 h-32 flex items-center justify-center transition-transform hover:scale-105 shadow">
+                        <img src="{% static 'images/footer_2.png' %}" alt="Norton Secured" class="max-w-full max-h-16 object-contain" loading="lazy">
+                    </div>
+                </a>
+
+                <a href="https://www.mcafee.com/"
+                   target="_blank"
+                   class="group">
+                    <div class="bg-white rounded-xl p-6 w-40 h-32 flex items-center justify-center transition-transform hover:scale-105 shadow">
+                        <img src="{% static 'images/footer_3.png' %}" alt="McAfee Secure" class="max-w-full max-h-16 object-contain" loading="lazy">
+                    </div>
+                </a>
+
+                <a href="https://www.cbp.gov/"
+                   target="_blank"
+                   class="group">
+                    <div class="bg-white rounded-xl p-6 w-40 h-32 flex items-center justify-center transition-transform hover:scale-105 shadow">
+                        <img src="{% static 'images/footer_4.png' %}" alt="U.S Customs" class="max-w-full max-h-16 object-contain" loading="lazy">
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    
+    <!-- Mobile Bottom Navigation -->
+    <nav class="mobile-bottom-nav">
+        <a href="#home" class="mobile-nav-item">
+            <i class="fas fa-home"></i>
+            <span data-translate-key="home">Home</span>
+        </a>
+        <a href="{% if current_lang_code and current_lang_code != 'en' %}/{{ current_lang_code }}/#why-mtl{% else %}/#why-mtl{% endif %}" class="mobile-nav-item">
+            <i class="fas fa-info-circle"></i>
+            <span data-translate-key="about_us">About</span>
+        </a>
+        <a href="{% if current_lang_code and current_lang_code != 'en' %}/{{ current_lang_code }}/#services-block{% else %}/#services-block{% endif %}" class="mobile-nav-item">
+            <i class="fas fa-cogs"></i>
+            <span data-translate-key="services-h">Services</span>
+        </a>
+        <a href="https://app.mtlworld.com/" target="_blank" class="mobile-nav-item">
+            <i class="fas fa-calendar-check"></i>
+            <span data-translate-key="appointment">Appointment</span>
+        </a>
+        <a href="{% if current_lang_code and current_lang_code != 'en' %}/{{ current_lang_code }}/#cars-for-sale{% else %}/#cars-for-sale{% endif %}" class="mobile-nav-item">
+            <i class="fas fa-car"></i>
+            <span data-translate-key="cars_for_sale">Cars</span>
+        </a>
+        <a href="{% if current_lang_code and current_lang_code != 'en' %}/{{ current_lang_code }}/#visit-office{% else %}/#visit-office{% endif %}" class="mobile-nav-item">
+            <i class="fas fa-envelope"></i>
+            <span data-translate-key="contact">Contact</span>
+        </a>
+        
+    </nav>
+
+{% endblock %}
+
+<\!-- Quote Success Modal -->
+<div id="quoteSuccessModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50" style="display: none;">
+    <div class="bg-white rounded-2xl p-8 max-w-2xl w-full mx-4 relative animate-fadeIn">
+        <button onclick="closeQuoteModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 text-2xl">&times;</button>
+        
+        <div class="text-center">
+            <div class="w-20 h-20 mx-auto mb-6 bg-blue-500 rounded-full flex items-center justify-center">
+                <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+            </div>
+            
+            <h2 class="text-3xl font-bold text-blue-900 mb-4" data-translate-key="quote_success_title">
+                Thank You for Your Request\!
+            </h2>
+            
+            <p class="text-blue-700 text-lg mb-6" data-translate-key="quote_success_message">
+                We have received your quote request and our team will contact you within 24 hours.
+            </p>
+            
+            <div class="bg-blue-50 rounded-xl p-6 mb-6">
+                <h3 class="text-xl font-semibold text-blue-900 mb-4" data-translate-key="whats_next">
+                    What happens next?
+                </h3>
+                <ul class="text-left space-y-3 text-blue-800">
+                    <li class="flex items-start gap-3">
+                        <span class="text-blue-600 font-bold">1.</span>
+                        <span data-translate-key="next_step_1">Our specialist will reach out to you</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="text-blue-600 font-bold">2.</span>
+                        <span data-translate-key="next_step_2">We'll prepare a detailed quote</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="text-blue-600 font-bold">3.</span>
+                        <span data-translate-key="next_step_3">You'll receive comprehensive solution</span>
+                    </li>
+                </ul>
+            </div>
+            
+            <button onclick="closeQuoteModal()" class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-lg transition-colors">
+                <span data-translate-key="close">Close</span>
+            </button>
+        </div>
+    </div>
+</div>
+
+<style>
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+.animate-fadeIn {
+    animation: fadeIn 0.3s ease-out;
+}
+</style>
+
+<script>
+function showQuoteSuccessModal() {
+    const modal = document.getElementById('quoteSuccessModal');
+    if (modal) {
+        modal.style.display = 'flex';
+        modal.classList.remove('hidden');
+        if (window.ModalManager && typeof window.ModalManager.open === 'function') {
+            window.ModalManager.open();
+        }
+    }
+}
+
+function closeQuoteModal() {
+    const modal = document.getElementById('quoteSuccessModal');
+    if (modal) {
+        modal.style.display = 'none';
+        modal.classList.add('hidden');
+        if (window.ModalManager && typeof window.ModalManager.close === 'function') {
+            window.ModalManager.close();
+        }
+    }
+}
+
+// Check if we should show modal on page load
+document.addEventListener('DOMContentLoaded', function() {
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('quote_submitted') === 'true') {
+        setTimeout(showQuoteSuccessModal, 300);
+        // Remove parameter from URL
+        window.history.replaceState({}, document.title, window.location.pathname);
+    }
+});
+</script>

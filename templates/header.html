@@ -1,0 +1,61 @@
+{% load static %}
+{% load custom_filters %}
+
+<header class="header" id="header">
+    <div class="header__container">
+        <div class="header__left">
+            <a href="/" class="header__logo">
+                <img src="{% static 'images/logo.webp' %}" alt="Logo" class="header__logo-img">
+            </a>
+        </div>
+        <div class="header__center">
+            <nav class="header__nav">
+                <a href="{% if current_lang_code and current_lang_code != 'en' %}/{{ current_lang_code }}/#home{% else %}/#home{% endif %}" class="header__nav-link" data-translate-key="home">Home</a>
+                <a href="{% if current_lang_code and current_lang_code != 'en' %}/{{ current_lang_code }}/#why-mtl{% else %}/#why-mtl{% endif %}" class="header__nav-link" data-translate-key="about_us">About us</a>
+                <a href="{% if current_lang_code and current_lang_code != 'en' %}/{{ current_lang_code }}/#services-block{% else %}/#services-block{% endif %}" class="header__nav-link" data-translate-key="services-h">Services</a>
+                <a href="https://app.mtlworld.com/" target="_blank" class="header__nav-link" data-translate-key="appointment">Appointment</a>
+                <a href="{% if current_lang_code and current_lang_code != 'en' %}/{{ current_lang_code }}/#cars-for-sale{% else %}/#cars-for-sale{% endif %}" class="header__nav-link" data-translate-key="cars_for_sale">Cars for Sale</a>
+                <a href="{% if current_lang_code and current_lang_code != 'en' %}/{{ current_lang_code }}/#visit-office{% else %}/#visit-office{% endif %}" class="header__nav-link" data-translate-key="contact">Contact</a>
+                 <a href="tel:+12018588600" class="header__phone--mobile">
+                    <i class="fas fa-phone-alt"></i>
+                    <span data-translate-key="phone_number_header">+1 (201) 858 8600</span>
+                </a>
+            </nav>
+        </div>
+        <div class="header__right">
+            <a href="tel:+12018588600" class="header__phone">
+                <i class="fas fa-phone-alt"></i>
+                <span data-translate-key="phone_number_header">+1 (201) 858 8600</span>
+            </a>
+
+            <div class="language-switcher" data-current-lang="{{ current_lang_code }}">
+                {% for lang in languages %}
+                    {% if lang.code == current_lang_code %}
+                    <div class="current-lang">
+                        {% if lang.icon %}
+                            <span><img src="{% static 'images/flags/' %}{{ lang.icon }}" alt="{{ lang.code }}" class="w-5 h-5 inline-block"></span> {{ lang.code|upper }}
+                        {% else %}
+                            <span class="fi fi-{{ lang.code|flag_code }}"></span> {{ lang.code|upper }}
+                        {% endif %}
+                    </div>
+                    {% endif %}
+                {% endfor %}
+                <ul class="lang-dropdown">
+                    {% for lang in languages %}
+                     <li>
+                        <a href="{% if lang.code == 'en' %}/{% else %}/{{ lang.code }}/{% endif %}" data-lang="{{ lang.code }}">
+                            {% if lang.icon %}
+                                <span><img src="{% static 'images/flags/' %}{{ lang.icon }}" alt="{{ lang.code }}" class="w-5 h-5 inline-block"></span> {{ lang.name }}
+                            {% else %}
+                                <span class="fi fi-{{ lang.code|flag_code }}"></span> {{ lang.name }}
+                            {% endif %}
+                        </a>
+                     </li>
+                    {% endfor %}
+                </ul>
+            </div>
+            <a href="https://customer.app.mtlworld.com/" target="_blank" class="header__nav-link" data-translate-key="login">Login</a>
+            <div class="header__burger"><span></span><span></span><span></span></div>
+        </div>
+    </div>
+</header>

@@ -1,0 +1,22 @@
+[Unit]
+Description=MTL Translation API Service
+After=network.target
+
+[Service]
+Type=simple
+User=gpt-server
+WorkingDirectory=/home/gpt-server/mtl-translation-api
+ExecStart=/home/gpt-server/mtl-translation-api/venv/bin/python mtl_translation_api.py
+Restart=always
+RestartSec=10
+
+# Логи
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=mtl-translation-api
+
+# Переменные окружения
+Environment="PYTHONUNBUFFERED=1"
+
+[Install]
+WantedBy=multi-user.target

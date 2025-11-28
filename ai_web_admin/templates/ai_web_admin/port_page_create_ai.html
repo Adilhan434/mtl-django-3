@@ -1,0 +1,401 @@
+{% extends 'ai_web_admin/base.html' %}
+
+{% block title %}AI Post Generator{% endblock %}
+
+{% block extra_css %}
+<style>
+    body { background: #f8f9fa; }
+    
+    .top-bar {
+        background: white;
+        padding: 0.5rem 1rem;
+        border-bottom: 1px solid #e2e8f0;
+        display: flex;
+        justify-content: flex-end;
+    }
+    
+    .main-layout {
+        display: grid;
+        grid-template-columns: 380px 1fr;
+        gap: 1rem;
+        padding: 1rem;
+        max-width: 1600px;
+        margin: 0 auto;
+    }
+    
+    .card {
+        background: white;
+        border: 1px solid #e2e8f0;
+        border-radius: 6px;
+        padding: 1rem;
+    }
+    
+    .form-group {
+        margin-bottom: 0.75rem;
+    }
+    
+    .form-label {
+        font-size: 0.75rem;
+        font-weight: 600;
+        margin-bottom: 0.25rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: #2d3748;
+    }
+    
+    .form-control {
+        padding: 0.5rem;
+        font-size: 0.875rem;
+        width: 100%;
+        border: 1px solid #cbd5e0;
+        border-radius: 4px;
+    }
+    
+    textarea.form-control {
+        resize: vertical;
+        font-family: inherit;
+        line-height: 1.6;
+    }
+    
+    .char-counter {
+        font-size: 0.7rem;
+        color: #718096;
+        font-weight: 500;
+    }
+    
+    .char-counter.over-limit { color: #e53e3e; font-weight: 600; }
+    .char-counter.good { color: #38a169; }
+    
+    .status-badge {
+        display: inline-block;
+        padding: 0.15rem 0.4rem;
+        border-radius: 10px;
+        font-size: 0.65rem;
+        font-weight: 600;
+        margin-left: 0.5rem;
+    }
+    
+    .status-badge.success { background: #d1fae5; color: #065f46; }
+    .status-badge.generating { background: #dbeafe; color: #1e40af; }
+    
+    .url-preview {
+        background: #f0fdf4;
+        padding: 0.75rem;
+        border-radius: 6px;
+        border: 1px solid #86efac;
+        margin-top: 0.5rem;
+    }
+    
+    .url-preview label {
+        color: #059669;
+        font-size: 0.7rem;
+        font-weight: 600;
+        margin-bottom: 0.25rem;
+        display: block;
+    }
+    
+    .url-preview code {
+        color: #059669;
+        font-size: 0.85rem;
+        font-weight: 600;
+        word-break: break-all;
+    }
+    
+    .action-buttons {
+        position: sticky;
+        bottom: 0;
+        background: white;
+        padding: 0.75rem 1rem;
+        border-top: 2px solid #e2e8f0;
+        display: flex;
+        gap: 0.5rem;
+        justify-content: flex-end;
+        box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+        margin-top: 1rem;
+    }
+    
+    .btn {
+        padding: 0.5rem 1rem;
+        font-size: 0.875rem;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="top-bar">
+    <a href="{% url 'ai_web_admin:port_pages_dashboard' %}" class="btn btn-secondary btn-sm">
+        <i class="fas fa-arrow-left"></i> Back
+    </a>
+</div>
+
+<form method="POST" enctype="multipart/form-data" id="postForm">
+    {% csrf_token %}
+    
+    <div class="main-layout">
+        <!-- LEFT COLUMN -->
+        <div class="left-column">
+            <div class="card">
+                <!-- Meta Title -->
+                <div class="form-group">
+                    <label class="form-label">
+                        <span>Meta Title <span style="color: red;">*</span></span>
+                        <span class="char-counter" id="metaTitleCounter">0/60 (avg: 55)</span>
+                    </label>
+                    <input type="text" name="meta_title" class="form-control" maxlength="60" id="metaTitle" readonly required>
+                    <span class="status-badge generating" id="status_meta_title">generating...</span>
+                </div>
+                
+                <!-- URL Preview -->
+                <div class="url-preview">
+                    <label>🔗 URL Preview:</label>
+                    <code id="urlPreview">/ports/your-url/</code>
+                </div>
+                
+                <!-- Meta Description -->
+                <div class="form-group" style="margin-top: 1rem;">
+                    <label class="form-label">
+                        <span>Meta Description <span style="color: red;">*</span></span>
+                        <span class="char-counter" id="metaDescCounter">0/160 (avg: 140)</span>
+                    </label>
+                    <textarea name="meta_description" class="form-control" rows="3" maxlength="160" id="metaDescription" readonly required></textarea>
+                    <span class="status-badge generating" id="status_meta_description">generating...</span>
+                </div>
+                
+                <!-- H1 Title -->
+                <div class="form-group">
+                    <label class="form-label">
+                        <span>H1 Title <span style="color: red;">*</span></span>
+                        <span class="char-counter" id="h1TitleCounter">0/70 (avg: 55)</span>
+                    </label>
+                    <input type="text" name="h1_title" class="form-control" id="h1Title" readonly required>
+                    <span class="status-badge generating" id="status_h1_title">generating...</span>
+                </div>
+                
+                <!-- Language -->
+                <div class="form-group">
+                    <label class="form-label">
+                        <span>Language <span style="color: red;">*</span></span>
+                    </label>
+                    <select name="language" class="form-control" required>
+                        <option value="1" selected>English</option>
+                    </select>
+                </div>
+                
+                <!-- Focus Keyword -->
+                <div class="form-group">
+                    <label class="form-label">
+                        <span>Focus Keyword <span style="color: red;">*</span></span>
+                    </label>
+                    <input type="text" name="focus_keyword" class="form-control" id="focusKeyword" readonly required>
+                    <span class="status-badge generating" id="status_focus_keyword">generating...</span>
+                </div>
+                
+                <!-- Secondary Keywords -->
+                <div class="form-group">
+                    <label class="form-label">
+                        <span>Secondary Keywords</span>
+                    </label>
+                    <textarea name="secondary_keywords" class="form-control" rows="3" id="secondaryKeywords" readonly></textarea>
+                    <span class="status-badge generating" id="status_secondary_keywords">generating...</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- RIGHT COLUMN -->
+        <div class="right-column">
+            <div class="card" style="flex: 1; display: flex; flex-direction: column;">
+                <div class="form-group" style="flex: 1; display: flex; flex-direction: column;">
+                    <label class="form-label">
+                        <span>Body Content <span style="color: red;">*</span></span>
+                        <span class="char-counter" id="contentCounter">0 words (300-1000 words)</span>
+                    </label>
+                    <textarea name="content" class="form-control" id="mainContent" readonly required style="flex: 1; min-height: 600px;"></textarea>
+                    <span class="status-badge generating" id="status_content" style="margin-top: 0.5rem;">generating...</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <input type="hidden" name="port_name" id="portName">
+    <input type="hidden" name="port_code" id="portCode">
+    <input type="hidden" name="continent" id="continent" value="International">
+    
+    <div class="action-buttons">
+        <button type="button" class="btn btn-secondary" onclick="window.location.href='{% url 'ai_web_admin:port_pages_dashboard' %}'">
+            <i class="fas fa-times"></i> Cancel
+        </button>
+        <button type="submit" name="action" value="save_draft" class="btn btn-secondary">
+            <i class="fas fa-save"></i> Save as Draft
+        </button>
+        <button type="submit" name="action" value="publish" class="btn btn-success">
+            <i class="fas fa-check-circle"></i> Publish
+        </button>
+    </div>
+</form>
+
+<script>
+// Real shipping destinations (cities, countries, ports)
+const shippingDestinations = [
+    // Europe
+    'Dubai', 'Germany', 'Rotterdam', 'Klaipeda', 'Hamburg', 'Antwerp',
+    'Poland', 'Lithuania', 'Netherlands', 'Belgium', 'UK', 'France',
+    // Middle East
+    'UAE', 'Saudi Arabia', 'Kuwait', 'Qatar', 'Bahrain', 'Oman',
+    // Asia
+    'Shanghai', 'Singapore', 'Japan', 'South Korea', 'Thailand', 'Vietnam',
+    'China', 'India', 'Malaysia', 'Australia', 'New Zealand',
+    // CIS
+    'Georgia', 'Poti', 'Batumi', 'Baku', 'Azerbaijan',
+    // Other
+    'Mexico', 'Brazil', 'Egypt', 'South Africa'
+];
+
+// Vehicle types for variation
+const vehicleTypes = [
+    'Car', 'Vehicle', 'Motorcycle', 'Boat', 'Auto', 'RV', 'Truck'
+];
+
+// Character counters
+function updateCharCounter(inputId, counterId, max, avg) {
+    const input = document.getElementById(inputId);
+    const counter = document.getElementById(counterId);
+    
+    input.addEventListener('input', function() {
+        const length = this.value.length;
+        counter.textContent = `${length}/${max} (avg: ${avg})`;
+        
+        if (length > max) {
+            counter.classList.add('over-limit');
+            counter.classList.remove('good');
+        } else if (length >= avg - 5 && length <= avg + 5) {
+            counter.classList.add('good');
+            counter.classList.remove('over-limit');
+        } else {
+            counter.classList.remove('over-limit', 'good');
+        }
+    });
+}
+
+// Word counter
+function updateWordCounter() {
+    const content = document.getElementById('mainContent');
+    const counter = document.getElementById('contentCounter');
+    
+    content.addEventListener('input', function() {
+        const words = this.value.trim().split(/\s+/).filter(w => w.length > 0).length;
+        counter.textContent = `${words} words (300-1000 words)`;
+        
+        if (words < 300 || words > 1000) {
+            counter.style.color = '#e53e3e';
+        } else {
+            counter.style.color = '#38a169';
+        }
+    });
+}
+
+// Initialize counters
+updateCharCounter('metaTitle', 'metaTitleCounter', 60, 55);
+updateCharCounter('metaDescription', 'metaDescCounter', 160, 140);
+updateCharCounter('h1Title', 'h1TitleCounter', 70, 55);
+updateWordCounter();
+
+// Auto-start on page load
+window.addEventListener('load', async function() {
+    await selectTopicAndGenerate();
+});
+
+async function selectTopicAndGenerate() {
+    // Select random destination and vehicle type
+    const destination = shippingDestinations[Math.floor(Math.random() * shippingDestinations.length)];
+    const vehicleType = vehicleTypes[Math.floor(Math.random() * vehicleTypes.length)];
+    
+    // Create logical topic name: "Car Shipping to Dubai"
+    const topicName = `${vehicleType} Shipping to ${destination}`;
+    
+    // Fill basic fields
+    document.getElementById('portName').value = topicName;
+    
+    // Create URL slug: "car-shipping-to-dubai"
+    const urlSlug = topicName.toLowerCase()
+        .replace(/\s+/g, '-')
+        .replace(/[^a-z0-9-]/g, '');
+    document.getElementById('portCode').value = urlSlug;
+    
+    // Generate all fields
+    await generateAllFields(topicName);
+}
+
+async function generateAllFields(topicName) {
+    const fields = [
+        {id: 'metaTitle', name: 'meta_title'},
+        {id: 'metaDescription', name: 'meta_description'},
+        {id: 'h1Title', name: 'h1_title'},
+        {id: 'focusKeyword', name: 'focus_keyword'},
+        {id: 'secondaryKeywords', name: 'secondary_keywords'},
+        {id: 'mainContent', name: 'content'},
+    ];
+    
+    for (let field of fields) {
+        const badge = document.getElementById('status_' + field.name);
+        badge.textContent = 'generating...';
+        badge.className = 'status-badge generating';
+        
+        try {
+            const response = await fetch('/admin-ai-web-system/api/generate-field/', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': '{{ csrf_token }}'
+                },
+                body: JSON.stringify({
+                    port_name: topicName,
+                    field_name: field.name
+                })
+            });
+            
+            const data = await response.json();
+            
+            if (data.success) {
+                const element = document.getElementById(field.id);
+                await typeText(element, data.content);
+                element.removeAttribute('readonly');
+                
+                badge.textContent = '✓';
+                badge.className = 'status-badge success';
+                
+                // Update URL after meta_title
+                if (field.name === 'meta_title') {
+                    const slug = data.content.toLowerCase()
+                        .replace(/[^a-z0-9\s-]/g, '')
+                        .replace(/\s+/g, '-')
+                        .substring(0, 50);
+                    document.getElementById('portCode').value = slug;
+                    document.getElementById('urlPreview').textContent = `/ports/${slug}/`;
+                }
+                
+                // Trigger counter update
+                element.dispatchEvent(new Event('input'));
+            }
+        } catch (error) {
+            console.error('Error:', error);
+            badge.textContent = '✗';
+        }
+        
+        await new Promise(resolve => setTimeout(resolve, 200));
+    }
+}
+
+async function typeText(element, text) {
+    element.value = '';
+    const words = text.split(' ');
+    
+    for (let i = 0; i < words.length; i++) {
+        element.value += (i > 0 ? ' ' : '') + words[i];
+        if (i % 5 === 0) {
+            await new Promise(resolve => setTimeout(resolve, 30));
+        }
+    }
+}
+</script>
+{% endblock %}

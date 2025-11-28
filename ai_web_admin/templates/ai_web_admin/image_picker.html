@@ -1,0 +1,184 @@
+{% extends "ai_web_admin/base.html" %}
+{% load static %}
+
+{% block title %}Image Picker - MTL Admin{% endblock %}
+
+{% block content %}
+<div class="container mx-auto px-4 py-8">
+    <div class="max-w-4xl mx-auto">
+        <!-- Header -->
+        <div class="flex justify-between items-center mb-8">
+            <div>
+                <h1 class="text-3xl font-bold text-gray-900">Image Picker</h1>
+                <p class="text-gray-600 mt-2">Select images for port pages</p>
+            </div>
+            <div class="text-right">
+                <div class="text-sm text-gray-600">Approved Images</div>
+                <div class="text-2xl font-bold text-blue-600" id="approved-count">{{ approved_count }}</div>
+                <a href="{% url 'ai_web_admin:approved_images' %}" class="text-sm text-blue-600 hover:underline">View All</a>
+            </div>
+        </div>
+
+        <!-- Keyword Selector -->
+        <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+            <label class="block text-sm font-medium text-gray-700 mb-2">Search Keyword</label>
+            <select id="keyword-select" class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                {% for keyword in keywords %}
+                <option value="{{ keyword }}">{{ keyword|title }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <!-- Image Display -->
+        <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+            <div class="text-center mb-4">
+                <div class="text-sm text-gray-600 mb-2">
+                    Keyword: <span id="current-keyword" class="font-semibold">shipping</span> | 
+                    ID: <span id="current-id" class="font-semibold">0</span>
+                </div>
+            </div>
+            
+            <div class="relative bg-gray-100 rounded-lg overflow-hidden" style="height: 400px;">
+                <img id="preview-image" 
+                     src="" 
+                     alt="Preview" 
+                     class="w-full h-full object-cover"
+                     style="display: none;">
+                <div id="loading" class="absolute inset-0 flex items-center justify-center">
+                    <div class="text-gray-500">Loading...</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="grid grid-cols-2 gap-4">
+            <button id="reject-btn" 
+                    class="bg-red-500 hover:bg-red-600 text-white font-semibold py-4 px-6 rounded-lg transition-colors flex items-center justify-center gap-2">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+                Reject (Next Image)
+            </button>
+            
+            <button id="approve-btn" 
+                    class="bg-green-500 hover:bg-green-600 text-white font-semibold py-4 px-6 rounded-lg transition-colors flex items-center justify-center gap-2">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+                Approve & Save
+            </button>
+        </div>
+
+        <!-- Keyboard Shortcuts -->
+        <div class="mt-6 text-center text-sm text-gray-600">
+            <p>Keyboard shortcuts: <kbd class="px-2 py-1 bg-gray-200 rounded">←</kbd> Reject | <kbd class="px-2 py-1 bg-gray-200 rounded">→</kbd> Approve</p>
+        </div>
+    </div>
+</div>
+
+<script>
+let currentImageId = 0;
+let currentKeyword = 'shipping';
+
+// Load first image
+document.addEventListener('DOMContentLoaded', function() {
+    loadNextImage();
+    
+    // Keyword change
+    document.getElementById('keyword-select').addEventListener('change', function() {
+        currentKeyword = this.value;
+        currentImageId = 0;
+        loadNextImage();
+    });
+    
+    // Reject button
+    document.getElementById('reject-btn').addEventListener('click', function() {
+        loadNextImage();
+    });
+    
+    // Approve button
+    document.getElementById('approve-btn').addEventListener('click', function() {
+        approveImage();
+    });
+    
+    // Keyboard shortcuts
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'ArrowLeft') {
+            loadNextImage();
+        } else if (e.key === 'ArrowRight') {
+            approveImage();
+        }
+    });
+});
+
+function loadNextImage() {
+    const loading = document.getElementById('loading');
+    const image = document.getElementById('preview-image');
+    
+    loading.style.display = 'flex';
+    image.style.display = 'none';
+    
+    fetch(`/admin/get-random-image/?keyword=${currentKeyword}&current_id=${currentImageId}`)
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                currentImageId = data.image_id;
+                currentKeyword = data.keyword;
+                
+                image.src = data.image_url;
+                image.onload = function() {
+                    loading.style.display = 'none';
+                    image.style.display = 'block';
+                };
+                
+                document.getElementById('current-keyword').textContent = currentKeyword;
+                document.getElementById('current-id').textContent = currentImageId;
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            loading.textContent = 'Error loading image';
+        });
+}
+
+function approveImage() {
+    const formData = new FormData();
+    formData.append('image_id', currentImageId);
+    formData.append('keyword', currentKeyword);
+    formData.append('csrfmiddlewaretoken', '{{ csrf_token }}');
+    
+    fetch('/admin/approve-image/', {
+        method: 'POST',
+        body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            // Update counter
+            document.getElementById('approved-count').textContent = data.total_approved;
+            
+            // Show success animation
+            const btn = document.getElementById('approve-btn');
+            btn.classList.add('bg-green-700');
+            setTimeout(() => {
+                btn.classList.remove('bg-green-700');
+            }, 200);
+            
+            // Load next image
+            loadNextImage();
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        alert('Error approving image');
+    });
+}
+</script>
+
+<style>
+kbd {
+    font-family: monospace;
+    font-size: 0.9em;
+}
+</style>
+{% endblock %}

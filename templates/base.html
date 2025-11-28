@@ -1,0 +1,100 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="{{ lang|default:'en' }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% if page_title %}{{ page_title }}{% else %}Marine Transport Logistics{% endif %}</title>
+    <meta name="description" content="{% if meta_description %}{{ meta_description }}{% else %}Need to ship a car? Import and Export all types of vehicles. Cheapest moving between ports. Best auto transport shipping company.{% endif %}">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:title" content="{% if og_title %}{{ og_title }}{% else %}Marine Transport Logistics{% endif %}">
+    <meta property="og:description" content="{% if og_description %}{{ og_description }}{% else %}Need to ship a car? Import and Export all types of vehicles. Cheapest moving between ports. Best auto transport shipping company.{% endif %}">
+    <meta property="og:image" content="{% static 'images/og-image.jpg' %}">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/o_main.css' %}?v=1763931968">
+    <link rel="stylesheet" href="{% static 'css/modal-styles.css' %}?v=1763931968">
+    <link rel="stylesheet" href="{% static 'css/modal-open-zoom.css' %}?v=1763931968">
+    <link rel="stylesheet" href="{% static 'css/modal-open-transform.css' %}?v=1763931968">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flag-icons@6.6.6/css/flag-icons.min.css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        #map { height: 100%; width: 100%; }
+    </style>
+    <script>
+        window.SITE_URL = '/';
+        window.IS_HOME_PAGE = true;
+    </script>
+</head>
+<body>
+    <div id="page-wrapper" class="page-wrapper">
+    <span id="home"></span>
+
+    {% include 'header.html' %}
+
+    <main class="main">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    {% include "footer.html" %} <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="{% static 'js/modal-manager.js' %}?v=1763931968"></script>
+    <script src="{% static 'js/modal-functions.js' %}?v=1763931968"></script>
+    <script src="{% static 'js/modal-auction.js' %}?v=1763931968"></script>
+    <script src="{% static 'js/main.js' %}?v=1763931968"></script>
+    </div><!-- /#page-wrapper -->
+
+    {% block extra_js %}
+    {% endblock %}
+
+    <button id="scrollTopBtn"
+            class="fixed bottom-6 right-6 hidden bg-blue-600 text-white p-3 rounded-full shadow-lg hover:bg-blue-700 transition" style="width: 50px;">
+        ↑
+    </button>
+
+    <!-- Floating Social Icons -->
+    <div class="social-float" role="navigation" aria-label="Social media links">
+        <a class="social-icon facebook" href="{{ social_links.facebook }}" target="_blank" rel="noopener" aria-label="Facebook">
+            <i class="fab fa-facebook-f"></i>
+        </a>
+        <a class="social-icon instagram" href="{{ social_links.instagram }}" target="_blank" rel="noopener" aria-label="Instagram">
+            <i class="fab fa-instagram"></i>
+        </a>
+        <a class="social-icon telegram" href="{{ social_links.telegram }}" target="_blank" rel="noopener" aria-label="Telegram">
+            <i class="fab fa-telegram-plane"></i>
+        </a>
+    </div>
+
+    <script id="translations-data" type="application/json">
+        {{ translations_json|safe }}
+    </script>
+
+    <script src="{% static 'js/translation.js' %}"></script>
+
+    <script>
+        const scrollBtn = document.getElementById("scrollTopBtn");
+
+        window.addEventListener("scroll", () => {
+            if (window.scrollY > 200) {
+                scrollBtn.classList.remove("hidden");
+            } else {
+                scrollBtn.classList.add("hidden");
+            }
+        });
+
+        scrollBtn.addEventListener("click", () => {
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+        });
+    </script>
+
+
+</body>
+</html>

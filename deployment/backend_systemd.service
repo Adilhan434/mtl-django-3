@@ -1,0 +1,41 @@
+# ============================================
+# SYSTEMD SERVICE ДЛЯ GUNICORN (БЭК-ЕНД)
+# ============================================
+# Файл: /etc/systemd/system/mtlworld.service
+# 
+# Установка:
+# sudo cp /home/mtlworld/deployment/backend_systemd.service /etc/systemd/system/mtlworld.service
+# sudo systemctl daemon-reload
+# sudo systemctl enable mtlworld
+# sudo systemctl start mtlworld
+
+[Unit]
+Description=MTL World Django Application
+After=network.target postgresql.service
+Requires=postgresql.service
+
+[Service]
+Type=notify
+User=mtlworld
+Group=mtlworld
+WorkingDirectory=/home/mtlworld
+Environment="PATH=/home/mtlworld/venv/bin"
+ExecStart=/home/mtlworld/venv/bin/gunicorn \
+    --config /home/mtlworld/deployment/backend_gunicorn.conf.py \
+    mtl_django_project.wsgi:application
+
+# Перезапуск при падении
+Restart=always
+RestartSec=10
+
+# Ограничения ресурсов
+LimitNOFILE=65535
+MemoryLimit=2G
+
+# Логи
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=mtlworld
+
+[Install]
+WantedBy=multi-user.target

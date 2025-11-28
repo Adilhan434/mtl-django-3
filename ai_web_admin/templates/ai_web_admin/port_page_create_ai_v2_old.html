@@ -1,0 +1,335 @@
+{% extends 'ai_web_admin/base.html' %}
+
+{% block title %}Create New Post AI - AI Web System{% endblock %}
+
+{% block extra_css %}
+<style>
+    body { background: #f9fafb; }
+    
+    .container { max-width: 1200px; margin: 0 auto; padding: 1rem; }
+    
+    .header {
+        background: linear-gradient(135deg, #10b981, #3b82f6);
+        color: white;
+        padding: 1rem;
+        border-radius: 8px;
+        margin-bottom: 1rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    
+    .header h1 { margin: 0; font-size: 1.5rem; }
+    
+    .ai-status {
+        background: white;
+        padding: 1rem;
+        border-radius: 8px;
+        margin-bottom: 1rem;
+        border-left: 4px solid #10b981;
+    }
+    
+    .ai-status.generating { animation: pulse 2s infinite; }
+    
+    @keyframes pulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.7; }
+    }
+    
+    .form-compact {
+        background: white;
+        padding: 1rem;
+        border-radius: 8px;
+        margin-bottom: 1rem;
+    }
+    
+    .form-row {
+        display: grid;
+        grid-template-columns: 150px 1fr 30px;
+        gap: 0.5rem;
+        align-items: center;
+        margin-bottom: 0.5rem;
+        padding: 0.5rem;
+        border-radius: 4px;
+        transition: background 0.2s;
+    }
+    
+    .form-row:hover { background: #f9fafb; }
+    
+    .form-row label {
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: #374151;
+    }
+    
+    .form-row input,
+    .form-row textarea {
+        width: 100%;
+        padding: 0.4rem;
+        border: 1px solid #e5e7eb;
+        border-radius: 4px;
+        font-size: 0.8rem;
+    }
+    
+    .form-row textarea { min-height: 50px; resize: vertical; }
+    
+    .form-row.generating input,
+    .form-row.generating textarea {
+        border-color: #10b981;
+        background: linear-gradient(90deg, #f0fdf4 0%, #ffffff 100%);
+    }
+    
+    .status-icon { font-size: 1rem; }
+    
+    .btn {
+        padding: 0.6rem 1.2rem;
+        border-radius: 6px;
+        border: none;
+        font-size: 0.85rem;
+        font-weight: 600;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+    
+    .btn-primary {
+        background: linear-gradient(135deg, #3b82f6, #2563eb);
+        color: white;
+    }
+    
+    .btn-success {
+        background: linear-gradient(135deg, #10b981, #059669);
+        color: white;
+    }
+    
+    .btn-secondary { background: #f3f4f6; color: #374151; }
+    
+    .actions {
+        background: white;
+        padding: 1rem;
+        border-radius: 8px;
+        display: flex;
+        justify-content: space-between;
+        position: sticky;
+        bottom: 1rem;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="header">
+        <div>
+            <h1><i class="fas fa-robot"></i> Create New Post AI</h1>
+            <small>AI автоматически заполнит все поля</small>
+        </div>
+        <a href="{% url 'ai_web_admin:port_pages_dashboard' %}" class="btn btn-secondary">
+            <i class="fas fa-arrow-left"></i> Back
+        </a>
+    </div>
+    
+    <div class="ai-status" id="aiStatus">
+        <div id="statusText">
+            <i class="fas fa-circle-notch fa-spin"></i> <strong>AI генерирует контент...</strong>
+        </div>
+        <div id="currentField" style="margin-top: 0.5rem; font-size: 0.9rem; color: #6b7280;"></div>
+    </div>
+    
+    <form method="POST" enctype="multipart/form-data" id="postForm">
+        {% csrf_token %}
+        
+        <div class="form-compact">
+            <div class="form-row">
+                <label>Port Name *</label>
+                <input type="text" name="port_name" id="portName" required placeholder="Введите название порта">
+                <span class="status-icon" id="status_port_name"></span>
+            </div>
+            
+            <div class="form-row">
+                <label>Meta Title</label>
+                <input type="text" name="meta_title" id="metaTitle" readonly>
+                <span class="status-icon" id="status_meta_title"></span>
+            </div>
+            
+            <div class="form-row">
+                <label>Meta Description</label>
+                <textarea name="meta_description" id="metaDescription" readonly></textarea>
+                <span class="status-icon" id="status_meta_description"></span>
+            </div>
+            
+            <div class="form-row">
+                <label>H1 Title</label>
+                <input type="text" name="h1_title" id="h1Title" readonly>
+                <span class="status-icon" id="status_h1_title"></span>
+            </div>
+            
+            <div class="form-row">
+                <label>Introduction</label>
+                <textarea name="introduction" id="introduction" readonly></textarea>
+                <span class="status-icon" id="status_introduction"></span>
+            </div>
+            
+            <div class="form-row">
+                <label>Why Choose MTL</label>
+                <textarea name="why_choose_mtl" id="whyChooseMtl" readonly></textarea>
+                <span class="status-icon" id="status_why_choose_mtl"></span>
+            </div>
+            
+            <div class="form-row">
+                <label>Shipping Methods</label>
+                <textarea name="shipping_methods" id="shippingMethods" readonly></textarea>
+                <span class="status-icon" id="status_shipping_methods"></span>
+            </div>
+            
+            <div class="form-row">
+                <label>About Port</label>
+                <textarea name="about_port" id="aboutPort" readonly></textarea>
+                <span class="status-icon" id="status_about_port"></span>
+            </div>
+            
+            <div class="form-row">
+                <label>Shipping Process</label>
+                <textarea name="shipping_process" id="shippingProcess" readonly></textarea>
+                <span class="status-icon" id="status_shipping_process"></span>
+            </div>
+            
+            <div class="form-row">
+                <label>Documents</label>
+                <textarea name="required_documents" id="requiredDocuments" readonly></textarea>
+                <span class="status-icon" id="status_required_documents"></span>
+            </div>
+            
+            <div class="form-row">
+                <label>FAQ</label>
+                <textarea name="faq_section" id="faqSection" readonly></textarea>
+                <span class="status-icon" id="status_faq_section"></span>
+            </div>
+            
+            <div class="form-row">
+                <label>Image</label>
+                <input type="file" name="port_image" id="portImage" accept="image/*">
+                <span class="status-icon" id="status_image"></span>
+            </div>
+        </div>
+        
+        <input type="hidden" name="port_code" id="portCode">
+        <input type="hidden" name="country" id="country">
+        <input type="hidden" name="continent" id="continent" value="Europe">
+        <input type="hidden" name="language" value="1">
+        
+        <div class="actions">
+            <button type="button" class="btn btn-primary" id="startBtn">
+                <i class="fas fa-magic"></i> Начать генерацию
+            </button>
+            <div style="display: flex; gap: 0.5rem;">
+                <button type="submit" name="action" value="draft" class="btn btn-secondary">
+                    <i class="fas fa-save"></i> Draft
+                </button>
+                <button type="submit" name="action" value="publish" class="btn btn-success">
+                    <i class="fas fa-check"></i> Publish
+                </button>
+            </div>
+        </div>
+    </form>
+</div>
+
+<script>
+// Автоматический старт при вводе Port Name
+let generateTimeout;
+document.getElementById('portName').addEventListener('input', function(e) {
+    clearTimeout(generateTimeout);
+    const portName = e.target.value.trim();
+    
+    if (portName.length >= 3) {
+        generateTimeout = setTimeout(() => {
+            startGeneration(portName);
+        }, 1000); // Ждем 1 секунду после последнего ввода
+    }
+});
+
+// Кнопка ручного старта
+document.getElementById('startBtn').addEventListener('click', function() {
+    const portName = document.getElementById('portName').value.trim();
+    if (portName) {
+        startGeneration(portName);
+    } else {
+        alert('Введите название порта!');
+    }
+});
+
+async function startGeneration(portName) {
+    const aiStatus = document.getElementById('aiStatus');
+    const statusText = document.getElementById('statusText');
+    const currentField = document.getElementById('currentField');
+    
+    aiStatus.classList.add('generating');
+    
+    const fields = [
+        {id: 'metaTitle', name: 'meta_title', label: 'Meta Title'},
+        {id: 'metaDescription', name: 'meta_description', label: 'Meta Description'},
+        {id: 'h1Title', name: 'h1_title', label: 'H1 Title'},
+        {id: 'introduction', name: 'introduction', label: 'Introduction'},
+        {id: 'whyChooseMtl', name: 'why_choose_mtl', label: 'Why Choose MTL'},
+        {id: 'shippingMethods', name: 'shipping_methods', label: 'Shipping Methods'},
+        {id: 'aboutPort', name: 'about_port', label: 'About Port'},
+        {id: 'shippingProcess', name: 'shipping_process', label: 'Shipping Process'},
+        {id: 'requiredDocuments', name: 'required_documents', label: 'Documents'},
+        {id: 'faqSection', name: 'faq_section', label: 'FAQ'},
+    ];
+    
+    for (let field of fields) {
+        currentField.textContent = `Генерирую ${field.label}...`;
+        
+        const row = document.getElementById(field.id).closest('.form-row');
+        row.classList.add('generating');
+        
+        try {
+            const response = await fetch('/admin-ai-web-system/api/generate-field/', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': '{{ csrf_token }}'
+                },
+                body: JSON.stringify({
+                    port_name: portName,
+                    field_name: field.name
+                })
+            });
+            
+            const data = await response.json();
+            
+            if (data.success) {
+                const element = document.getElementById(field.id);
+                element.value = data.content;
+                element.removeAttribute('readonly');
+                document.getElementById('status_' + field.name).innerHTML = '<i class="fas fa-check-circle" style="color: #10b981;"></i>';
+            }
+        } catch (error) {
+            console.error('Error:', error);
+            document.getElementById('status_' + field.name).innerHTML = '<i class="fas fa-times-circle" style="color: #ef4444;"></i>';
+        }
+        
+        row.classList.remove('generating');
+        await new Promise(resolve => setTimeout(resolve, 300));
+    }
+    
+    // Заполняем скрытые поля
+    document.getElementById('portCode').value = portName.toLowerCase().replace(/\s+/g, '-');
+    document.getElementById('country').value = portName;
+    
+    statusText.innerHTML = '<i class="fas fa-check-circle"></i> <strong>Готово!</strong> Контент сгенерирован';
+    currentField.textContent = 'Можете редактировать и публиковать';
+    aiStatus.classList.remove('generating');
+}
+
+// Image preview
+document.getElementById('portImage').addEventListener('change', function(e) {
+    const file = e.target.files[0];
+    if (file) {
+        document.getElementById('status_image').innerHTML = '<i class="fas fa-check-circle" style="color: #10b981;"></i>';
+    }
+});
+</script>
+{% endblock %}

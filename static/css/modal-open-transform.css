@@ -1,0 +1,29 @@
+/* Apply transform scaling to page wrapper only when modal is open to avoid scaling the modal overlay itself */
+
+/* Default: no scaling */
+.page-wrapper {
+  transform: none;
+  transform-origin: top center;
+}
+
+/* Non-animated scaling to avoid bounce/jump during transitions */
+html.modal-open .page-wrapper, body.modal-open .page-wrapper {
+  transform: scale(0.67) !important;
+  -webkit-transform: scale(0.67) !important;
+}
+
+/* Ensure modals are free from transforms and displayed over everything */
+.modal-overlay, #vin-modal, #privacy-modal, #terms-modal, #risk-modal, .modal-content {
+  position: fixed !important;
+  transform: none !important;
+  top: 0; left: 0; right: 0; bottom: 0;
+  z-index: 10001; /* Keep consistent with existing high z-index */
+}
+/* Avoid painting issues by preventing pointer events inside page wrapper when scaled */
+body.modal-open .page-wrapper { pointer-events: auto !important; }
+
+/* Keep modal inner content center aligned */
+.modal-overlay > .modal-content, .fixed.items-center.justify-center > .modal-content {
+  position: relative !important;
+  margin: auto !important;
+}

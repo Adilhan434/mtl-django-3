@@ -1,0 +1,90 @@
+{% extends 'ai_web_admin/base.html' %}
+
+{% block title %}Edit User - AI Web System{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header">
+        <h1 class="card-title"><i class="fas fa-user-edit"></i> Edit User: {{ user_obj.username }}</h1>
+        <a href="{% url 'ai_web_admin:users' %}" class="btn btn-secondary">
+            <i class="fas fa-arrow-left"></i> Back to Users
+        </a>
+    </div>
+</div>
+
+<form method="POST">
+    {% csrf_token %}
+    
+    <div class="card">
+        <div class="card-header">
+            <h2 class="card-title">User Information</h2>
+        </div>
+        
+        <div class="form-group">
+            <label class="form-label">Username</label>
+            <input type="text" name="username" class="form-control" value="{{ user_obj.username }}" required>
+        </div>
+        
+        <div class="form-group">
+            <label class="form-label">Email</label>
+            <input type="email" name="email" class="form-control" value="{{ user_obj.email }}">
+        </div>
+        
+        <div class="form-group">
+            <label class="form-label">First Name</label>
+            <input type="text" name="first_name" class="form-control" value="{{ user_obj.first_name }}">
+        </div>
+        
+        <div class="form-group">
+            <label class="form-label">Last Name</label>
+            <input type="text" name="last_name" class="form-control" value="{{ user_obj.last_name }}">
+        </div>
+        
+        <div class="form-group">
+            <label class="form-label">
+                <input type="checkbox" name="is_active" {% if user_obj.is_active %}checked{% endif %}>
+                Active
+            </label>
+        </div>
+        
+        <div class="form-group">
+            <label class="form-label">
+                <input type="checkbox" name="is_staff" {% if user_obj.is_staff %}checked{% endif %}>
+                Staff Status (can access admin)
+            </label>
+        </div>
+        
+        <div class="form-group">
+            <label class="form-label">
+                <input type="checkbox" name="is_superuser" {% if user_obj.is_superuser %}checked{% endif %}>
+                Superuser Status (full permissions)
+            </label>
+        </div>
+    </div>
+    
+    <div class="card">
+        <div class="card-header">
+            <h2 class="card-title">Change Password (optional)</h2>
+        </div>
+        
+        <div class="form-group">
+            <label class="form-label">New Password</label>
+            <input type="password" name="password" class="form-control" placeholder="Leave empty to keep current password">
+        </div>
+        
+        <div class="form-group">
+            <label class="form-label">Confirm Password</label>
+            <input type="password" name="password_confirm" class="form-control" placeholder="Confirm new password">
+        </div>
+    </div>
+    
+    <div style="display: flex; gap: 1rem;">
+        <button type="submit" class="btn btn-success">
+            <i class="fas fa-save"></i> Save Changes
+        </button>
+        <a href="{% url 'ai_web_admin:users' %}" class="btn btn-secondary">
+            <i class="fas fa-times"></i> Cancel
+        </a>
+    </div>
+</form>
+{% endblock %}

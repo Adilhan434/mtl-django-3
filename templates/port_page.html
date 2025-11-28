@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+{% load static %}
+{% load markdown_extras %}
+
+{% block content %}
+<head>
+    <title>{{ port_page.meta_title }}</title>
+    <meta name="description" content="{{ port_page.meta_description }}">
+    <meta name="keywords" content="car shipping {{ port_page.port_name }}, vehicle transport {{ port_page.port_name }}, container shipping {{ port_page.port_name }}, marine logistics {{ port_page.port_name }}">
+</head>
+
+<div class="container mx-auto px-4 py-12">
+    <!-- Breadcrumbs -->
+    <nav class="text-sm mb-6">
+        <a href="/" class="text-blue-600 hover:underline">Home</a> / 
+        <a href="{% url 'port_list_lang' lang=current_lang_code %}" class="text-blue-600 hover:underline">Ports</a> / 
+        <span class="text-gray-600">{{ port_page.port_name }}</span>
+    </nav>
+
+    <!-- Port Image -->
+    {% if port_page.port_image %}
+    <div class="mb-8">
+        <img src="{{ port_page.port_image.url }}" alt="{{ port_page.port_name }}" class="w-full h-96 object-cover rounded-xl shadow-lg">
+    </div>
+    {% endif %}
+
+    <!-- H1 Title -->
+    <h1 class="text-4xl font-bold text-blue-900 mb-8">{{ port_page.h1_title }}</h1>
+
+    <!-- Main Content -->
+    <section class="mb-12">
+        <div class="prose prose-lg max-w-none">
+            {{ port_page.content|markdown_to_html }}
+        </div>
+    </section>
+    
+    <style>
+        /* Icon colors */
+        .prose i.fa-ship { color: #3b82f6; }
+        .prose i.fa-shield { color: #10b981; }
+        .prose i.fa-truck { color: #f59e0b; }
+        .prose i.fa-dollar-sign { color: #eab308; }
+        .prose i.fa-clock { color: #8b5cf6; }
+        .prose i.fa-phone { color: #06b6d4; }
+        .prose i.fa-box { color: #f97316; }
+        .prose i.fa-clipboard-check { color: #14b8a6; }
+        .prose i.fa-location-dot { color: #ef4444; }
+        .prose i.fa-file-contract { color: #6366f1; }
+        .prose i.fa-globe { color: #3b82f6; }
+        .prose i.fa-certificate { color: #10b981; }
+        .prose i.fa-users { color: #f59e0b; }
+        .prose i.fa-chart-line { color: #8b5cf6; }
+        .prose i.fa-handshake { color: #06b6d4; }
+        .prose i.fa-award { color: #eab308; }
+        
+        /* Compact Spacing - уменьшено вдвое */
+        .prose h2 {
+            margin-top: 1rem;      /* было 2rem */
+            margin-bottom: 0.5rem; /* было 1rem */
+            font-size: 1.875rem;
+            font-weight: 700;
+            color: #1e40af;
+        }
+        
+        .prose h3 {
+            margin-top: 0.75rem;   /* было 1.5rem */
+            margin-bottom: 0.35rem; /* было 0.75rem */
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #1e40af;
+        }
+        
+        .prose h4 {
+            margin-top: 0.5rem;
+            margin-bottom: 0.25rem;
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #1e40af;
+        }
+        
+        .prose p {
+            margin-bottom: 0.5rem; /* было 1rem */
+            line-height: 1.6;      /* было 1.75 */
+        }
+        
+        .prose i {
+            margin-right: 0.5rem;
+            font-size: 1.25rem;
+        }
+        
+        .prose strong {
+            font-weight: 600;
+            color: #1f2937;
+        }
+        
+        .prose ul, .prose ol {
+            margin-top: 0.5rem;    /* было 1rem */
+            margin-bottom: 0.5rem; /* было 1rem */
+            padding-left: 1.5rem;
+        }
+        
+        .prose li {
+            margin-bottom: 0.25rem; /* было 0.5rem */
+        }
+    </style>
+
+    <!-- Related Ports -->
+    <section class="mt-12">
+        <h2 class="text-2xl font-bold text-blue-900 mb-6">Other Popular Ports</h2>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <a href="{% url 'port_page_lang' lang=current_lang_code port_code='dubai' %}" class="bg-gray-100 p-4 rounded-lg hover:bg-blue-50 transition-colors text-center">
+                <span class="font-semibold">Dubai</span>
+            </a>
+            <a href="{% url 'port_page_lang' lang=current_lang_code port_code='shanghai' %}" class="bg-gray-100 p-4 rounded-lg hover:bg-blue-50 transition-colors text-center">
+                <span class="font-semibold">Shanghai</span>
+            </a>
+            <a href="{% url 'port_page_lang' lang=current_lang_code port_code='rotterdam' %}" class="bg-gray-100 p-4 rounded-lg hover:bg-blue-50 transition-colors text-center">
+                <span class="font-semibold">Rotterdam</span>
+            </a>
+            <a href="{% url 'port_page_lang' lang=current_lang_code port_code='singapore' %}" class="bg-gray-100 p-4 rounded-lg hover:bg-blue-50 transition-colors text-center">
+                <span class="font-semibold">Singapore</span>
+            </a>
+        </div>
+    </section>
+</div>
+{% endblock %}

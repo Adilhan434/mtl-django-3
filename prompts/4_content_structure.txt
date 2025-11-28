@@ -1,0 +1,112 @@
+# 📋 СТРУКТУРА КОНТЕНТА (Content Structure)
+
+## 1. META TITLE (50-60 символов)
+
+**Формат:** "Car Shipping to [PORT_NAME] | MTL Logistics"
+
+**Примеры:**
+- "Car Shipping to Dubai | MTL Logistics"
+- "Vehicle Transport to Hamburg | MTL Logistics"
+- "Auto Shipping to Shanghai | MTL Logistics"
+
+**Требования:**
+- ✅ Включить главное ключевое слово
+- ✅ Включить название бренда
+- ✅ Максимум 60 символов
+- ✅ Привлекательный для клика
+
+---
+
+## 2. META DESCRIPTION (150-160 символов)
+
+**Формат:** "Professional car shipping to [PORT_NAME]. Container & RoRo transport. Reliable service. Get instant quote. Trusted by thousands."
+
+**Примеры:**
+- "Professional car shipping to Dubai. Container & RoRo transport. Reliable service. Get instant quote. Trusted by thousands."
+- "Ship your vehicle to Hamburg port. 15+ years experience. Container and RoRo options. Free quote. Track your shipment 24/7."
+
+**Требования:**
+- ✅ Включить главное ключевое слово
+- ✅ Включить призыв к действию
+- ✅ Включить преимущества
+- ✅ Ровно 150-160 символов
+- ✅ Привлекательный для клика
+
+---
+
+## 3. H1 ЗАГОЛОВОК (50-70 символов)
+
+**Формат:** "Car Shipping Services to/from [PORT_NAME]"
+
+**Альтернативы:**
+- "Professional Vehicle Transport to [PORT_NAME] Port"
+- "Reliable Car Shipping to [PORT_NAME]"
+- "Auto Transport Services to [PORT_NAME]"
+
+**Требования:**
+- ✅ Включить главное ключевое слово
+- ✅ Четкий и описательный
+- ✅ ТОЛЬКО ОДИН H1 на странице
+- ✅ Привлекательный для пользователей
+
+---
+
+## 4. СТРУКТУРА СЕКЦИЙ
+
+### Introduction (150-200 слов)
+- Краткий обзор услуг MTL для этого порта
+- Почему клиенты выбирают MTL
+- Ключевые преимущества
+- Упоминание 15+ лет опыта
+- Главное ключевое слово в первых 100 словах
+
+### Why Choose MTL (150-200 слов)
+- Опыт и надежность
+- Отслеживание груза 24/7
+- Конкурентные цены
+- Профессиональная команда
+- Страхование
+
+### Shipping Methods (150-200 слов)
+- RoRo (Roll-on/Roll-off)
+- Container shipping
+- Сравнение методов
+- Рекомендации
+
+### About Port (150-200 слов)
+- Информация о порте
+- Расположение и значимость
+- Объем грузооборота
+- Инфраструктура
+
+### Shipping Process (150-200 слов)
+- Шаг 1: Запрос цены
+- Шаг 2: Бронирование
+- Шаг 3: Подготовка документов
+- Шаг 4: Доставка в порт
+- Шаг 5: Отгрузка и отслеживание
+
+### Required Documents (100-150 слов)
+- Список необходимых документов
+- Требования таможни
+- Советы по оформлению
+
+### FAQ Section (100-150 слов)
+- 3-5 частых вопросов
+- Краткие ответы
+- Полезная информация
+
+---
+
+## 📊 ОБЩИЙ ОБЪЕМ
+
+**Целевой объем:** 800-1200 слов
+
+**Рекомендуемый:** ~1000 слов
+
+**Допустимо:**
+- Минимум: 800 слов
+- Оптимально: 900-1100 слов
+- Максимум: 1200 слов
+
+**Важно:** Не обязательно ровно 1000 слов! Главное - качество и полнота информации.

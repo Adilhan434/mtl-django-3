@@ -1,0 +1,389 @@
+{% extends 'ai_web_admin/base.html' %}
+
+{% block title %}Create New Post AI - AI Web System{% endblock %}
+
+{% block extra_css %}
+<style>
+    body { background: #f9fafb; }
+    
+    .container { max-width: 1400px; margin: 0 auto; padding: 1rem; }
+    
+    .header {
+        background: linear-gradient(135deg, #10b981, #3b82f6);
+        color: white;
+        padding: 1.5rem;
+        border-radius: 8px;
+        margin-bottom: 1rem;
+        text-align: center;
+    }
+    
+    .header h1 { margin: 0 0 0.5rem 0; font-size: 1.8rem; }
+    .header p { margin: 0; opacity: 0.9; }
+    
+    .ai-status {
+        background: white;
+        padding: 1.5rem;
+        border-radius: 8px;
+        margin-bottom: 1rem;
+        border-left: 4px solid #10b981;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    
+    .ai-status h2 { margin: 0 0 0.5rem 0; font-size: 1.2rem; color: #111827; }
+    .ai-status p { margin: 0; color: #6b7280; }
+    
+    .ai-status.generating { animation: pulse 2s infinite; }
+    
+    @keyframes pulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.85; }
+    }
+    
+    .form-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+    }
+    
+    .form-card {
+        background: white;
+        padding: 1rem;
+        border-radius: 8px;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+    
+    .form-card h3 {
+        margin: 0 0 0.75rem 0;
+        font-size: 0.9rem;
+        color: #6b7280;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+    
+    .form-field {
+        margin-bottom: 0.75rem;
+    }
+    
+    .form-field label {
+        display: block;
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: #374151;
+        margin-bottom: 0.25rem;
+    }
+    
+    .form-field input,
+    .form-field textarea {
+        width: 100%;
+        padding: 0.5rem;
+        border: 1px solid #e5e7eb;
+        border-radius: 4px;
+        font-size: 0.8rem;
+        font-family: inherit;
+    }
+    
+    .form-field textarea { min-height: 80px; resize: vertical; }
+    
+    .form-field.generating input,
+    .form-field.generating textarea {
+        border-color: #10b981;
+        background: linear-gradient(90deg, #f0fdf4 0%, #ffffff 100%);
+        animation: typing 1s infinite;
+    }
+    
+    @keyframes typing {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.7; }
+    }
+    
+    .status-badge {
+        display: inline-block;
+        padding: 0.25rem 0.5rem;
+        border-radius: 12px;
+        font-size: 0.7rem;
+        font-weight: 600;
+        margin-left: 0.5rem;
+    }
+    
+    .status-badge.success { background: #d1fae5; color: #065f46; }
+    .status-badge.generating { background: #dbeafe; color: #1e40af; }
+    
+    .actions {
+        background: white;
+        padding: 1rem;
+        border-radius: 8px;
+        display: flex;
+        justify-content: flex-end;
+        gap: 0.75rem;
+        position: sticky;
+        bottom: 1rem;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+    
+    .btn {
+        padding: 0.75rem 1.5rem;
+        border-radius: 6px;
+        border: none;
+        font-size: 0.9rem;
+        font-weight: 600;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        transition: transform 0.2s;
+    }
+    
+    .btn:hover { transform: translateY(-2px); }
+    
+    .btn-success {
+        background: linear-gradient(135deg, #10b981, #059669);
+        color: white;
+    }
+    
+    .btn-secondary { background: #f3f4f6; color: #374151; }
+    
+    @media (max-width: 1024px) {
+        .form-grid { grid-template-columns: 1fr; }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="header">
+        <h1><i class="fas fa-robot"></i> AI Auto-Generate Post</h1>
+        <p>AI автоматически выберет порт и создаст полный контент</p>
+    </div>
+    
+    <div class="ai-status" id="aiStatus">
+        <h2 id="statusTitle">
+            <i class="fas fa-circle-notch fa-spin"></i> AI анализирует существующие посты...
+        </h2>
+        <p id="statusText">Определяю какой порт создать следующим...</p>
+    </div>
+    
+    <form method="POST" enctype="multipart/form-data" id="postForm" style="display: none;">
+        {% csrf_token %}
+        
+        <div class="form-grid">
+            <!-- SEO -->
+            <div class="form-card">
+                <h3><i class="fas fa-search"></i> SEO</h3>
+                
+                <div class="form-field" id="field_meta_title">
+                    <label>Meta Title <span class="status-badge generating">генерация...</span></label>
+                    <input type="text" name="meta_title" id="metaTitle" readonly>
+                </div>
+                
+                <div class="form-field" id="field_meta_description">
+                    <label>Meta Description <span class="status-badge generating">генерация...</span></label>
+                    <textarea name="meta_description" id="metaDescription" readonly></textarea>
+                </div>
+                
+                <div class="form-field" id="field_h1_title">
+                    <label>H1 Title <span class="status-badge generating">генерация...</span></label>
+                    <input type="text" name="h1_title" id="h1Title" readonly>
+                </div>
+            </div>
+            
+            <!-- Content -->
+            <div class="form-card">
+                <h3><i class="fas fa-file-alt"></i> Content</h3>
+                
+                <div class="form-field" id="field_introduction">
+                    <label>Introduction <span class="status-badge generating">генерация...</span></label>
+                    <textarea name="introduction" id="introduction" readonly></textarea>
+                </div>
+                
+                <div class="form-field" id="field_why_choose_mtl">
+                    <label>Why Choose MTL <span class="status-badge generating">генерация...</span></label>
+                    <textarea name="why_choose_mtl" id="whyChooseMtl" readonly></textarea>
+                </div>
+            </div>
+            
+            <!-- Shipping Info -->
+            <div class="form-card">
+                <h3><i class="fas fa-ship"></i> Shipping Info</h3>
+                
+                <div class="form-field" id="field_shipping_methods">
+                    <label>Shipping Methods <span class="status-badge generating">генерация...</span></label>
+                    <textarea name="shipping_methods" id="shippingMethods" readonly></textarea>
+                </div>
+                
+                <div class="form-field" id="field_about_port">
+                    <label>About Port <span class="status-badge generating">генерация...</span></label>
+                    <textarea name="about_port" id="aboutPort" readonly></textarea>
+                </div>
+            </div>
+            
+            <!-- Process & Docs -->
+            <div class="form-card">
+                <h3><i class="fas fa-list-check"></i> Process & Documents</h3>
+                
+                <div class="form-field" id="field_shipping_process">
+                    <label>Shipping Process <span class="status-badge generating">генерация...</span></label>
+                    <textarea name="shipping_process" id="shippingProcess" readonly></textarea>
+                </div>
+                
+                <div class="form-field" id="field_required_documents">
+                    <label>Required Documents <span class="status-badge generating">генерация...</span></label>
+                    <textarea name="required_documents" id="requiredDocuments" readonly></textarea>
+                </div>
+                
+                <div class="form-field" id="field_faq_section">
+                    <label>FAQ <span class="status-badge generating">генерация...</span></label>
+                    <textarea name="faq_section" id="faqSection" readonly></textarea>
+                </div>
+            </div>
+        </div>
+        
+        <input type="hidden" name="port_name" id="portName">
+        <input type="hidden" name="port_code" id="portCode">
+        <input type="hidden" name="country" id="country">
+        <input type="hidden" name="continent" id="continent">
+        <input type="hidden" name="language" value="1">
+        <input type="hidden" name="port_image" id="portImageHidden">
+        
+        <div class="actions">
+            <a href="{% url 'ai_web_admin:port_pages_dashboard' %}" class="btn btn-secondary">
+                <i class="fas fa-times"></i> Cancel
+            </a>
+            <button type="submit" name="action" value="draft" class="btn btn-secondary">
+                <i class="fas fa-save"></i> Save Draft
+            </button>
+            <button type="submit" name="action" value="publish" class="btn btn-success">
+                <i class="fas fa-check-circle"></i> Publish
+            </button>
+        </div>
+    </form>
+</div>
+
+<script>
+// Автоматический старт при загрузке страницы
+window.addEventListener('load', async function() {
+    await selectPortAndGenerate();
+});
+
+async function selectPortAndGenerate() {
+    const statusTitle = document.getElementById('statusTitle');
+    const statusText = document.getElementById('statusText');
+    const aiStatus = document.getElementById('aiStatus');
+    
+    aiStatus.classList.add('generating');
+    
+    // Шаг 1: Выбираем порт
+    statusTitle.innerHTML = '<i class="fas fa-brain"></i> AI выбирает порт...';
+    statusText.textContent = 'Анализирую существующие посты и выбираю следующий порт...';
+    
+    await new Promise(resolve => setTimeout(resolve, 1500));
+    
+    // Список популярных портов для создания
+    const ports = [
+        {name: 'Rotterdam', country: 'Netherlands', continent: 'Europe'},
+        {name: 'Hamburg', country: 'Germany', continent: 'Europe'},
+        {name: 'Valencia', country: 'Spain', continent: 'Europe'},
+        {name: 'Piraeus', country: 'Greece', continent: 'Europe'},
+        {name: 'Marseille', country: 'France', continent: 'Europe'},
+        {name: 'Barcelona', country: 'Spain', continent: 'Europe'},
+        {name: 'Genoa', country: 'Italy', continent: 'Europe'},
+        {name: 'Constanta', country: 'Romania', continent: 'Europe'},
+        {name: 'Gdansk', country: 'Poland', continent: 'Europe'},
+        {name: 'Klaipeda', country: 'Lithuania', continent: 'Europe'},
+    ];
+    
+    // Выбираем случайный порт
+    const selectedPort = ports[Math.floor(Math.random() * ports.length)];
+    
+    statusTitle.innerHTML = `<i class="fas fa-check-circle"></i> Выбран порт: ${selectedPort.name}`;
+    statusText.textContent = `Начинаю генерацию контента для ${selectedPort.name}, ${selectedPort.country}...`;
+    
+    // Заполняем скрытые поля
+    document.getElementById('portName').value = selectedPort.name;
+    document.getElementById('portCode').value = selectedPort.name.toLowerCase();
+    document.getElementById('country').value = selectedPort.country;
+    document.getElementById('continent').value = selectedPort.continent;
+    
+    await new Promise(resolve => setTimeout(resolve, 1000));
+    
+    // Показываем форму
+    document.getElementById('postForm').style.display = 'block';
+    
+    // Шаг 2: Генерируем контент
+    await generateAllFields(selectedPort.name);
+    
+    // Завершено
+    statusTitle.innerHTML = '<i class="fas fa-check-circle"></i> Контент готов!';
+    statusText.textContent = `Пост для ${selectedPort.name} сгенерирован. Можете редактировать и публиковать.`;
+    aiStatus.classList.remove('generating');
+}
+
+async function generateAllFields(portName) {
+    const fields = [
+        {id: 'metaTitle', name: 'meta_title', label: 'Meta Title'},
+        {id: 'metaDescription', name: 'meta_description', label: 'Meta Description'},
+        {id: 'h1Title', name: 'h1_title', label: 'H1 Title'},
+        {id: 'introduction', name: 'introduction', label: 'Introduction'},
+        {id: 'whyChooseMtl', name: 'why_choose_mtl', label: 'Why Choose MTL'},
+        {id: 'shippingMethods', name: 'shipping_methods', label: 'Shipping Methods'},
+        {id: 'aboutPort', name: 'about_port', label: 'About Port'},
+        {id: 'shippingProcess', name: 'shipping_process', label: 'Shipping Process'},
+        {id: 'requiredDocuments', name: 'required_documents', label: 'Documents'},
+        {id: 'faqSection', name: 'faq_section', label: 'FAQ'},
+    ];
+    
+    for (let field of fields) {
+        const fieldDiv = document.getElementById('field_' + field.name);
+        const badge = fieldDiv.querySelector('.status-badge');
+        
+        fieldDiv.classList.add('generating');
+        badge.textContent = 'генерация...';
+        badge.className = 'status-badge generating';
+        
+        try {
+            const response = await fetch('/admin-ai-web-system/api/generate-field/', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': '{{ csrf_token }}'
+                },
+                body: JSON.stringify({
+                    port_name: portName,
+                    field_name: field.name
+                })
+            });
+            
+            const data = await response.json();
+            
+            if (data.success) {
+                const element = document.getElementById(field.id);
+                // Эффект печати
+                await typeText(element, data.content);
+                element.removeAttribute('readonly');
+                
+                badge.textContent = '✓ готово';
+                badge.className = 'status-badge success';
+            }
+        } catch (error) {
+            console.error('Error:', error);
+            badge.textContent = '✗ ошибка';
+            badge.className = 'status-badge';
+        }
+        
+        fieldDiv.classList.remove('generating');
+        await new Promise(resolve => setTimeout(resolve, 200));
+    }
+}
+
+async function typeText(element, text) {
+    element.value = '';
+    const words = text.split(' ');
+    
+    for (let i = 0; i < words.length; i++) {
+        element.value += (i > 0 ? ' ' : '') + words[i];
+        if (i % 3 === 0) { // Обновляем каждые 3 слова
+            await new Promise(resolve => setTimeout(resolve, 50));
+        }
+    }
+}
+</script>
+{% endblock %}

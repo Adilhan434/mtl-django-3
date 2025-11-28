@@ -1,0 +1,7 @@
+/* Zoom the whole document when a modal is open (non-animated) */
+html.modal-open {
+/* Zoom the whole document when a modal is open (non-animated)
+   Support both html.modal-open and body.modal-open so either class toggling works */
+html.modal-open, body.modal-open {
+  zoom: 0.67;
+}

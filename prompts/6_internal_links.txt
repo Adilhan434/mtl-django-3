@@ -1,0 +1,167 @@
+# 🔗 ПРАВИЛА ВНУТРЕННИХ ССЫЛОК (Internal Linking Rules)
+
+## ⚠️ ОЧЕНЬ ВАЖНО ДЛЯ SEO!
+
+Внутренние ссылки помогают:
+- Улучшить SEO рейтинг
+- Увеличить время на сайте
+- Распределить "link juice"
+- Помочь пользователям найти информацию
+
+---
+
+## 📍 ОБЯЗАТЕЛЬНЫЕ ССЫЛКИ
+
+### 1. Ссылка на главную страницу (Homepage)
+
+**Когда упоминаете:**
+- "get a quote"
+- "request a quote"
+- "free quote"
+- "calculate shipping cost"
+
+**Куда ссылаться:** `/`
+
+**Примеры:**
+- "Contact us for a [free quote](/) today"
+- "[Get an instant quote](/) for your vehicle shipment"
+- "[Request a quote](/) and receive a response within 24 hours"
+
+---
+
+### 2. Ссылка на контакты
+
+**Когда упоминаете:**
+- "contact us"
+- "visit our office"
+- "reach out to us"
+- "get in touch"
+
+**Куда ссылаться:** `/#visit-office`
+
+**Примеры:**
+- "[Contact us](/#visit-office) for more information"
+- "[Visit our office](/#visit-office) or call us today"
+- "[Reach out to our team](/#visit-office) for personalized assistance"
+
+---
+
+## 🌍 ССЫЛКИ НА ДРУГИЕ ПОРТЫ
+
+### Обязательно упоминайте популярные порты:
+
+**Топ-5 портов для ссылок:**
+1. Dubai (`/ports/dubai/`)
+2. Shanghai (`/ports/shanghai/`)
+3. Hamburg (`/ports/hamburg/`)
+4. Jebel Ali (`/ports/jebel_ali/`)
+5. Rotterdam (`/ports/rotterdam/`)
+
+### Как добавлять ссылки:
+
+**✅ Правильно (с ключевыми словами):**
+- "We also offer [car shipping to Dubai](/ports/dubai/) and [vehicle transport to Shanghai](/ports/shanghai/)"
+- "Similar services available for [Hamburg port](/ports/hamburg/) and [Rotterdam](/ports/rotterdam/)"
+- "Looking for [auto shipping to Jebel Ali](/ports/jebel_ali/)? We can help!"
+
+**❌ Неправильно (без ключевых слов):**
+- "We also ship to [Dubai](/ports/dubai/) and [Shanghai](/ports/shanghai/)"
+- "Check out [this port](/ports/hamburg/) and [this one](/ports/rotterdam/)"
+- "[Click here](/ports/jebel_ali/) for more information"
+
+---
+
+## 📝 ПРАВИЛА АНКОРНЫХ ТЕКСТОВ
+
+### ✅ Используйте ключевые слова:
+
+**Хорошие анкоры:**
+- "car shipping to Dubai"
+- "vehicle transport to Shanghai"
+- "auto shipping to Hamburg"
+- "Dubai port car shipping"
+- "Shanghai vehicle delivery"
+
+**Плохие анкоры:**
+- "click here"
+- "read more"
+- "this link"
+- "check this out"
+- "more info"
+
+---
+
+## 🎯 СКОЛЬКО ССЫЛОК ДОБАВЛЯТЬ
+
+### Рекомендации:
+
+**На одну страницу:**
+- ✅ 1 ссылка на homepage (обязательно)
+- ✅ 1 ссылка на контакты (опционально)
+- ✅ 3-5 ссылок на другие порты (обязательно)
+- ✅ Всего: 5-7 внутренних ссылок
+
+**Где размещать:**
+- Introduction: 1-2 ссылки
+- Why Choose MTL: 1 ссылка
+- About Port: 2-3 ссылки на другие порты
+- Shipping Process: 1 ссылка на quote
+- FAQ: 1 ссылка
+
+---
+
+## 🌐 ПРИМЕРЫ ЕСТЕСТВЕННОЙ ИНТЕГРАЦИИ
+
+### Пример 1 (Introduction):
+"Marine Transport Logistics offers professional car shipping services to Hamburg port. With over 15 years of experience, we handle shipments from major US ports to destinations worldwide, including [Dubai](/ports/dubai/), [Shanghai](/ports/shanghai/), and [Rotterdam](/ports/rotterdam/). [Get a free quote](/) today and experience hassle-free vehicle transport."
+
+### Пример 2 (About Port):
+"Hamburg is one of Europe's largest ports, similar to [Rotterdam](/ports/rotterdam/) in the Netherlands. The port serves as a major gateway for trade between Europe and Asia, with connections to ports like [Shanghai](/ports/shanghai/) and [Dubai](/ports/dubai/). If you're considering [car shipping to Hamburg](/ports/hamburg/), MTL provides reliable and cost-effective solutions."
+
+### Пример 3 (FAQ):
+"**Q: How long does shipping take?**
+A: Shipping time varies by destination. Typically, shipments from US ports to Hamburg take 2-3 weeks. For other destinations like [Dubai](/ports/dubai/) or [Shanghai](/ports/shanghai/), times may differ. [Contact us](/#visit-office) for specific transit times."
+
+---
+
+## 🔍 КОНТЕКСТУАЛЬНАЯ РЕЛЕВАНТНОСТЬ
+
+### Связывайте похожие порты:
+
+**По региону:**
+- Европа: Hamburg, Rotterdam, Antwerp, Bremen
+- Азия: Shanghai, Dubai, Singapore, Hong Kong
+- Ближний Восток: Dubai, Jebel Ali, Doha, Abu Dhabi
+
+**По типу:**
+- Крупные контейнерные: Shanghai, Singapore, Rotterdam
+- RoRo специализация: Bremerhaven, Zeebrugge
+- Мультимодальные: Hamburg, Antwerp, Los Angeles
+
+**Пример:**
+"Hamburg port, like [Rotterdam](/ports/rotterdam/) and [Antwerp](/ports/antwerp/), is a major European hub for vehicle imports. These ports handle millions of vehicles annually, providing efficient [car shipping to Europe](/ports/hamburg/)."
+
+---
+
+## ✅ ЧЕКЛИСТ ВНУТРЕННИХ ССЫЛОК
+
+Перед публикацией проверьте:
+
+- [ ] Есть минимум 1 ссылка на homepage
+- [ ] Есть 3-5 ссылок на другие порты
+- [ ] Все анкоры содержат ключевые слова
+- [ ] Ссылки естественно вписаны в текст
+- [ ] Нет "click here" или "read more"
+- [ ] Ссылки открываются в том же окне
+- [ ] URL правильные (с /ports/)
+- [ ] Контекст ссылок релевантен
+
+---
+
+## 💡 СОВЕТЫ
+
+1. **Естественность превыше всего** - ссылки должны быть частью текста
+2. **Разнообразие анкоров** - не используйте одинаковые фразы
+3. **Релевантность** - ссылайтесь на похожие порты
+4. **Баланс** - не перегружайте текст ссылками
+5. **Ценность** - каждая ссылка должна быть полезна пользователю

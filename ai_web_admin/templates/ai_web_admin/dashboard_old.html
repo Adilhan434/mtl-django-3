@@ -1,0 +1,198 @@
+{% extends 'ai_web_admin/base.html' %}
+
+{% block title %}Dashboard - AI Web System{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header">
+        <h1 class="card-title"><i class="fas fa-chart-line"></i> Dashboard</h1>
+        <span style="color: #718096;">Last 30 days statistics</span>
+    </div>
+</div>
+
+<!-- Stats Cards -->
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-icon blue">
+            <i class="fas fa-eye"></i>
+        </div>
+        <div class="stat-content">
+            <h3>{{ total_visits|default:0 }}</h3>
+            <p>Total Visits</p>
+        </div>
+    </div>
+    
+    <div class="stat-card">
+        <div class="stat-icon green">
+            <i class="fas fa-users"></i>
+        </div>
+        <div class="stat-content">
+            <h3>{{ unique_visitors|default:0 }}</h3>
+            <p>Unique Visitors</p>
+        </div>
+    </div>
+    
+    <div class="stat-card">
+        <div class="stat-icon purple">
+            <i class="fas fa-clock"></i>
+        </div>
+        <div class="stat-content">
+            <h3>{{ avg_time|default:0 }}s</h3>
+            <p>Avg. Time Spent</p>
+        </div>
+    </div>
+    
+    <div class="stat-card">
+        <div class="stat-icon orange">
+            <i class="fas fa-ship"></i>
+        </div>
+        <div class="stat-content">
+            <h3>{{ total_pages|default:0 }}</h3>
+            <p>Published Pages</p>
+        </div>
+    </div>
+</div>
+
+<!-- Top Countries -->
+<div class="card">
+    <div class="card-header">
+        <h2 class="card-title"><i class="fas fa-globe"></i> Top Countries</h2>
+    </div>
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Country</th>
+                    <th>Visits</th>
+                    <th>Percentage</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for country in top_countries %}
+                <tr>
+                    <td><strong>{{ country.country|default:"Unknown" }}</strong></td>
+                    <td>{{ country.count }}</td>
+                    <td>
+                        {% widthratio country.count total_visits 100 %}%
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="3" style="text-align: center; color: #a0aec0;">No data available</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Top Pages -->
+<div class="card">
+    <div class="card-header">
+        <h2 class="card-title"><i class="fas fa-file-alt"></i> Top Pages</h2>
+    </div>
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Page URL</th>
+                    <th>Visits</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for page in top_pages %}
+                <tr>
+                    <td>{{ page.page_url }}</td>
+                    <td><strong>{{ page.count }}</strong></td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="2" style="text-align: center; color: #a0aec0;">No data available</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Device Stats -->
+<div class="card">
+    <div class="card-header">
+        <h2 class="card-title"><i class="fas fa-mobile-alt"></i> Device Statistics</h2>
+    </div>
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Device Type</th>
+                    <th>Visits</th>
+                    <th>Percentage</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for device in device_stats %}
+                <tr>
+                    <td>
+                        {% if device.device_type == "Desktop" %}
+                            <i class="fas fa-desktop"></i>
+                        {% elif device.device_type == "Mobile" %}
+                            <i class="fas fa-mobile-alt"></i>
+                        {% elif device.device_type == "Tablet" %}
+                            <i class="fas fa-tablet-alt"></i>
+                        {% else %}
+                            <i class="fas fa-question-circle"></i>
+                        {% endif %}
+                        <strong>{{ device.device_type|default:"Unknown" }}</strong>
+                    </td>
+                    <td>{{ device.count }}</td>
+                    <td>
+                        {% widthratio device.count total_visits 100 %}%
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="3" style="text-align: center; color: #a0aec0;">No data available</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Recent Visitors -->
+<div class="card">
+    <div class="card-header">
+        <h2 class="card-title"><i class="fas fa-history"></i> Recent Visitors</h2>
+    </div>
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>IP Address</th>
+                    <th>Country</th>
+                    <th>City</th>
+                    <th>Page</th>
+                    <th>Time</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for visitor in recent_visitors %}
+                <tr>
+                    <td><code>{{ visitor.ip_address }}</code></td>
+                    <td>{{ visitor.country|default:"Unknown" }}</td>
+                    <td>{{ visitor.city|default:"Unknown" }}</td>
+                    <td style="max-width: 300px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                        {{ visitor.page_url }}
+                    </td>
+                    <td>{{ visitor.visit_time|date:"Y-m-d H:i" }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="5" style="text-align: center; color: #a0aec0;">No visitors yet</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,903 @@
+{% extends 'ai_web_admin/base.html' %}
+{% load dispatch_filters %}
+
+{% block title %}Port Pages - AI Web System{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* Точная копия стилей из Dispatch */
+    .dashboard-layout {
+        display: grid;
+        grid-template-columns: 300px 1fr;
+        gap: 2rem;
+        align-items: start;
+    }
+    
+    /* Filters Panel */
+    .filters-panel {
+        background: white;
+        border-radius: 12px;
+        padding: 1.5rem;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        position: sticky;
+        top: 2rem;
+    }
+    
+    .filters-title {
+        font-size: 1.1rem;
+        font-weight: 600;
+        margin-bottom: 1.5rem;
+        color: #2d3748;
+    }
+    
+    .filter-group {
+        margin-bottom: 1.5rem;
+    }
+    
+    .filter-label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 500;
+        color: #4a5568;
+        font-size: 0.9rem;
+    }
+    
+    .status-filters {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .status-filter {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.5rem;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: background-color 0.3s;
+    }
+    
+    .status-filter:hover {
+        background: #f7fafc;
+    }
+    
+    .status-filter.active {
+        background: #e6fffa;
+        border: 1px solid #38b2ac;
+    }
+    
+    .status-badge {
+        padding: 0.25rem 0.5rem;
+        border-radius: 4px;
+        font-size: 0.8rem;
+        font-weight: 500;
+    }
+    
+    .status-published { background: #c6f6d5; color: #22543d; }
+    .status-draft { background: #feebc8; color: #7c2d12; }
+    
+    .status-count {
+        background: #3b82f6;
+        color: white;
+        padding: 0.25rem 0.5rem;
+        border-radius: 12px;
+        font-size: 0.8rem;
+        font-weight: 600;
+    }
+    
+    /* Main Table Section */
+    .pages-section {
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        overflow: hidden;
+        width: 100%;
+    }
+    
+    .pages-header {
+        padding: 1.5rem;
+        border-bottom: 1px solid #e2e8f0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    
+    .pages-title {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: #2d3748;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+    
+    .pages-count-badge {
+        background: linear-gradient(135deg, #60a5fa, #3b82f6);
+        color: white;
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 500;
+        box-shadow: 0 2px 4px rgba(59, 130, 246, 0.2);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(10px);
+        transition: all 0.3s ease;
+    }
+    
+    .pages-count-badge:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 4px 8px rgba(59, 130, 246, 0.3);
+    }
+    
+    .search-box {
+        position: relative;
+        width: 300px;
+    }
+    
+    .search-input {
+        width: 100%;
+        padding: 0.75rem 1rem;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        font-size: 0.9rem;
+        transition: border-color 0.3s;
+    }
+    
+    .search-input:focus {
+        outline: none;
+        border-color: #3b82f6;
+        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    }
+    
+    /* Excel-style Table */
+    .pages-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.85rem;
+    }
+    
+    .pages-table th {
+        background: #f7fafc;
+        padding: 0.75rem 0.5rem;
+        text-align: left;
+        font-weight: 600;
+        color: #4a5568;
+        border-bottom: 2px solid #e2e8f0;
+        border-right: 1px solid #e2e8f0;
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        cursor: move;
+        user-select: none;
+        position: relative;
+    }
+    
+    .pages-table th[draggable="true"] {
+        cursor: grab;
+    }
+    
+    .pages-table th[draggable="true"]:active {
+        cursor: grabbing;
+    }
+    
+    .pages-table th.dragging {
+        opacity: 0.5;
+        background: #cbd5e0;
+    }
+    
+    .pages-table th.drag-over {
+        border-left: 3px solid #3b82f6;
+    }
+    
+    .pages-table th.resizing {
+        background: #e2e8f0;
+    }
+    
+    .column-resizer {
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 8px;
+        height: 100%;
+        cursor: col-resize;
+        z-index: 11;
+        background: transparent;
+    }
+    
+    .column-resizer:hover {
+        background: #3b82f6;
+    }
+    
+    body.resizing {
+        cursor: col-resize !important;
+        user-select: none;
+    }
+    
+    body.resizing * {
+        cursor: col-resize !important;
+    }
+    
+    .pages-table td {
+        padding: 0.5rem;
+        border-bottom: 1px solid #e2e8f0;
+        border-right: 1px solid #e2e8f0;
+        vertical-align: middle;
+    }
+    
+    .pages-table tr:hover {
+        background: #f7fafc;
+    }
+    
+    .pages-table tr:nth-child(even) {
+        background: #fafafa;
+    }
+    
+    .pages-table tr:nth-child(even):hover {
+        background: #f0f4f8;
+    }
+    
+    /* Pagination */
+    .pagination {
+        padding: 1.5rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-top: 1px solid #e2e8f0;
+    }
+    
+    .pagination-info {
+        color: #4a5568;
+        font-size: 0.9rem;
+    }
+    
+    .pagination-controls {
+        display: flex;
+        gap: 0.5rem;
+    }
+    
+    .pagination-btn {
+        padding: 0.5rem 1rem;
+        border: 1px solid #e2e8f0;
+        background: white;
+        color: #4a5568;
+        text-decoration: none;
+        border-radius: 6px;
+        font-size: 0.9rem;
+        transition: all 0.3s;
+    }
+    
+    .pagination-btn:hover {
+        background: #f7fafc;
+        border-color: #3b82f6;
+    }
+    
+    .pagination-btn.active {
+        background: #3b82f6;
+        color: white;
+        border-color: #3b82f6;
+    }
+    
+    .pagination-btn:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+    
+    @media (max-width: 1024px) {
+        .dashboard-layout {
+            grid-template-columns: 1fr;
+        }
+        
+        .filters-panel {
+            position: static;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="dashboard-layout">
+    <!-- Filters Panel -->
+    <div class="filters-panel">
+        <!-- Calendar Widget -->
+        <div class="filter-group" style="margin-bottom: 1.5rem;">
+            <label class="filter-label">
+                <i class="fas fa-calendar-alt"></i> Calendar
+            </label>
+            <div id="miniCalendar" style="background: white; padding: 1rem; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);"></div>
+        </div>
+        
+        <h3 style="font-size: 1rem; font-weight: 600; margin-bottom: 1rem; color: #1f2937;">
+            <i class="fas fa-filter"></i> Filters
+        </h3> 
+        <form method="GET" id="filterForm">
+            <!-- Status Filter -->
+            <div class="filter-group">
+                <label class="filter-label">Status</label>
+                <div class="status-filters">
+                    <div class="status-filter {% if not filters.status %}active{% endif %}" onclick="setStatus('')">
+                        <span>All Pages</span>
+                        <span class="status-count">{{ total_pages }}</span>
+                    </div>
+                    <div class="status-filter {% if filters.status == 'published' %}active{% endif %}" onclick="setStatus('published')">
+                        <span class="status-badge status-published">Published</span>
+                        <span class="status-count">{{ published_pages }}</span>
+                    </div>
+                    <div class="status-filter {% if filters.status == 'draft' %}active{% endif %}" onclick="setStatus('draft')">
+                        <span class="status-badge status-draft">Draft</span>
+                        <span class="status-count">{{ draft_pages }}</span>
+                    </div>
+                </div>
+                <input type="hidden" name="status" id="statusInput" value="{{ filters.status }}">
+            </div>
+            
+            <!-- Date Filter -->
+            <div class="filter-group">
+                <label class="filter-label">Created Date</label>
+                <div style="margin-bottom: 0.5rem;">
+                    <label style="font-size: 0.8rem; color: #718096;">From:</label>
+                    <input type="date" name="date_from" class="form-control" value="{{ filters.date_from }}" onchange="document.getElementById('filterForm').submit()">
+                </div>
+                <div>
+                    <label style="font-size: 0.8rem; color: #718096;">To:</label>
+                    <input type="date" name="date_to" class="form-control" value="{{ filters.date_to }}" onchange="document.getElementById('filterForm').submit()">
+                </div>
+            </div>
+            
+            <button type="submit" class="btn btn-primary" style="width: 100%;">
+                <i class="fas fa-check"></i> Apply Filters
+            </button>
+            
+            <a href="{% url 'ai_web_admin:port_pages_dashboard' %}" class="btn btn-secondary" style="width: 100%; margin-top: 0.5rem;">
+                <i class="fas fa-times"></i> Clear All
+            </a>
+        </form>
+    </div>
+    
+    <!-- Main Content (Right) -->
+    <div class="pages-section">
+        <div class="pages-header">
+            <div class="pages-title">
+                Posts
+                <span class="pages-count-badge">{{ page_obj.paginator.count }} total</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <a href="{% url 'ai_web_admin:port_page_create' %}" class="btn btn-success" style="white-space: nowrap;">
+                    <i class="fas fa-plus"></i> Create New Post
+                </a>
+                <a href="{% url 'ai_web_admin:port_page_create_ai' %}" class="btn btn-success" style="white-space: nowrap; background: linear-gradient(135deg, #10b981, #3b82f6);">
+                    <i class="fas fa-robot"></i> Create New Post AI
+                </a>
+                <div class="search-box">
+                    <input type="text" class="search-input" placeholder="Search posts..." id="searchInput" value="{{ filters.search }}">
+                </div>
+            </div>
+        </div>
+        
+        <!-- Table with Draggable Columns -->
+        <div style="overflow-x: auto;">
+            <table class="pages-table">
+                <thead>
+                    <tr>
+                        <th draggable="true" data-column="0" style="min-width: 60px;">
+                            ID
+                            <div class="column-resizer"></div>
+                        </th>
+                        <th draggable="true" data-column="1" style="min-width: 200px;">
+                            Title
+                            <div class="column-resizer"></div>
+                        </th>
+                        <th draggable="true" data-column="2" style="min-width: 100px;">
+                            Status
+                            <div class="column-resizer"></div>
+                        </th>
+                        <th draggable="true" data-column="3" style="min-width: 150px;">
+                            Created
+                            <div class="column-resizer"></div>
+                        </th>
+                        <th draggable="true" data-column="4" style="min-width: 150px;">
+                            Updated
+                            <div class="column-resizer"></div>
+                        </th>
+                        <th draggable="true" data-column="5" style="min-width: 100px;">
+                            Language
+                            <div class="column-resizer"></div>
+                        </th>
+                        <th draggable="true" data-column="6" style="min-width: 120px;">
+                            Port
+                            <div class="column-resizer"></div>
+                        </th>
+                        <th draggable="true" data-column="7" style="min-width: 200px;">
+                            Link
+                            <div class="column-resizer"></div>
+                        </th>
+                        <th draggable="true" data-column="8" style="min-width: 80px;">
+                            Words
+                            <div class="column-resizer"></div>
+                        </th>
+                        <th data-column="9" style="min-width: 120px;">
+                            Actions
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for page in page_obj %}
+                    <tr>
+                        <td style="font-family: 'Courier New', monospace; font-weight: 600; color: #718096;">
+                            {{ page.id }}
+                        </td>
+                        <td>
+                            <a href="{% url 'ai_web_admin:port_page_edit' page.id %}" style="color: #2563eb; text-decoration: none; font-weight: 600;">
+                                {{ page.port_name }}
+                            </a>
+                        </td>
+                        <td>
+                            {% if page.is_published %}
+                                <span class="status-badge status-published"><i class="fas fa-check-circle"></i> Published</span>
+                            {% else %}
+                                <span class="status-badge status-draft"><i class="fas fa-clock"></i> Draft</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ page.created_at|date:"Y-m-d H:i" }}</td>
+                        <td>{{ page.updated_at|date:"Y-m-d H:i" }}</td>
+                        <td>
+                            <span style="font-size: 1.2rem; margin-right: 0.5rem;">{{ page.language.code|language_flag }}</span>
+                            {{ page.language.name }}
+                        </td>
+                        <td><code>{{ page.port_code }}</code></td>
+                        <td style="font-size: 0.75rem;">
+                            {% if page.language.code == 'en' %}
+                                <code style="color: #059669;">/ports/{{ page.port_code }}/</code>
+                            {% else %}
+                                <code style="color: #059669;">/{{ page.language.code }}/ports/{{ page.port_code }}/</code>
+                            {% endif %}
+                        </td>
+                        <td style="font-family: 'Courier New', monospace; font-weight: 600; color: #2563eb;">
+                            {{ page.word_count|default:"—" }}
+                        </td>
+                        <td style="white-space: nowrap;">
+                            <a href="{% url 'ai_web_admin:port_page_edit' page.id %}" class="btn btn-primary" style="padding: 0.25rem 0.5rem; font-size: 0.75rem;" title="Edit">
+                                <i class="fas fa-edit"></i>
+                            </a>
+                            {% if page.is_published %}
+                                {% if page.language.code == 'en' %}
+                                <a href="/ports/{{ page.port_code }}/" class="btn btn-secondary" style="padding: 0.25rem 0.5rem; font-size: 0.75rem;" target="_blank" title="View">
+                                    <i class="fas fa-eye"></i>
+                                </a>
+                                {% else %}
+                                <a href="/{{ page.language.code }}/ports/{{ page.port_code }}/" class="btn btn-secondary" style="padding: 0.25rem 0.5rem; font-size: 0.75rem;" target="_blank" title="View">
+                                    <i class="fas fa-eye"></i>
+                                </a>
+                                {% endif %}
+                            {% else %}
+                            <button class="btn btn-secondary" style="padding: 0.25rem 0.5rem; font-size: 0.75rem; opacity: 0.5; cursor: not-allowed;" title="Not Published" disabled>
+                                <i class="fas fa-eye"></i>
+                            </button>
+                            {% endif %}
+                            <button onclick="deletePost({{ page.id }}, '{{ page.port_name }}')" class="btn btn-danger" style="padding: 0.25rem 0.5rem; font-size: 0.75rem;" title="Delete">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="10" style="text-align: center; padding: 3rem; color: #a0aec0;">
+                            <i class="fas fa-inbox" style="font-size: 3rem; margin-bottom: 1rem; display: block;"></i>
+                            No pages found
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- Pagination -->
+        {% if page_obj.has_other_pages %}
+        <div class="pagination">
+            <div class="pagination-info">
+                Showing {{ page_obj.start_index }} to {{ page_obj.end_index }} of {{ page_obj.paginator.count }} pages
+            </div>
+            <div class="pagination-controls">
+                {% if page_obj.has_previous %}
+                    <a href="?page=1{{ query_string }}" class="pagination-btn">First</a>
+                    <a href="?page={{ page_obj.previous_page_number }}{{ query_string }}" class="pagination-btn">Previous</a>
+                {% endif %}
+                
+                <span class="pagination-btn active">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+                
+                {% if page_obj.has_next %}
+                    <a href="?page={{ page_obj.next_page_number }}{{ query_string }}" class="pagination-btn">Next</a>
+                    <a href="?page={{ page_obj.paginator.num_pages }}{{ query_string }}" class="pagination-btn">Last</a>
+                {% endif %}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<script>
+// Delete post
+function deletePost(postId, postName) {
+    if (confirm(`Are you sure you want to delete "${postName}"?`)) {
+        fetch(`/admin-ai-web-system/port-pages/${postId}/delete/`, {
+            method: 'POST',
+            headers: {
+                'X-CSRFToken': '{{ csrf_token }}',
+                'Content-Type': 'application/json',
+            },
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                location.reload();
+            } else {
+                alert('Error deleting post');
+            }
+        });
+    }
+}
+
+// Status filter
+function setStatus(status) {
+    document.getElementById('statusInput').value = status;
+    document.getElementById('filterForm').submit();
+}
+
+// Search functionality
+let searchTimeout;
+document.getElementById('searchInput').addEventListener('input', function() {
+    clearTimeout(searchTimeout);
+    searchTimeout = setTimeout(() => {
+        const url = new URL(window.location);
+        url.searchParams.set('search', this.value);
+        url.searchParams.set('page', '1');
+        window.location = url;
+    }, 500);
+});
+
+// ========== COLUMN DRAGGING AND RESIZING (Точная копия из Dispatch) ==========
+let draggedColumn = null;
+let isResizing = false;
+let currentResizer = null;
+let startX = 0;
+let startWidth = 0;
+
+document.addEventListener('DOMContentLoaded', function() {
+    initializeColumnDragging();
+    initializeColumnResizing();
+    loadColumnOrder();
+});
+
+function initializeColumnDragging() {
+    const headers = document.querySelectorAll('.pages-table th[draggable="true"]');
+    
+    headers.forEach(header => {
+        header.addEventListener('dragstart', handleDragStart);
+        header.addEventListener('dragover', handleDragOver);
+        header.addEventListener('drop', handleDrop);
+        header.addEventListener('dragend', handleDragEnd);
+        header.addEventListener('dragenter', handleDragEnter);
+        header.addEventListener('dragleave', handleDragLeave);
+    });
+}
+
+function initializeColumnResizing() {
+    const resizers = document.querySelectorAll('.column-resizer');
+    
+    resizers.forEach((resizer) => {
+        resizer.removeEventListener('mousedown', initResize);
+        resizer.addEventListener('mousedown', initResize);
+        resizer.style.cursor = 'col-resize';
+        resizer.title = 'Drag to resize column';
+    });
+    
+    restoreColumnWidths();
+}
+
+function handleDragStart(e) {
+    if (e.target.classList.contains('column-resizer')) {
+        e.preventDefault();
+        return;
+    }
+    
+    draggedColumn = this;
+    this.classList.add('dragging');
+    e.dataTransfer.effectAllowed = 'move';
+    e.dataTransfer.setData('text/html', this.outerHTML);
+}
+
+function handleDragOver(e) {
+    if (e.preventDefault) {
+        e.preventDefault();
+    }
+    e.dataTransfer.dropEffect = 'move';
+    return false;
+}
+
+function handleDragEnter(e) {
+    if (this !== draggedColumn) {
+        this.classList.add('drag-over');
+    }
+}
+
+function handleDragLeave(e) {
+    this.classList.remove('drag-over');
+}
+
+function handleDrop(e) {
+    if (e.stopPropagation) {
+        e.stopPropagation();
+    }
+
+    if (draggedColumn !== this) {
+        const draggedIndex = parseInt(draggedColumn.dataset.column);
+        const targetIndex = parseInt(this.dataset.column);
+        
+        swapColumns(draggedIndex, targetIndex);
+        saveColumnOrder();
+    }
+
+    return false;
+}
+
+function handleDragEnd(e) {
+    const headers = document.querySelectorAll('.pages-table th');
+    headers.forEach(header => {
+        header.classList.remove('dragging', 'drag-over');
+    });
+    draggedColumn = null;
+}
+
+function swapColumns(fromIndex, toIndex) {
+    const table = document.querySelector('.pages-table');
+    const rows = table.querySelectorAll('tr');
+    
+    rows.forEach(row => {
+        const cells = row.children;
+        if (cells.length > Math.max(fromIndex, toIndex)) {
+            const fromCell = cells[fromIndex];
+            const toCell = cells[toIndex];
+            
+            if (fromIndex < toIndex) {
+                toCell.parentNode.insertBefore(fromCell, toCell.nextSibling);
+            } else {
+                toCell.parentNode.insertBefore(fromCell, toCell);
+            }
+        }
+    });
+    
+    updateColumnIndices();
+    initializeColumnResizing();
+}
+
+function updateColumnIndices() {
+    const headers = document.querySelectorAll('.pages-table th[data-column]');
+    headers.forEach((header, index) => {
+        header.dataset.column = index;
+    });
+}
+
+function initResize(e) {
+    e.preventDefault();
+    e.stopPropagation();
+    
+    isResizing = true;
+    currentResizer = e.target;
+    const header = currentResizer.parentElement;
+    
+    startX = e.clientX;
+    startWidth = parseInt(document.defaultView.getComputedStyle(header).width, 10);
+    
+    header.classList.add('resizing');
+    
+    document.addEventListener('mousemove', doResize);
+    document.addEventListener('mouseup', stopResize);
+}
+
+function doResize(e) {
+    if (!isResizing || !currentResizer) return;
+    
+    e.preventDefault();
+    const header = currentResizer.parentElement;
+    const width = Math.max(60, startWidth + e.clientX - startX);
+    
+    header.style.width = width + 'px';
+    
+    const columnIndex = parseInt(header.dataset.column);
+    if (!isNaN(columnIndex)) {
+        const allRows = document.querySelectorAll('.pages-table tr');
+        allRows.forEach(row => {
+            const cell = row.children[columnIndex];
+            if (cell) {
+                cell.style.width = width + 'px';
+            }
+        });
+    }
+    
+    document.body.classList.add('resizing');
+}
+
+function stopResize() {
+    if (!isResizing) return;
+    
+    isResizing = false;
+    
+    if (currentResizer) {
+        const header = currentResizer.parentElement;
+        header.classList.remove('resizing');
+        saveColumnWidths();
+    }
+    
+    document.body.classList.remove('resizing');
+    
+    currentResizer = null;
+    
+    document.removeEventListener('mousemove', doResize);
+    document.removeEventListener('mouseup', stopResize);
+}
+
+function saveColumnOrder() {
+    const headers = document.querySelectorAll('.pages-table th[data-column]');
+    const order = Array.from(headers).map(header => {
+        return {
+            index: header.dataset.column,
+            text: header.textContent.trim()
+        };
+    });
+    
+    localStorage.setItem('portPagesColumnOrder', JSON.stringify(order));
+}
+
+function saveColumnWidths() {
+    const headers = document.querySelectorAll('.pages-table th[data-column]');
+    const widths = {};
+    
+    headers.forEach(header => {
+        const columnIndex = header.dataset.column;
+        const width = header.style.width || header.offsetWidth + 'px';
+        widths[columnIndex] = width;
+    });
+    
+    localStorage.setItem('portPagesColumnWidths', JSON.stringify(widths));
+}
+
+function restoreColumnWidths() {
+    const savedWidths = localStorage.getItem('portPagesColumnWidths');
+    if (savedWidths) {
+        const widths = JSON.parse(savedWidths);
+        
+        const headers = document.querySelectorAll('.pages-table th[data-column]');
+        headers.forEach(header => {
+            const columnIndex = header.dataset.column;
+            if (widths[columnIndex]) {
+                header.style.width = widths[columnIndex];
+                
+                const allRows = document.querySelectorAll('.pages-table tr');
+                allRows.forEach(row => {
+                    const cell = row.children[columnIndex];
+                    if (cell) {
+                        cell.style.width = widths[columnIndex];
+                    }
+                });
+            }
+        });
+    }
+}
+
+function loadColumnOrder() {
+    const savedOrder = localStorage.getItem('portPagesColumnOrder');
+    
+    if (savedOrder) {
+        const order = JSON.parse(savedOrder);
+        const table = document.querySelector('.pages-table');
+        const headerRow = table.querySelector('thead tr');
+        const bodyRows = table.querySelectorAll('tbody tr');
+        
+        const currentHeaders = Array.from(headerRow.children);
+        const headerMap = {};
+        currentHeaders.forEach(header => {
+            const text = header.textContent.trim();
+            headerMap[text] = header;
+        });
+        
+        order.forEach((savedCol, newIndex) => {
+            const header = headerMap[savedCol.text];
+            if (header) {
+                const currentIndex = Array.from(headerRow.children).indexOf(header);
+                if (currentIndex !== newIndex && currentIndex !== -1) {
+                    if (newIndex < headerRow.children.length) {
+                        headerRow.insertBefore(header, headerRow.children[newIndex]);
+                    } else {
+                        headerRow.appendChild(header);
+                    }
+                    
+                    bodyRows.forEach(row => {
+                        const cell = row.children[currentIndex];
+                        if (cell) {
+                            if (newIndex < row.children.length) {
+                                row.insertBefore(cell, row.children[newIndex]);
+                            } else {
+                                row.appendChild(cell);
+                            }
+                        }
+                    });
+                }
+            }
+        });
+        
+        updateColumnIndices();
+        initializeColumnResizing();
+    }
+    
+    restoreColumnWidths();
+}
+
+// ========== CALENDAR ==========
+function generateCalendar() {
+    const now = new Date();
+    const year = now.getFullYear();
+    const month = now.getMonth();
+    
+    // Get posts data from Django
+    const postsData = {{ posts_calendar_json|safe }};
+    
+    const firstDay = new Date(year, month, 1);
+    const lastDay = new Date(year, month + 1, 0);
+    const daysInMonth = lastDay.getDate();
+    const startingDayOfWeek = firstDay.getDay();
+    
+    const monthNames = ['January', 'February', 'March', 'April', 'May', 'June',
+                       'July', 'August', 'September', 'October', 'November', 'December'];
+    
+    let html = '<div style="text-align: center; margin-bottom: 0.75rem; font-weight: 600; color: #1f2937;">';
+    html += monthNames[month] + ' ' + year;
+    html += '</div>';
+    
+    // Weekdays
+    html += '<div style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; margin-bottom: 0.5rem;">';
+    ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'].forEach(day => {
+        html += '<div style="text-align: center; font-size: 0.7rem; font-weight: 600; color: #6b7280; padding: 0.25rem;">' + day + '</div>';
+    });
+    html += '</div>';
+    
+    // Days
+    html += '<div style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px;">';
+    
+    // Empty cells before first day (Monday = 1, Sunday = 0)
+    let startDay = startingDayOfWeek === 0 ? 6 : startingDayOfWeek - 1;
+    for (let i = 0; i < startDay; i++) {
+        html += '<div style="padding: 0.5rem;"></div>';
+    }
+    
+    // Days of month
+    const today = now.getDate();
+    for (let day = 1; day <= daysInMonth; day++) {
+        // Format date as YYYY-MM-DD
+        const dateStr = year + '-' + String(month + 1).padStart(2, '0') + '-' + String(day).padStart(2, '0');
+        const postCount = postsData[dateStr] || 0;
+        
+        const isToday = day === today;
+        const bgColor = isToday ? '#dbeafe' : 'transparent';
+        const textColor = isToday ? '#2563eb' : '#374151';
+        const fontWeight = isToday ? '700' : '400';
+        
+        html += '<div style="position: relative; text-align: center; padding: 0.5rem; background: ' + bgColor + '; color: ' + textColor + '; font-weight: ' + fontWeight + '; border-radius: 4px; cursor: pointer; font-size: 0.85rem;" onmouseover="this.style.background=\'#f3f4f6\'" onmouseout="this.style.background=\'' + bgColor + '\'">';
+        
+        // Show post count badge if there are posts - ТОЛЬКО ЦИФРА, БЕЗ ЗЕЛЕНОГО ФОНА
+        if (postCount > 0) {
+            html += '<span style="position: absolute; top: 2px; right: 4px; font-size: 0.6rem; font-weight: 700; color: #059669;">' + postCount + '</span>';
+        }
+        
+        html += day;
+        html += '</div>';
+    }
+    
+    html += '</div>';
+    
+    document.getElementById('miniCalendar').innerHTML = html;
+}
+
+// Generate calendar on page load
+generateCalendar();
+</script>
+{% endblock %}

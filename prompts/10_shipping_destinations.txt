@@ -1,0 +1,113 @@
+# 🌍 SHIPPING DESTINATIONS FROM USA
+
+## POPULAR INTERNATIONAL DESTINATIONS:
+
+### Europe:
+- Germany (Hamburg, Bremerhaven)
+- Netherlands (Rotterdam, Amsterdam)
+- Belgium (Antwerp)
+- Poland (Gdansk, Gdynia)
+- Lithuania (Klaipeda)
+- UK (Southampton, Felixstowe)
+- France (Le Havre, Marseille)
+- Spain (Barcelona, Valencia)
+- Italy (Genoa, La Spezia)
+
+### Middle East:
+- UAE (Dubai, Jebel Ali, Abu Dhabi)
+- Saudi Arabia (Jeddah, Dammam)
+- Kuwait
+- Qatar (Doha)
+- Oman (Muscat)
+- Bahrain
+
+### Asia:
+- China (Shanghai, Ningbo, Qingdao)
+- Japan (Tokyo, Yokohama, Osaka)
+- South Korea (Busan, Incheon)
+- Singapore
+- Thailand (Bangkok, Laem Chabang)
+- Vietnam (Ho Chi Minh, Haiphong)
+- Malaysia (Port Klang)
+- India (Mumbai, Chennai)
+
+### Africa:
+- Egypt (Alexandria, Port Said)
+- South Africa (Durban, Cape Town)
+- Nigeria (Lagos)
+- Kenya (Mombasa)
+- Ghana (Tema)
+
+### Oceania:
+- Australia (Sydney, Melbourne, Brisbane)
+- New Zealand (Auckland)
+
+### Latin America:
+- Mexico (Veracruz, Manzanillo)
+- Brazil (Santos, Rio de Janeiro)
+- Chile (Valparaiso)
+- Argentina (Buenos Aires)
+- Colombia (Cartagena)
+
+### CIS Countries:
+- Georgia (Poti, Batumi)
+- Azerbaijan (Baku)
+- Kazakhstan (Aktau)
+- Uzbekistan (via Poti)
+- Turkmenistan (via Poti)
+
+## SHIPPING TYPES:
+
+### By Vehicle Type:
+- Car shipping
+- Motorcycle shipping
+- Boat shipping
+- RV shipping
+- Truck shipping
+- Heavy equipment shipping
+- Construction equipment shipping
+
+### By Container Type:
+- Container shipping (20ft)
+- Container shipping (40ft)
+- RoRo shipping
+- Breakbulk shipping
+
+### By Service Type:
+- Door-to-door shipping
+- Port-to-port shipping
+- Express shipping
+- Economy shipping
+
+## EXAMPLE COMBINATIONS:
+
+### Good Examples:
+- "Car Shipping to Dubai"
+- "Vehicle Transport to Germany"
+- "Motorcycle Shipping to Australia"
+- "Container Shipping to Klaipeda"
+- "Auto Transport to Rotterdam"
+- "Car Delivery to Shanghai"
+- "Vehicle Shipping to UAE"
+- "Boat Transport to Mediterranean"
+
+### Bad Examples (DON'T USE):
+- "Car Shipping to Vehicle Transport" ❌
+- "Shipping to Container" ❌
+- "Transport to RoRo" ❌
+- "Delivery to Door-to-Door" ❌
+
+## NAMING RULES:
+
+1. ✅ ALWAYS use real location (city, country, port)
+2. ✅ Format: "[Vehicle Type] Shipping to [Location]"
+3. ✅ Examples:
+   - Car Shipping to Dubai
+   - Motorcycle Transport to Germany
+   - Vehicle Shipping to Klaipeda
+   - Auto Delivery to Shanghai
+   - Boat Transport to Australia
+
+4. ❌ NEVER use service types as destinations
+5. ❌ NEVER use shipping methods as locations
+6. ❌ NEVER use technical terms as places

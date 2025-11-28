@@ -1,0 +1,164 @@
+{% extends 'ai_web_admin/base.html' %}
+
+{% block title %}Port Pages - AI Web System{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header">
+        <h1 class="card-title"><i class="fas fa-ship"></i> Port Pages Management</h1>
+        <span style="color: #718096;">Total: {{ page_obj.paginator.count }} pages</span>
+    </div>
+</div>
+
+<!-- Filters -->
+<div class="filters">
+    <form method="GET" action="{% url 'ai_web_admin:port_pages' %}">
+        <div class="filters-grid">
+            <div class="form-group">
+                <label class="form-label">Search</label>
+                <input type="text" name="search" class="form-control" placeholder="Port name, code..." value="{{ filters.search }}">
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Language</label>
+                <select name="language" class="form-control">
+                    <option value="">All Languages</option>
+                    {% for lang in languages %}
+                        <option value="{{ lang.code }}" {% if filters.language == lang.code %}selected{% endif %}>
+                            {{ lang.name }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Status</label>
+                <select name="status" class="form-control">
+                    <option value="">All</option>
+                    <option value="published" {% if filters.status == 'published' %}selected{% endif %}>Published</option>
+                    <option value="draft" {% if filters.status == 'draft' %}selected{% endif %}>Draft</option>
+                </select>
+            </div>
+            
+            <div class="form-group" style="display: flex; align-items: flex-end; gap: 0.5rem;">
+                <button type="submit" class="btn btn-primary" style="flex: 1;">
+                    <i class="fas fa-filter"></i> Filter
+                </button>
+                <a href="{% url 'ai_web_admin:port_pages' %}" class="btn btn-secondary">
+                    <i class="fas fa-times"></i> Clear
+                </a>
+            </div>
+        </div>
+    </form>
+</div>
+
+<!-- Pages Table -->
+<div class="card">
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Port Name</th>
+                    <th>Port Code</th>
+                    <th>Language</th>
+                    <th>Country</th>
+                    <th>Continent</th>
+                    <th>Status</th>
+                    <th>Image</th>
+                    <th>Created</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for page in page_obj %}
+                <tr>
+                    <td>{{ page.id }}</td>
+                    <td><strong>{{ page.port_name }}</strong></td>
+                    <td><code>{{ page.port_code }}</code></td>
+                    <td>{{ page.language.name }}</td>
+                    <td>{{ page.country|default:"—" }}</td>
+                    <td>{{ page.continent|default:"—" }}</td>
+                    <td>
+                        {% if page.is_published %}
+                            <span class="badge badge-success">
+                                <i class="fas fa-check-circle"></i> Published
+                            </span>
+                        {% else %}
+                            <span class="badge badge-warning">
+                                <i class="fas fa-clock"></i> Draft
+                            </span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if page.port_image %}
+                            <i class="fas fa-image" style="color: #48bb78;"></i>
+                        {% else %}
+                            <i class="fas fa-image" style="color: #cbd5e0;"></i>
+                        {% endif %}
+                    </td>
+                    <td>{{ page.created_at|date:"Y-m-d" }}</td>
+                    <td>
+                        <a href="/admin-e2b1c9a5-mlt-portal-2025/core/portpage/{{ page.id }}/change/" class="btn btn-primary" style="padding: 0.25rem 0.75rem; font-size: 0.85rem;" target="_blank">
+                            <i class="fas fa-edit"></i> Edit
+                        </a>
+                        <a href="/ports/{{ page.port_code }}/" class="btn btn-secondary" style="padding: 0.25rem 0.75rem; font-size: 0.85rem;" target="_blank">
+                            <i class="fas fa-eye"></i> View
+                        </a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="10" style="text-align: center; color: #a0aec0; padding: 2rem;">
+                        <i class="fas fa-inbox" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                        <p>No port pages found</p>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Pagination -->
+{% if page_obj.has_other_pages %}
+<div class="pagination">
+    {% if page_obj.has_previous %}
+        <a href="?page=1{% if filters.search %}&search={{ filters.search }}{% endif %}{% if filters.language %}&language={{ filters.language }}{% endif %}{% if filters.status %}&status={{ filters.status }}{% endif %}">
+            <i class="fas fa-angle-double-left"></i>
+        </a>
+        <a href="?page={{ page_obj.previous_page_number }}{% if filters.search %}&search={{ filters.search }}{% endif %}{% if filters.language %}&language={{ filters.language }}{% endif %}{% if filters.status %}&status={{ filters.status }}{% endif %}">
+            <i class="fas fa-angle-left"></i>
+        </a>
+    {% endif %}
+    
+    <span class="current">
+        Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+    </span>
+    
+    {% if page_obj.has_next %}
+        <a href="?page={{ page_obj.next_page_number }}{% if filters.search %}&search={{ filters.search }}{% endif %}{% if filters.language %}&language={{ filters.language }}{% endif %}{% if filters.status %}&status={{ filters.status }}{% endif %}">
+            <i class="fas fa-angle-right"></i>
+        </a>
+        <a href="?page={{ page_obj.paginator.num_pages }}{% if filters.search %}&search={{ filters.search }}{% endif %}{% if filters.language %}&language={{ filters.language }}{% endif %}{% if filters.status %}&status={{ filters.status }}{% endif %}">
+            <i class="fas fa-angle-double-right"></i>
+        </a>
+    {% endif %}
+</div>
+{% endif %}
+
+<!-- Quick Actions -->
+<div class="card" style="margin-top: 2rem;">
+    <div class="card-header">
+        <h2 class="card-title"><i class="fas fa-bolt"></i> Quick Actions</h2>
+    </div>
+    <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+        <a href="/admin-e2b1c9a5-mlt-portal-2025/core/portpage/add/" class="btn btn-success" target="_blank">
+            <i class="fas fa-plus"></i> Create New Port Page
+        </a>
+        <a href="/admin-e2b1c9a5-mlt-portal-2025/core/portpage/" class="btn btn-primary" target="_blank">
+            <i class="fas fa-cog"></i> Manage in Django Admin
+        </a>
+    </div>
+</div>
+{% endblock %}

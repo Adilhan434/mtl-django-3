@@ -1,0 +1,352 @@
+{% extends 'ai_web_admin/base.html' %}
+{% load dispatch_filters %}
+
+{% block title %}Dashboard - AI Web System{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* Компактный дизайн */
+    .dashboard-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+    }
+    
+    /* Компактные stat cards */
+    .stat-card-compact {
+        background: white;
+        border-radius: 8px;
+        padding: 1rem;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+    
+    .stat-icon-compact {
+        width: 40px;
+        height: 40px;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+    }
+    
+    .stat-icon-compact.blue {
+        background: #dbeafe;
+        color: #3b82f6;
+    }
+    
+    .stat-icon-compact.green {
+        background: #d1fae5;
+        color: #10b981;
+    }
+    
+    .stat-icon-compact.purple {
+        background: #e9d5ff;
+        color: #a855f7;
+    }
+    
+    .stat-icon-compact.orange {
+        background: #fed7aa;
+        color: #f97316;
+    }
+    
+    .stat-content-compact h3 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin: 0;
+        color: #1f2937;
+    }
+    
+    .stat-content-compact p {
+        font-size: 0.75rem;
+        color: #6b7280;
+        margin: 0;
+    }
+    
+    /* Компактные таблицы с графикой */
+    .info-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+    }
+    
+    .info-card {
+        background: white;
+        border-radius: 8px;
+        padding: 1rem;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+    
+    .info-card-title {
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: #374151;
+        margin-bottom: 0.75rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+    
+    .info-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.4rem 0;
+        border-bottom: 1px solid #f3f4f6;
+        gap: 0.5rem;
+    }
+    
+    .info-item:last-child {
+        border-bottom: none;
+    }
+    
+    .info-label {
+        font-size: 0.8rem;
+        color: #6b7280;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+    
+    .info-value {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: #1f2937;
+    }
+    
+    /* Progress bar */
+    .progress-bar {
+        width: 60px;
+        height: 6px;
+        background: #e5e7eb;
+        border-radius: 3px;
+        overflow: hidden;
+        margin-left: 0.5rem;
+    }
+    
+    .progress-fill {
+        height: 100%;
+        background: linear-gradient(90deg, #3b82f6, #10b981);
+        transition: width 0.3s;
+    }
+    
+    /* Pie chart placeholder */
+    .pie-chart {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        background: conic-gradient(
+            #3b82f6 0deg 120deg,
+            #10b981 120deg 240deg,
+            #f59e0b 240deg 360deg
+        );
+        margin: 0 auto 0.5rem;
+    }
+    
+    @media (max-width: 1024px) {
+        .dashboard-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+        
+        .info-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<!-- Компактные Stats Cards -->
+<div class="dashboard-grid">
+    <div class="stat-card-compact">
+        <div class="stat-icon-compact blue">
+            <i class="fas fa-eye"></i>
+        </div>
+        <div class="stat-content-compact">
+            <h3>{{ total_visits|default:0 }}</h3>
+            <p>Total Visits</p>
+        </div>
+    </div>
+    
+    <div class="stat-card-compact">
+        <div class="stat-icon-compact green">
+            <i class="fas fa-users"></i>
+        </div>
+        <div class="stat-content-compact">
+            <h3>{{ unique_visitors|default:0 }}</h3>
+            <p>Unique Visitors</p>
+        </div>
+    </div>
+    
+    <div class="stat-card-compact">
+        <div class="stat-icon-compact purple">
+            <i class="fas fa-clock"></i>
+        </div>
+        <div class="stat-content-compact">
+            <h3>{{ avg_time|default:0 }}s</h3>
+            <p>Avg. Time</p>
+        </div>
+    </div>
+    
+    <div class="stat-card-compact">
+        <div class="stat-icon-compact orange">
+            <i class="fas fa-ship"></i>
+        </div>
+        <div class="stat-content-compact">
+            <h3>{{ total_pages|default:0 }}</h3>
+            <p>Pages</p>
+        </div>
+    </div>
+</div>
+
+<!-- Компактная информация с графикой -->
+<div class="info-grid">
+    <!-- Top Countries -->
+    <div class="info-card">
+        <div class="info-card-title">
+            <i class="fas fa-globe" style="color: #3b82f6;"></i>
+            Top Countries
+        </div>
+        {% for country in top_countries|slice:":5" %}
+        <div class="info-item">
+            <div class="info-label">
+                <span style="font-size: 1.1rem;">{{ country.country|country_flag }}</span>
+                {{ country.country|default:"Unknown" }}
+            </div>
+            <div style="display: flex; align-items: center;">
+                <span class="info-value">{{ country.count }}</span>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: {% widthratio country.count total_visits 100 %}%;"></div>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div style="text-align: center; padding: 1rem; color: #9ca3af; font-size: 0.85rem;">
+            No data
+        </div>
+        {% endfor %}
+    </div>
+    
+    <!-- Devices -->
+    <div class="info-card">
+        <div class="info-card-title">
+            <i class="fas fa-mobile-alt" style="color: #10b981;"></i>
+            Devices
+        </div>
+        {% for device in device_stats %}
+        <div class="info-item">
+            <div class="info-label">
+                {% if device.device_type == "Mobile" %}
+                    <i class="fas fa-mobile-alt" style="color: #3b82f6;"></i>
+                {% elif device.device_type == "Desktop" %}
+                    <i class="fas fa-desktop" style="color: #10b981;"></i>
+                {% elif device.device_type == "Tablet" %}
+                    <i class="fas fa-tablet-alt" style="color: #f59e0b;"></i>
+                {% else %}
+                    <i class="fas fa-question-circle" style="color: #6b7280;"></i>
+                {% endif %}
+                {{ device.device_type|default:"Unknown" }}
+            </div>
+            <div style="display: flex; align-items: center;">
+                <span class="info-value">{{ device.count }}</span>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: {% widthratio device.count total_visits 100 %}%;"></div>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div style="text-align: center; padding: 1rem; color: #9ca3af; font-size: 0.85rem;">
+            No data
+        </div>
+        {% endfor %}
+    </div>
+    
+    <!-- Top Pages -->
+    <div class="info-card">
+        <div class="info-card-title">
+            <i class="fas fa-file-alt" style="color: #a855f7;"></i>
+            Top Pages
+        </div>
+        {% for page in top_pages|slice:":5" %}
+        <div class="info-item">
+            <div class="info-label" style="max-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="{{ page.page_url }}">
+                {{ page.page_url|truncatechars:20 }}
+            </div>
+            <span class="info-value">{{ page.count }}</span>
+        </div>
+        {% empty %}
+        <div style="text-align: center; padding: 1rem; color: #9ca3af; font-size: 0.85rem;">
+            No data
+        </div>
+        {% endfor %}
+    </div>
+    
+    <!-- Activity Chart -->
+    <div class="info-card">
+        <div class="info-card-title">
+            <i class="fas fa-chart-bar" style="color: #f59e0b;"></i>
+            Last 7 Days
+        </div>
+        <div style="display: flex; align-items: flex-end; justify-content: space-between; height: 100px; gap: 0.25rem; padding-top: 0.5rem;">
+            {% for day in last_7_days %}
+            <div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 0.25rem;">
+                <div style="width: 100%; background: linear-gradient(180deg, #3b82f6, #10b981); border-radius: 4px 4px 0 0; height: {% if day.count > 0 %}{% widthratio day.count last_7_days.0.count 100 %}%{% else %}5%{% endif %}; min-height: 5px;" title="{{ day.count }} visits"></div>
+                <span style="font-size: 0.65rem; color: #9ca3af;">{{ day.date|date:"D" }}</span>
+            </div>
+            {% empty %}
+            <div style="text-align: center; width: 100%; color: #9ca3af; font-size: 0.85rem;">
+                No data
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<!-- Recent Visitors - Компактная таблица -->
+<div class="card">
+    <div class="card-header">
+        <h2 class="card-title" style="font-size: 0.95rem;"><i class="fas fa-users"></i> Recent Visitors</h2>
+    </div>
+    <div style="overflow-x: auto;">
+        <table style="width: 100%; font-size: 0.8rem;">
+            <thead>
+                <tr style="background: #f9fafb;">
+                    <th style="padding: 0.5rem; text-align: left; font-weight: 600; color: #374151;">Country</th>
+                    <th style="padding: 0.5rem; text-align: left; font-weight: 600; color: #374151;">City</th>
+                    <th style="padding: 0.5rem; text-align: left; font-weight: 600; color: #374151;">Page</th>
+                    <th style="padding: 0.5rem; text-align: left; font-weight: 600; color: #374151;">Device</th>
+                    <th style="padding: 0.5rem; text-align: left; font-weight: 600; color: #374151;">Time</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for log in recent_visitors|slice:":10" %}
+                <tr style="border-bottom: 1px solid #f3f4f6;">
+                    <td style="padding: 0.5rem;">
+                        <span style="font-size: 1rem; margin-right: 0.25rem;">{{ log.country|country_flag }}</span>
+                        {{ log.country|default:"Unknown" }}
+                    </td>
+                    <td style="padding: 0.5rem; color: #6b7280;">{{ log.city|default:"—" }}</td>
+                    <td style="padding: 0.5rem; max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="{{ log.page_url }}">
+                        {{ log.page_url|truncatechars:30 }}
+                    </td>
+                    <td style="padding: 0.5rem; color: #6b7280;">{{ log.device_type|default:"—" }}</td>
+                    <td style="padding: 0.5rem; color: #6b7280; font-size: 0.75rem;">{{ log.visit_time|timesince }} ago</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="5" style="text-align: center; padding: 2rem; color: #9ca3af;">
+                        No visitors yet
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

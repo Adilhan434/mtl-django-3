@@ -1,0 +1,419 @@
+# 🎨 MTL WORLD ICONS LIBRARY
+# Professional Font Awesome 6.4.0 icons for content generation
+# Location: /home/mtlworld/static/icons/
+# Total available: 1390+ SVG icons
+
+## ✅ CHECKMARKS & SUCCESS (Benefits, Features)
+check
+check-circle
+check-double
+square-check
+circle-check
+check-to-slot
+
+## 🚢 SHIPPING & TRANSPORT (Core Business)
+ship
+anchor
+water
+ferry
+sailboat
+
+## 🚗 VEHICLES (What We Ship)
+car
+car-side
+car-rear
+truck
+truck-fast
+truck-pickup
+van-shuttle
+motorcycle
+bicycle
+trailer
+tractor
+
+## 📦 CONTAINERS & CARGO
+box
+boxes-stacked
+boxes-packing
+cube
+cubes
+pallet
+dolly
+warehouse
+
+## 🌍 GLOBAL & LOCATIONS (International)
+globe
+earth-americas
+earth-europe
+earth-asia
+earth-africa
+map
+map-location-dot
+location-dot
+location-pin
+compass
+route
+
+## 🏙️ CITIES & BUILDINGS
+city
+building
+building-columns
+building-flag
+industry
+factory
+
+## ⭐ QUALITY & TRUST (Why Choose Us)
+star
+star-half-stroke
+gem
+trophy
+medal
+award
+crown
+certificate
+ribbon
+shield-halved
+
+## 💰 PRICING & VALUE
+dollar-sign
+money-bill
+money-bill-wave
+money-bills
+credit-card
+coins
+chart-line
+chart-bar
+chart-simple
+percent
+tag
+tags
+
+## 🛡️ SECURITY & INSURANCE
+shield
+shield-halved
+lock
+key
+user-shield
+file-shield
+lock-open
+
+## 📞 CONTACT & SUPPORT
+phone
+phone-volume
+mobile-screen-button
+envelope
+envelope-open
+message
+comments
+comment-dots
+headset
+
+## ⏰ TIME & SPEED (Fast Delivery)
+clock
+stopwatch
+hourglass
+hourglass-half
+bolt
+bolt-lightning
+rocket
+gauge-high
+forward-fast
+truck-fast
+
+## 📋 DOCUMENTS & PAPERWORK
+file
+file-lines
+file-contract
+file-invoice
+file-invoice-dollar
+clipboard
+clipboard-list
+clipboard-check
+pen
+pen-to-square
+signature
+
+## 🎯 TARGETS & GOALS
+bullseye
+crosshairs
+flag
+flag-checkered
+location-crosshairs
+
+## 🔧 TOOLS & SERVICE
+wrench
+screwdriver-wrench
+gear
+gears
+hammer
+toolbox
+screwdriver
+
+## 👥 PEOPLE & TEAM
+user
+users
+user-tie
+user-gear
+people-group
+handshake
+thumbs-up
+hands-holding
+
+## 🎓 EXPERTISE & EXPERIENCE
+graduation-cap
+book
+book-open
+lightbulb
+brain
+certificate
+
+## 🌐 TECHNOLOGY & TRACKING
+laptop
+mobile-screen
+satellite-dish
+wifi
+signal
+tower-broadcast
+magnifying-glass
+qrcode
+barcode
+
+## ✈️ AIR & EXPRESS
+plane
+plane-departure
+plane-arrival
+helicopter
+jet-fighter
+
+## 🏁 START & FINISH
+flag-checkered
+flag
+play
+stop
+circle-play
+circle-stop
+
+## ⚡ POWER & ENERGY
+bolt
+bolt-lightning
+plug
+battery-full
+battery-half
+lightbulb
+fire
+
+## 📊 STATISTICS & DATA
+chart-line
+chart-bar
+chart-pie
+chart-column
+chart-area
+chart-simple
+
+## 🎁 SPECIAL OFFERS
+gift
+ribbon
+percent
+tag
+tags
+badge-percent
+
+## 🔔 NOTIFICATIONS & ALERTS
+bell
+bell-concierge
+bullhorn
+triangle-exclamation
+circle-info
+circle-exclamation
+circle-question
+
+## ❤️ CUSTOMER SATISFACTION
+heart
+face-smile
+face-grin-stars
+face-laugh
+thumbs-up
+star
+
+## 📅 CALENDAR & SCHEDULE
+calendar
+calendar-days
+calendar-check
+calendar-plus
+clock
+
+## 🌤️ WEATHER & ENVIRONMENT
+sun
+cloud
+cloud-sun
+temperature-half
+wind
+
+## 📝 LISTS & ORGANIZATION
+list
+list-check
+list-ul
+list-ol
+bars
+table
+table-list
+
+## ➕ PLUS & MINUS
+plus
+minus
+circle-plus
+circle-minus
+square-plus
+square-minus
+
+## ❓ QUESTION & HELP
+question
+circle-question
+circle-info
+circle-exclamation
+
+## 🔄 ARROWS & DIRECTIONS
+arrow-right
+arrow-left
+arrow-up
+arrow-down
+arrow-right-long
+arrow-left-long
+arrows-rotate
+arrow-right-arrow-left
+arrow-turn-up
+arrow-turn-down
+angles-right
+angles-left
+
+## 🚪 ENTRY & EXIT
+door-open
+door-closed
+right-to-bracket
+right-from-bracket
+arrow-right-to-bracket
+arrow-right-from-bracket
+
+## 📍 LOCATION & NAVIGATION
+location-dot
+location-pin
+map-pin
+map-marker
+compass
+route
+road
+
+## 🏆 ACHIEVEMENTS & AWARDS
+trophy
+medal
+award
+crown
+ribbon
+certificate
+
+## 💼 BUSINESS & PROFESSIONAL
+briefcase
+briefcase-medical
+building
+building-user
+handshake
+file-contract
+
+## 🔐 PRIVACY & PROTECTION
+lock
+key
+shield
+user-lock
+file-lock
+envelope-circle-check
+
+## 📞 COMMUNICATION
+phone
+envelope
+message
+comment
+comments
+paper-plane
+
+## ⚙️ SETTINGS & CONFIG
+gear
+gears
+sliders
+wrench
+screwdriver-wrench
+
+## 🎨 DESIGN & VISUAL
+palette
+paintbrush
+pen-nib
+image
+images
+
+## 🌟 HIGHLIGHTS & SPECIAL
+star
+sparkles
+wand-magic-sparkles
+fire
+bolt
+
+---
+
+## 📝 USAGE IN CONTENT:
+
+### Example Usage in HTML:
+```html
+<i class="fa-solid fa-ship"></i> Ship Icon
+<i class="fa-solid fa-truck-fast"></i> Fast Delivery
+<i class="fa-solid fa-shield-halved"></i> Insurance
+```
+
+### Example Usage in Text:
+Use icon names in brackets: [ship] [truck] [check]
+AI will replace with appropriate HTML/emoji
+
+### Best Practices:
+1. Use 1-2 icons per paragraph
+2. Match icon to content meaning
+3. Place at start of bullet points
+4. Keep professional tone
+5. Don't overuse
+
+---
+
+## 🎯 RECOMMENDED ICONS FOR MTL CONTENT:
+
+### For Benefits/Features:
+check, check-circle, star, shield, trophy
+
+### For Shipping Services:
+ship, truck, plane, anchor, boxes-stacked
+
+### For Speed/Efficiency:
+bolt, rocket, gauge-high, truck-fast, clock
+
+### For Security:
+shield, lock, shield-halved, user-shield
+
+### For Contact:
+phone, envelope, message, headset
+
+### For Global Service:
+globe, earth-americas, map, location-dot
+
+### For Quality:
+star, trophy, medal, gem, award
+
+### For Pricing:
+dollar-sign, money-bill, tag, percent
+
+---
+
+## 📚 COMPLETE ICON LIST (First 300):
+
+0, 1, 2, 3, 4, 5, 6, 7, 8, 9, a, address-book, address-card, align-center, align-justify, align-left, align-right, anchor, anchor-circle-check, anchor-circle-exclamation, anchor-circle-xmark, anchor-lock, angle-down, angle-left, angle-right, angle-up, angles-down, angles-left, angles-right, angles-up, ankh, apple-whole, archway, arrow-down, arrow-down-1-9, arrow-down-9-1, arrow-down-a-z, arrow-down-long, arrow-down-short-wide, arrow-down-up-across-line, arrow-down-up-lock, arrow-down-wide-short, arrow-down-z-a, arrow-left, arrow-left-long, arrow-pointer, arrow-right, arrow-right-arrow-left, arrow-right-from-bracket, arrow-right-long, arrow-right-to-bracket, arrow-right-to-city, arrow-rotate-left, arrow-rotate-right, arrow-trend-down, arrow-trend-up, arrow-turn-down, arrow-turn-up, arrow-up, arrow-up-1-9, arrow-up-9-1, arrow-up-a-z, arrow-up-from-bracket, arrow-up-from-ground-water, arrow-up-from-water-pump, arrow-up-long, arrow-up-right-dots, arrow-up-right-from-square, arrow-up-short-wide, arrow-up-wide-short, arrow-up-z-a, arrows-down-to-line, arrows-down-to-people, arrows-left-right, arrows-left-right-to-line, arrows-rotate, arrows-spin, arrows-split-up-and-left, arrows-to-circle, arrows-to-dot, arrows-to-eye, arrows-turn-right, arrows-turn-to-dots, arrows-up-down, arrows-up-down-left-right, arrows-up-to-line, asterisk, at, atom, audio-description, austral-sign, award, b, baby, baby-carriage, backward, backward-fast, backward-step, bacon, bacteria, bacterium, bag-shopping, bahai, baht-sign, ban, ban-smoking, bandage, bangladeshi-taka-sign, barcode, bars, bars-progress, bars-staggered, baseball, baseball-bat-ball, basket-shopping, basketball, bath, battery-empty, battery-full, battery-half, battery-quarter, battery-three-quarters, bed, bed-pulse, beer-mug-empty, bell, bell-concierge, bell-slash, bezier-curve, bicycle, binoculars, biohazard, bitcoin-sign, blender, blender-phone, blog, bold, bolt, bolt-lightning, bomb, bone, bong, book, book-atlas, book-bible, book-bookmark, book-journal-whills, book-medical, book-open, book-open-reader, book-quran, book-skull, book-tanakh, bookmark, border-all, border-none, border-top-left, bore-hole, bottle-droplet, bottle-water, bowl-food, bowl-rice, bowling-ball, box, box-archive, box-open, box-tissue, boxes-packing, boxes-stacked, braille, brain, brazilian-real-sign, bread-slice, bridge, bridge-circle-check, bridge-circle-exclamation, bridge-circle-xmark, bridge-lock, bridge-water, briefcase, briefcase-medical, broom, broom-ball, brush, bucket, bug, bug-slash, bugs, building, building-circle-arrow-right, building-circle-check, building-circle-exclamation, building-circle-xmark, building-columns, building-flag, building-lock, building-ngo, building-shield, building-un, building-user, building-wheat, bullhorn, bullseye, burger, burst, bus, bus-simple, business-time, c, cake-candles, calculator, calendar, calendar-check, calendar-day, calendar-days, calendar-minus, calendar-plus, calendar-week, calendar-xmark, camera, camera-retro, camera-rotate, campground, candy-cane, cannabis, capsules, car, car-battery, car-burst, car-on, car-rear, car-side, car-tunnel, caravan, caret-down, caret-left, caret-right, caret-up, carrot, cart-arrow-down, cart-flatbed, cart-flatbed-suitcase, cart-plus, cart-shopping, cash-register, cat, cedi-sign, cent-sign, certificate, chair, chalkboard, chalkboard-user, champagne-glasses, charging-station, chart-area, chart-bar, chart-column, chart-gantt, chart-line, chart-pie, chart-simple, check, check-double, check-to-slot, cheese, chess, chess-bishop, chess-board, chess-king, chess-knight, chess-pawn, chess-queen, chess-rook, chevron-down, chevron-left, chevron-right, chevron-up, child, child-combatant, child-dress, child-reaching, children, church, circle, circle-arrow-down, circle-arrow-left, circle-arrow-right, circle-arrow-up, circle-check, circle-chevron-down, circle-chevron-left, circle-chevron-right, circle-chevron-up, circle-dollar-to-slot, circle-dot, circle-down, circle-exclamation, circle-h, circle-half-stroke, circle-info, circle-left, circle-minus, circle-nodes, circle-notch, circle-pause, circle-play, circle-plus, circle-question, circle-radiation, circle-right, circle-stop, circle-up, circle-user, circle-xmark, city, clapperboard, clipboard, clipboard-check, clipboard-list, clipboard-question, clipboard-user, clock, clock-rotate-left, clone, closed-captioning, cloud, cloud-arrow-down, cloud-arrow-up, cloud-bolt, cloud-meatball, cloud-moon, cloud-moon-rain, cloud-rain, cloud-showers-heavy, cloud-showers-water, cloud-sun, cloud-sun-rain, clover, code, code-branch, code-commit, code-compare, code-fork, code-merge, code-pull-request, coins, colon-sign, comment, comment-dollar, comment-dots, comment-medical, comment-slash, comment-sms, comments, comments-dollar, compact-disc, compass, compass-drafting, compress, computer, computer-mouse, cookie, cookie-bite, copy, copyright, couch, cow, credit-card, crop, crop-simple, cross, crosshairs, crow, crown, crutch, cruzeiro-sign, cube, cubes, cubes-stacked
+
+**Total Icons Available: 1390+**
+**Icon Format: SVG**
+**Location: /home/mtlworld/static/icons/**
+**Style: Professional, Clean, Font Awesome 6.4.0**
+**Updated: 2025-11-10**

@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+    <section class="min-h-screen py-20">
+        <div class="container mx-auto px-4">
+            <div class="max-w-2xl mx-auto text-center">
+                <!-- Success Icon -->
+                <div class="w-24 h-24 mx-auto mb-8 bg-blue-500 rounded-full flex items-center justify-center shadow-lg">
+                    <svg class="w-12 h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                </div>
+
+                <!-- Main Title -->
+                <h1 class="text-3xl md:text-4xl font-bold text-blue-900 mb-6" data-translate-key="quote_success_title">
+                    Thank You for Your Request!
+                </h1>
+
+                <!-- Success Message -->
+                <p class="text-blue-700 text-lg mb-8" data-translate-key="quote_success_message">
+                    We have received your quote request and our team will contact you within 24 hours to discuss your project details.
+                </p>
+
+                <!-- Next Steps -->
+                <div class="bg-white rounded-2xl p-8 mb-8 shadow-lg border border-blue-200">
+                    <h2 class="text-xl font-semibold text-blue-900 mb-6 flex items-center justify-center gap-2">
+                        <i class="fas fa-road text-blue-500"></i>
+                        <span data-translate-key="whats_next">What happens next?</span>
+                    </h2>
+                    <ul class="text-blue-800 space-y-4 text-left">
+                        <li class="flex items-start gap-3">
+                            <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0">
+                                <span class="text-blue-600 font-bold">1</span>
+                            </div>
+                            <span data-translate-key="next_step_1">Our specialist will reach out to you to clarify details</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0">
+                                <span class="text-blue-600 font-bold">2</span>
+                            </div>
+                            <span data-translate-key="next_step_2">We'll prepare a detailed quote for your project</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0">
+                                <span class="text-blue-600 font-bold">3</span>
+                            </div>
+                            <span data-translate-key="next_step_3">You'll receive comprehensive shipping solution</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Contact Information -->
+                <div class="bg-blue-50 rounded-2xl p-8 mb-8 shadow-lg border border-blue-300">
+                    <h2 class="text-xl font-semibold text-blue-900 mb-6 flex items-center justify-center gap-2">
+                        <i class="fas fa-life-ring text-blue-500"></i>
+                        <span data-translate-key="need_help">Need immediate assistance?</span>
+                    </h2>
+                    <div class="text-blue-800 space-y-4">
+                        <div class="flex items-center justify-center gap-3">
+                            <div class="w-10 h-10 bg-blue-200 rounded-full flex items-center justify-center">
+                                <i class="fas fa-phone text-blue-600"></i>
+                            </div>
+                            <a href="tel:+12018588600" class="text-lg font-semibold hover:text-blue-600 transition-colors">
+                                +1 (201) 858 8600
+                            </a>
+                        </div>
+                        <div class="flex items-center justify-center gap-3">
+                            <div class="w-10 h-10 bg-blue-200 rounded-full flex items-center justify-center">
+                                <i class="fas fa-envelope text-blue-600"></i>
+                            </div>
+                            <a href="mailto:support@mtlworld.com" class="text-lg font-semibold hover:text-blue-600 transition-colors">
+                                support@mtlworld.com
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="{% url 'index' lang %}" class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-lg transition-colors duration-200 flex items-center justify-center gap-2">
+                        <i class="fas fa-home"></i>
+                        <span data-translate-key="back_to_home">Back to Home</span>
+                    </a>
+                    <a href="{% url 'index' lang %}" class="border border-blue-600 text-blue-600 hover:bg-blue-600 hover:text-white px-8 py-3 rounded-lg transition-colors duration-200 flex items-center justify-center gap-2">
+                        <i class="fas fa-plus"></i>
+                        <span data-translate-key="new_request">Submit Another Request</span>
+                    </a>
+                </div>
+
+                <!-- Auto-redirect notice -->
+                <div class="mt-8 bg-blue-100 rounded-lg p-4">
+                    <p class="text-blue-700 text-sm flex items-center justify-center gap-2">
+                        <i class="fas fa-info-circle text-blue-500"></i>
+                        <span data-translate-key="redirect-10">You will be redirected to the homepage in 10 seconds...</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}
+
+{% block extra_js %}
+    <script>
+        setTimeout(function() {
+            window.location.href = "{% url 'index' lang %}";
+        }, 10000);
+    </script>
+{% endblock %}

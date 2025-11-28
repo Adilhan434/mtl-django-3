@@ -1,0 +1,243 @@
+{% extends 'ai_web_admin/base.html' %}
+
+{% block title %}Prompts Editor - AI Web System{% endblock %}
+
+{% block extra_css %}
+<style>
+    .tabs {
+        display: flex;
+        gap: 0.5rem;
+        margin-bottom: 1rem;
+        border-bottom: 2px solid #e2e8f0;
+    }
+    
+    .tab {
+        padding: 1rem 1.5rem;
+        background: transparent;
+        border: none;
+        border-bottom: 3px solid transparent;
+        font-family: 'Poppins', sans-serif;
+        font-weight: 500;
+        color: #718096;
+        cursor: pointer;
+        transition: all 0.3s;
+    }
+    
+    .tab:hover {
+        color: #2563eb;
+    }
+    
+    .tab.active {
+        color: #2563eb;
+        border-bottom-color: #2563eb;
+    }
+    
+    .tab-content {
+        display: none;
+    }
+    
+    .tab-content.active {
+        display: block;
+    }
+    
+    textarea.form-control {
+        font-family: 'Courier New', monospace;
+        font-size: 0.9rem;
+        min-height: 500px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header">
+        <h1 class="card-title"><i class="fas fa-file-code"></i> Prompts Editor</h1>
+        <span style="color: #718096;">Edit prompts for content generation</span>
+    </div>
+</div>
+
+<!-- Tabs -->
+<div class="tabs">
+    <button class="tab active" onclick="switchTab('ports_from')">
+        <i class="fas fa-ship"></i> 1. Ports From (US)
+    </button>
+    <button class="tab" onclick="switchTab('ports_to')">
+        <i class="fas fa-anchor"></i> 2. Ports To
+    </button>
+    <button class="tab" onclick="switchTab('seo_keywords')">
+        <i class="fas fa-key"></i> 3. SEO Keywords
+    </button>
+    <button class="tab" onclick="switchTab('content_structure')">
+        <i class="fas fa-sitemap"></i> 4. Content Structure
+    </button>
+    <button class="tab" onclick="switchTab('content_requirements')">
+        <i class="fas fa-check-circle"></i> 5. Requirements
+    </button>
+    <button class="tab" onclick="switchTab('internal_links')">
+        <i class="fas fa-link"></i> 6. Internal Links
+    </button>
+    <button class="tab" onclick="switchTab('language_rules')">
+        <i class="fas fa-globe"></i> 7. Languages
+    </button>
+</div>
+
+<!-- 1. Ports From Tab -->
+<div id="ports_from" class="tab-content active">
+    <div class="card">
+        <div class="card-header">
+            <h2 class="card-title">1. Ports From (US Origin Ports)</h2>
+            <span style="color: #718096;">Откуда отправляем - порты США</span>
+        </div>
+        <form method="POST">
+            {% csrf_token %}
+            <input type="hidden" name="prompt_type" value="ports_from">
+            <div class="form-group">
+                <textarea name="content" class="form-control">{{ ports_from }}</textarea>
+            </div>
+            <button type="submit" class="btn btn-success">
+                <i class="fas fa-save"></i> Save Ports From
+            </button>
+        </form>
+    </div>
+</div>
+
+<!-- 2. Ports To Tab -->
+<div id="ports_to" class="tab-content">
+    <div class="card">
+        <div class="card-header">
+            <h2 class="card-title">2. Ports To (Destination Ports)</h2>
+            <span style="color: #718096;">Куда доставляем - все порты назначения</span>
+        </div>
+        <form method="POST">
+            {% csrf_token %}
+            <input type="hidden" name="prompt_type" value="ports_to">
+            <div class="form-group">
+                <textarea name="content" class="form-control">{{ ports_to }}</textarea>
+            </div>
+            <button type="submit" class="btn btn-success">
+                <i class="fas fa-save"></i> Save Ports To
+            </button>
+        </form>
+    </div>
+</div>
+
+<!-- 3. SEO Keywords Tab -->
+<div id="seo_keywords" class="tab-content">
+    <div class="card">
+        <div class="card-header">
+            <h2 class="card-title">3. SEO Keywords</h2>
+            <span style="color: #718096;">Ключевые слова для SEO оптимизации</span>
+        </div>
+        <form method="POST">
+            {% csrf_token %}
+            <input type="hidden" name="prompt_type" value="seo_keywords">
+            <div class="form-group">
+                <textarea name="content" class="form-control">{{ seo_keywords }}</textarea>
+            </div>
+            <button type="submit" class="btn btn-success">
+                <i class="fas fa-save"></i> Save SEO Keywords
+            </button>
+        </form>
+    </div>
+</div>
+
+<!-- 4. Content Structure Tab -->
+<div id="content_structure" class="tab-content">
+    <div class="card">
+        <div class="card-header">
+            <h2 class="card-title">4. Content Structure</h2>
+            <span style="color: #718096;">Структура контента: Meta Title, Meta Description, H1, секции</span>
+        </div>
+        <form method="POST">
+            {% csrf_token %}
+            <input type="hidden" name="prompt_type" value="content_structure">
+            <div class="form-group">
+                <textarea name="content" class="form-control">{{ content_structure }}</textarea>
+            </div>
+            <button type="submit" class="btn btn-success">
+                <i class="fas fa-save"></i> Save Content Structure
+            </button>
+        </form>
+    </div>
+</div>
+
+<!-- 5. Content Requirements Tab -->
+<div id="content_requirements" class="tab-content">
+    <div class="card">
+        <div class="card-header">
+            <h2 class="card-title">5. Content Requirements</h2>
+            <span style="color: #718096;">Требования к контенту: объем 800-1200 слов, уникальность, стиль</span>
+        </div>
+        <form method="POST">
+            {% csrf_token %}
+            <input type="hidden" name="prompt_type" value="content_requirements">
+            <div class="form-group">
+                <textarea name="content" class="form-control">{{ content_requirements }}</textarea>
+            </div>
+            <button type="submit" class="btn btn-success">
+                <i class="fas fa-save"></i> Save Content Requirements
+            </button>
+        </form>
+    </div>
+</div>
+
+<!-- 6. Internal Links Tab -->
+<div id="internal_links" class="tab-content">
+    <div class="card">
+        <div class="card-header">
+            <h2 class="card-title">6. Internal Links Rules</h2>
+            <span style="color: #718096;">Правила внутренних ссылок для SEO</span>
+        </div>
+        <form method="POST">
+            {% csrf_token %}
+            <input type="hidden" name="prompt_type" value="internal_links">
+            <div class="form-group">
+                <textarea name="content" class="form-control">{{ internal_links }}</textarea>
+            </div>
+            <button type="submit" class="btn btn-success">
+                <i class="fas fa-save"></i> Save Internal Links
+            </button>
+        </form>
+    </div>
+</div>
+
+<!-- 7. Languages Tab -->
+<div id="language_rules" class="tab-content">
+    <div class="card">
+        <div class="card-header">
+            <h2 class="card-title">7. Languages & URL Rules</h2>
+            <span style="color: #718096;">Список языков и правила URL</span>
+        </div>
+        <form method="POST">
+            {% csrf_token %}
+            <input type="hidden" name="prompt_type" value="language_rules">
+            <div class="form-group">
+                <textarea name="content" class="form-control">{{ language_rules }}</textarea>
+            </div>
+            <button type="submit" class="btn btn-success">
+                <i class="fas fa-save"></i> Save Languages
+            </button>
+        </form>
+    </div>
+</div>
+
+<script>
+function switchTab(tabName) {
+    // Hide all tabs
+    document.querySelectorAll('.tab-content').forEach(tab => {
+        tab.classList.remove('active');
+    });
+    
+    // Remove active class from all tab buttons
+    document.querySelectorAll('.tab').forEach(btn => {
+        btn.classList.remove('active');
+    });
+    
+    // Show selected tab
+    document.getElementById(tabName).classList.add('active');
+    
+    // Add active class to clicked button
+    event.target.closest('.tab').classList.add('active');
+}
+</script>
+{% endblock %}

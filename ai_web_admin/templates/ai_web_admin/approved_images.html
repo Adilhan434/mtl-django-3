@@ -1,0 +1,63 @@
+{% extends "ai_web_admin/base.html" %}
+{% load static %}
+
+{% block title %}Approved Images - MTL Admin{% endblock %}
+
+{% block content %}
+<div class="container mx-auto px-4 py-8">
+    <div class="max-w-6xl mx-auto">
+        <!-- Header -->
+        <div class="flex justify-between items-center mb-8">
+            <div>
+                <h1 class="text-3xl font-bold text-gray-900">Approved Images</h1>
+                <p class="text-gray-600 mt-2">{{ images|length }} images selected</p>
+            </div>
+            <a href="{% url 'ai_web_admin:image_picker' %}" 
+               class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded-lg transition-colors">
+                Add More Images
+            </a>
+        </div>
+
+        <!-- Images Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {% for image in images %}
+            <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                <img src="{{ image.url }}" 
+                     alt="{{ image.keyword }}" 
+                     class="w-full h-48 object-cover">
+                <div class="p-4">
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <div class="text-sm font-semibold text-gray-900">ID: {{ image.id }}</div>
+                            <div class="text-sm text-gray-600">{{ image.keyword|title }}</div>
+                        </div>
+                        <button onclick="copyUrl('{{ image.url }}')" 
+                                class="text-blue-600 hover:text-blue-800 text-sm">
+                            Copy URL
+                        </button>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-span-3 text-center py-12">
+                <p class="text-gray-600 mb-4">No approved images yet</p>
+                <a href="{% url 'ai_web_admin:image_picker' %}" 
+                   class="text-blue-600 hover:underline">
+                    Start selecting images
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<script>
+function copyUrl(url) {
+    navigator.clipboard.writeText(url).then(function() {
+        alert('URL copied to clipboard!');
+    }, function(err) {
+        console.error('Could not copy text: ', err);
+    });
+}
+</script>
+{% endblock %}

@@ -1,0 +1,16 @@
+[Unit]
+Description=Django MTL Web Server
+After=network.target
+
+[Service]
+Type=simple
+User=mtlworld
+Group=mtlworld
+WorkingDirectory=/home/mtlworld
+Environment=PATH=/home/mtlworld/venv/bin
+ExecStart=/home/mtlworld/venv/bin/python manage.py runserver 0.0.0.0:8000
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

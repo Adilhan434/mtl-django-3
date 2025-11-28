@@ -1,0 +1,257 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block extrastyle %}
+<style>
+    .dashboard-container {
+        padding: 20px;
+    }
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        margin-bottom: 30px;
+    }
+    .stat-card {
+        background: white;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        padding: 20px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    .stat-card h3 {
+        margin: 0 0 10px 0;
+        color: #666;
+        font-size: 14px;
+        font-weight: normal;
+    }
+    .stat-card .value {
+        font-size: 32px;
+        font-weight: bold;
+        color: #417690;
+    }
+    .chart-container {
+        background: white;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        padding: 20px;
+        margin-bottom: 20px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    .chart-container h2 {
+        margin-top: 0;
+        color: #417690;
+        border-bottom: 2px solid #417690;
+        padding-bottom: 10px;
+    }
+    table.analytics-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+    table.analytics-table th {
+        background: #f8f8f8;
+        padding: 10px;
+        text-align: left;
+        border-bottom: 2px solid #ddd;
+    }
+    table.analytics-table td {
+        padding: 8px 10px;
+        border-bottom: 1px solid #eee;
+    }
+    table.analytics-table tr:hover {
+        background: #f9f9f9;
+    }
+    .progress-bar {
+        background: #e0e0e0;
+        height: 20px;
+        border-radius: 10px;
+        overflow: hidden;
+        margin-top: 5px;
+    }
+    .progress-fill {
+        background: #417690;
+        height: 100%;
+        transition: width 0.3s ease;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <h1>{{ title }}</h1>
+    <p>Analytics for the last 30 days ({{ start_date|date:"Y-m-d" }} to {{ end_date|date:"Y-m-d" }})</p>
+    
+    <!-- Summary Stats -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <h3>Total Visits</h3>
+            <div class="value">{{ total_visits }}</div>
+        </div>
+        <div class="stat-card">
+            <h3>Unique Visitors</h3>
+            <div class="value">{{ unique_visitors }}</div>
+        </div>
+        <div class="stat-card">
+            <h3>Avg. Time Spent</h3>
+            <div class="value">{{ avg_time_spent }}s</div>
+        </div>
+        <div class="stat-card">
+            <h3>Pages per Visit</h3>
+            <div class="value">{% widthratio total_visits unique_visitors 1 %}</div>
+        </div>
+    </div>
+    
+    <!-- Top Countries -->
+    <div class="chart-container">
+        <h2>Top Countries</h2>
+        <table class="analytics-table">
+            <thead>
+                <tr>
+                    <th>Country</th>
+                    <th>Visits</th>
+                    <th>Percentage</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for country in top_countries %}
+                <tr>
+                    <td><strong>{{ country.country|default:"Unknown" }}</strong></td>
+                    <td>{{ country.count }}</td>
+                    <td>
+                        {% widthratio country.count total_visits 100 %}%
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: {% widthratio country.count total_visits 100 %}%"></div>
+                        </div>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="3">No data available</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    
+    <!-- Top Pages -->
+    <div class="chart-container">
+        <h2>Top Pages</h2>
+        <table class="analytics-table">
+            <thead>
+                <tr>
+                    <th>Page URL</th>
+                    <th>Visits</th>
+                    <th>Percentage</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for page in top_pages %}
+                <tr>
+                    <td>{{ page.page_url|truncatechars:80 }}</td>
+                    <td>{{ page.count }}</td>
+                    <td>
+                        {% widthratio page.count total_visits 100 %}%
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: {% widthratio page.count total_visits 100 %}%"></div>
+                        </div>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="3">No data available</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    
+    <!-- Device Stats -->
+    <div class="chart-container">
+        <h2>Device Breakdown</h2>
+        <table class="analytics-table">
+            <thead>
+                <tr>
+                    <th>Device Type</th>
+                    <th>Visits</th>
+                    <th>Percentage</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for device in device_stats %}
+                <tr>
+                    <td><strong>{{ device.device_type }}</strong></td>
+                    <td>{{ device.count }}</td>
+                    <td>
+                        {% widthratio device.count total_visits 100 %}%
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: {% widthratio device.count total_visits 100 %}%"></div>
+                        </div>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="3">No data available</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    
+    <!-- Browser Stats -->
+    <div class="chart-container">
+        <h2>Top Browsers</h2>
+        <table class="analytics-table">
+            <thead>
+                <tr>
+                    <th>Browser</th>
+                    <th>Visits</th>
+                    <th>Percentage</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for browser in browser_stats %}
+                <tr>
+                    <td>{{ browser.browser|truncatechars:50 }}</td>
+                    <td>{{ browser.count }}</td>
+                    <td>
+                        {% widthratio browser.count total_visits 100 %}%
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: {% widthratio browser.count total_visits 100 %}%"></div>
+                        </div>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="3">No data available</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    
+    <!-- Recent Visitors -->
+    <div class="chart-container">
+        <h2>Recent Visitors (Last 50)</h2>
+        <table class="analytics-table">
+            <thead>
+                <tr>
+                    <th>Time</th>
+                    <th>IP Address</th>
+                    <th>Country</th>
+                    <th>Page</th>
+                    <th>Time Spent</th>
+                    <th>Device</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for visitor in recent_visitors %}
+                <tr>
+                    <td>{{ visitor.visit_time|date:"Y-m-d H:i:s" }}</td>
+                    <td>{{ visitor.ip_address }}</td>
+                    <td>{{ visitor.country|default:"Unknown" }}</td>
+                    <td>{{ visitor.page_url|truncatechars:50 }}</td>
+                    <td>{{ visitor.time_spent }}s</td>
+                    <td>{{ visitor.device_type }}</td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="6">No data available</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

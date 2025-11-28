@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container mx-auto px-4 py-12">
+    <h1 class="text-4xl font-bold text-blue-900 mb-4">Car Shipping Ports Worldwide</h1>
+    <p class="text-xl text-gray-600 mb-12">We provide professional car shipping services to and from major ports across the globe</p>
+
+    {% for continent, ports in ports_by_continent.items %}
+    <section class="mb-12">
+        <h2 class="text-3xl font-bold text-blue-800 mb-6 border-b-2 border-blue-600 pb-2">{{ continent }}</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+            {% for port in ports %}
+            <a href="{% url 'port_page_lang' lang=current_lang_code port_code=port.port_code %}" 
+               class="bg-white border border-gray-200 rounded-lg p-6 hover:shadow-lg hover:border-blue-500 transition-all duration-200">
+                <h3 class="text-lg font-semibold text-blue-900 mb-2">{{ port.port_name }}</h3>
+                <p class="text-sm text-gray-600">{{ port.country }}</p>
+                <span class="inline-block mt-3 text-blue-600 text-sm font-medium">
+                    Learn more →
+                </span>
+            </a>
+            {% endfor %}
+        </div>
+    </section>
+    {% empty %}
+    <div class="text-center py-12">
+        <p class="text-xl text-gray-600">No ports available in this language yet.</p>
+        <p class="text-gray-500 mt-2">Please check back later or switch to English.</p>
+    </div>
+    {% endfor %}
+
+</div>
+{% endblock %}

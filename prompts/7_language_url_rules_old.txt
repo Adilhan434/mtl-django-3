@@ -1,0 +1,200 @@
+# 🌐 ЯЗЫКИ И ПРАВИЛА URL
+
+## СПИСОК ЯЗЫКОВ:
+
+1. English (en) - ОСНОВНОЙ
+2. Ukrainian (uk)
+3. Polish (pl)
+4. German (de)
+5. Uzbek (uz)
+6. Tajik (tg)
+7. Turkmen (tk)
+8. Belarusian (be)
+9. Kazakh (kk)
+10. Russian (ru)
+11. Arabic (ar)
+12. French (fr)
+13. Spanish (es)
+14. Kuwaiti Arabic (ar_kw)
+15. Niger French (fr_ne)
+
+---
+
+## ПРАВИЛА URL:
+
+**1. English (основной язык):**
+- URL БЕЗ префикса: `/ports/baku/`
+- Пример: `https://mtlworld.net/ports/baku/`
+
+**2. Все остальные языки:**
+- URL С префиксом: `/{lang}/ports/baku/`
+- Примеры:
+  - Ukrainian: `/uk/ports/baku/`
+  - Russian: `/ru/ports/baku/`
+  - Polish: `/pl/ports/baku/`
+  - German: `/de/ports/baku/`
+
+**3. НЕ используйте:**
+- ❌ `/en/ports/baku/` (English не нужен префикс)
+- ❌ `/ports/baku/?lang=uk` (не используем параметры)
+
+---
+
+## 🔧 Структура URL:
+
+### Английский (default):
+```
+/{page_type}/{slug}/
+
+Примеры:
+/ports/baku/
+/ports/dubai/
+/ports/jebel_ali/
+/
+/about/
+/contact/
+```
+
+### Другие языки:
+```
+/{lang_code}/{page_type}/{slug}/
+
+Примеры:
+/uk/ports/baku/
+/ru/ports/dubai/
+/pl/ports/jebel_ali/
+/uk/
+/uk/about/
+/uk/contact/
+```
+
+---
+
+## 📋 Список языков:
+
+### Основной:
+- **en** (English) - БЕЗ префикса
+
+### Дополнительные (с префиксом):
+- **uk** (Ukrainian) - /uk/
+- **ru** (Russian) - /ru/
+- **pl** (Polish) - /pl/
+- **ka** (Georgian) - /ka/
+- **uz** (Uzbek) - /uz/
+- **tg** (Tajik) - /tg/
+- **tk** (Turkmen) - /tk/
+- **be** (Belarusian) - /be/
+- **kk** (Kazakh) - /kk/
+- **ar** (Arabic) - /ar/
+- **fr** (French) - /fr/
+- **es** (Spanish) - /es/
+
+---
+
+## ⚙️ Настройки Django:
+
+### urls.py:
+```python
+# English (default) - no prefix
+path('ports/<str:port_code>/', views.port_page_view, name='port_page'),
+
+# Other languages - with prefix
+path('<str:lang>/ports/<str:port_code>/', views.port_page_view, name='port_page_lang'),
+```
+
+### views.py:
+```python
+def port_page_view(request, port_code, lang='en'):
+    # Default language is English
+    if lang is None:
+        lang = 'en'
+    
+    # Get port page for this language
+    port_page = PortPage.objects.get(
+        port_code=port_code,
+        language__code=lang,
+        is_published=True
+    )
+```
+
+---
+
+## 🔗 Генерация ссылок:
+
+### В шаблонах:
+```django
+{% if page.language.code == 'en' %}
+    {# English - no prefix #}
+    <a href="/ports/{{ page.port_code }}/">{{ page.port_name }}</a>
+{% else %}
+    {# Other languages - with prefix #}
+    <a href="/{{ page.language.code }}/ports/{{ page.port_code }}/">{{ page.port_name }}</a>
+{% endif %}
+```
+
+### В админке (View button):
+```django
+{% if page.language.code == 'en' %}
+    <a href="/ports/{{ page.port_code }}/" target="_blank">View</a>
+{% else %}
+    <a href="/{{ page.language.code }}/ports/{{ page.port_code }}/" target="_blank">View</a>
+{% endif %}
+```
+
+---
+
+## ✅ Примеры правильных URL:
+
+### Английский:
+```
+https://mtlworld.net/
+https://mtlworld.net/ports/baku/
+https://mtlworld.net/ports/dubai/
+https://mtlworld.net/ports/jebel_ali/
+https://mtlworld.net/ports/hamburg/
+https://mtlworld.net/about/
+https://mtlworld.net/contact/
+```
+
+### Украинский:
+```
+https://mtlworld.net/uk/
+https://mtlworld.net/uk/ports/baku/
+https://mtlworld.net/uk/ports/dubai/
+https://mtlworld.net/uk/ports/jebel_ali/
+https://mtlworld.net/uk/about/
+https://mtlworld.net/uk/contact/
+```
+
+### Русский:
+```
+https://mtlworld.net/ru/
+https://mtlworld.net/ru/ports/baku/
+https://mtlworld.net/ru/ports/dubai/
+```
+
+---
+
+## 🚫 НИКОГДА НЕ ДЕЛАЙТЕ ТАК:
+
+```
+❌ https://mtlworld.net/en/ports/baku/
+❌ https://mtlworld.net/ports/baku/?lang=en
+❌ https://mtlworld.net/ports/baku/?lang=uk
+❌ /en/ports/baku/
+❌ /ports/baku/?lang=en
+```
+
+---
+
+## 📌 ЗАПОМНИТЕ:
+
+1. **Английский = БЕЗ префикса**
+2. **Другие языки = С префиксом /{lang_code}/**
+3. **НЕ используйте ?lang= параметры**
+4. **Английский - основной язык сайта**
+
+---
+
+**Дата создания:** 2025-11-09
+**Важность:** КРИТИЧЕСКАЯ ⚠️

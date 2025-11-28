@@ -1,0 +1,84 @@
+{% extends 'ai_web_admin/base.html' %}
+
+{% block title %}Create User - AI Web System{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header">
+        <h1 class="card-title"><i class="fas fa-user-plus"></i> Create New User</h1>
+        <a href="{% url 'ai_web_admin:users' %}" class="btn btn-secondary">
+            <i class="fas fa-arrow-left"></i> Back to Users
+        </a>
+    </div>
+</div>
+
+<form method="POST">
+    {% csrf_token %}
+    
+    <div class="card">
+        <div class="card-header">
+            <h2 class="card-title">User Information</h2>
+        </div>
+        
+        <div class="form-group">
+            <label class="form-label">Username <span style="color: red;">*</span></label>
+            <input type="text" name="username" class="form-control" required>
+        </div>
+        
+        <div class="form-group">
+            <label class="form-label">Email</label>
+            <input type="email" name="email" class="form-control">
+        </div>
+        
+        <div class="form-group">
+            <label class="form-label">First Name</label>
+            <input type="text" name="first_name" class="form-control">
+        </div>
+        
+        <div class="form-group">
+            <label class="form-label">Last Name</label>
+            <input type="text" name="last_name" class="form-control">
+        </div>
+        
+        <div class="form-group">
+            <label class="form-label">Password <span style="color: red;">*</span></label>
+            <input type="password" name="password" class="form-control" required>
+        </div>
+        
+        <div class="form-group">
+            <label class="form-label">Confirm Password <span style="color: red;">*</span></label>
+            <input type="password" name="password_confirm" class="form-control" required>
+        </div>
+        
+        <div class="form-group">
+            <label class="form-label">
+                <input type="checkbox" name="is_active" checked>
+                Active
+            </label>
+        </div>
+        
+        <div class="form-group">
+            <label class="form-label">
+                <input type="checkbox" name="is_staff">
+                Staff Status (can access admin)
+            </label>
+        </div>
+        
+        <div class="form-group">
+            <label class="form-label">
+                <input type="checkbox" name="is_superuser">
+                Superuser Status (full permissions)
+            </label>
+        </div>
+    </div>
+    
+    <div style="display: flex; gap: 1rem;">
+        <button type="submit" class="btn btn-success">
+            <i class="fas fa-user-plus"></i> Create User
+        </button>
+        <a href="{% url 'ai_web_admin:users' %}" class="btn btn-secondary">
+            <i class="fas fa-times"></i> Cancel
+        </a>
+    </div>
+</form>
+{% endblock %}

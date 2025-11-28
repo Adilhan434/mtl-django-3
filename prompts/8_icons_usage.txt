@@ -1,0 +1,181 @@
+# 🎨 FONT AWESOME ICONS USAGE GUIDE
+
+## ✅ CRITICAL: ALWAYS USE ICONS IN CONTENT!
+
+**You MUST include Font Awesome icons in your content!**
+**Icons make content more professional and engaging!**
+
+---
+
+## 📋 HOW TO USE ICONS:
+
+### Format:
+```html
+<i class="fa-solid fa-ICON-NAME"></i> Your text here
+```
+
+### Examples:
+```html
+<i class="fa-solid fa-ship"></i> 30+ years of experience
+<i class="fa-solid fa-shield"></i> Full insurance coverage
+<i class="fa-solid fa-truck"></i> Door-to-door service
+<i class="fa-solid fa-dollar-sign"></i> Competitive pricing
+<i class="fa-solid fa-clock"></i> Fast delivery
+<i class="fa-solid fa-phone"></i> 24/7 support
+```
+
+---
+
+## 🚢 SHIPPING & TRANSPORT ICONS:
+
+**Most Used:**
+- `fa-ship` - Shipping, ocean freight
+- `fa-truck` - Trucking, delivery
+- `fa-anchor` - Port, maritime
+- `fa-container-storage` - Container shipping
+- `fa-box` - Package, cargo
+- `fa-pallet` - Freight, logistics
+- `fa-plane` - Air freight
+- `fa-train` - Rail transport
+- `fa-car` - Car shipping
+- `fa-motorcycle` - Motorcycle shipping
+- `fa-bicycle` - Bike transport
+- `fa-trailer` - Trailer shipping
+
+**Vehicles:**
+- `fa-car-side` - Vehicle
+- `fa-van-shuttle` - Van
+- `fa-truck-pickup` - Pickup truck
+- `fa-truck-monster` - Heavy truck
+- `fa-tractor` - Tractor
+- `fa-caravan` - RV, camper
+
+---
+
+## ✅ SERVICE & FEATURES ICONS:
+
+**Quality & Trust:**
+- `fa-shield` - Insurance, protection
+- `fa-shield-halved` - Security
+- `fa-certificate` - Certified
+- `fa-award` - Award winning
+- `fa-medal` - Excellence
+- `fa-star` - Rating, quality
+- `fa-trophy` - Best service
+
+**Support & Service:**
+- `fa-headset` - Customer support
+- `fa-phone` - Phone support
+- `fa-envelope` - Email contact
+- `fa-comments` - Chat support
+- `fa-user-tie` - Professional service
+- `fa-handshake` - Partnership
+
+**Speed & Efficiency:**
+- `fa-clock` - Fast service
+- `fa-stopwatch` - Quick delivery
+- `fa-bolt` - Express shipping
+- `fa-rocket` - Super fast
+- `fa-gauge-high` - High speed
+
+**Money & Pricing:**
+- `fa-dollar-sign` - Pricing
+- `fa-money-bill` - Payment
+- `fa-coins` - Affordable
+- `fa-credit-card` - Payment methods
+- `fa-piggy-bank` - Save money
+- `fa-chart-line` - Best rates
+
+---
+
+## 📍 LOCATION & TRACKING ICONS:
+
+- `fa-location-dot` - Location, port
+- `fa-map-marker-alt` - Destination
+- `fa-map` - Route, map
+- `fa-globe` - International
+- `fa-compass` - Navigation
+- `fa-route` - Shipping route
+- `fa-map-location-dot` - Tracking
+- `fa-satellite-dish` - GPS tracking
+
+---
+
+## 📦 PROCESS & DOCUMENTS ICONS:
+
+- `fa-list-check` - Checklist
+- `fa-file-contract` - Contract
+- `fa-file-invoice` - Invoice
+- `fa-clipboard-check` - Verification
+- `fa-stamp` - Customs
+- `fa-passport` - Documentation
+- `fa-signature` - Sign documents
+
+---
+
+## 🎯 USAGE RULES:
+
+### ✅ DO:
+1. Use icons in bullet lists
+2. Use icons in H2/H3 sections
+3. Use 1 icon per benefit/feature
+4. Use relevant icons (ship for shipping, truck for delivery)
+5. Use at least 6-10 icons per page
+
+### ❌ DON'T:
+1. Don't use emojis (use Font Awesome icons instead)
+2. Don't use too many icons in one line
+3. Don't use irrelevant icons
+4. Don't forget to close the `<i>` tag
+
+---
+
+## 📝 EXAMPLE USAGE IN CONTENT:
+
+### Why Choose MTL?
+
+<i class="fa-solid fa-ship"></i> **30+ Years Experience** - Professional car shipping since 1990
+
+<i class="fa-solid fa-shield"></i> **Full Insurance** - Comprehensive coverage for your vehicle
+
+<i class="fa-solid fa-truck"></i> **Door-to-Door Service** - We pick up and deliver to your location
+
+<i class="fa-solid fa-dollar-sign"></i> **Competitive Rates** - Best prices without compromising quality
+
+<i class="fa-solid fa-clock"></i> **Fast Delivery** - Quick and reliable shipping times
+
+<i class="fa-solid fa-phone"></i> **24/7 Support** - Customer service always available
+
+### Shipping Methods
+
+#### <i class="fa-solid fa-box"></i> Container Shipping (20ft/40ft)
+
+Most secure method for your vehicle...
+
+#### <i class="fa-solid fa-ship"></i> RoRo Shipping
+
+Cost-effective option for standard vehicles...
+
+### Shipping Process
+
+1. <i class="fa-solid fa-clipboard-check"></i> **Get Quote** - Request free quote online
+2. <i class="fa-solid fa-file-contract"></i> **Book Shipment** - Confirm your booking
+3. <i class="fa-solid fa-truck"></i> **Pickup** - We collect your vehicle
+4. <i class="fa-solid fa-ship"></i> **Ship** - Vehicle transported safely
+5. <i class="fa-solid fa-location-dot"></i> **Deliver** - Receive at destination
+
+---
+
+## 🎨 ICON COLORS (Optional):
+
+You can add colors using inline styles:
+
+```html
+<i class="fa-solid fa-ship" style="color: #3b82f6;"></i> Blue ship
+<i class="fa-solid fa-shield" style="color: #10b981;"></i> Green shield
+<i class="fa-solid fa-dollar-sign" style="color: #f59e0b;"></i> Orange dollar
+```
+
+---
+
+**REMEMBER: ALWAYS USE ICONS! They make content professional and engaging!**

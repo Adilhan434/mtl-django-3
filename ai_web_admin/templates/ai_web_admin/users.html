@@ -1,0 +1,77 @@
+{% extends 'ai_web_admin/base.html' %}
+
+{% block title %}Users - AI Web System{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header">
+        <h1 class="card-title"><i class="fas fa-users"></i> Users Management</h1>
+        <a href="{% url 'ai_web_admin:user_create' %}" class="btn btn-success">
+            <i class="fas fa-user-plus"></i> Create New User
+        </a>
+    </div>
+</div>
+
+<div class="card">
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Username</th>
+                    <th>Email</th>
+                    <th>Staff</th>
+                    <th>Superuser</th>
+                    <th>Active</th>
+                    <th>Date Joined</th>
+                    <th>Last Login</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for user in users %}
+                <tr>
+                    <td>{{ user.id }}</td>
+                    <td><strong>{{ user.username }}</strong></td>
+                    <td>{{ user.email|default:"—" }}</td>
+                    <td>
+                        {% if user.is_staff %}
+                            <span class="badge badge-success"><i class="fas fa-check"></i></span>
+                        {% else %}
+                            <span class="badge badge-danger"><i class="fas fa-times"></i></span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if user.is_superuser %}
+                            <span class="badge badge-success"><i class="fas fa-crown"></i></span>
+                        {% else %}
+                            <span class="badge badge-danger"><i class="fas fa-times"></i></span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if user.is_active %}
+                            <span class="badge badge-success">Active</span>
+                        {% else %}
+                            <span class="badge badge-danger">Inactive</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ user.date_joined|date:"Y-m-d H:i" }}</td>
+                    <td>{{ user.last_login|date:"Y-m-d H:i"|default:"Never" }}</td>
+                    <td>
+                        <a href="{% url 'ai_web_admin:user_edit' user.id %}" class="btn btn-primary" style="padding: 0.25rem 0.75rem; font-size: 0.85rem;">
+                            <i class="fas fa-edit"></i> Edit
+                        </a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="9" style="text-align: center; color: #a0aec0; padding: 2rem;">
+                        No users found
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

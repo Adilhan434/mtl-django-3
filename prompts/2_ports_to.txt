@@ -1,0 +1,160 @@
+# 🌍 КУДА ДОСТАВЛЯЕМ (Destination Ports)
+
+## Список портов назначения:
+
+Abu Dhabi
+Algeciras
+Amman
+Antwerp
+Aqaba
+Ashdod
+Astrakhan
+Auckland
+Baku
+Balboa
+Bangkok
+Barcelona
+Batumi
+Beirut
+Belawan
+Bremerhaven
+Brisbane
+Buenos Aires
+Busan
+Callao
+Cartagena
+Cebu
+Chennai
+Chornomorsk
+Colombo
+Constanta
+Cuxhaven
+Dalian
+Dammam
+Doha
+Dubai
+Durban
+Felixstowe
+Fortaleza
+Fos-Sur-Mer
+Fremantle
+Fujairah
+Fuzhou
+Gdansk
+Gdynia
+Genoa
+Guangzhou
+Haifa
+Haiphong
+Halifax
+Hambantota
+Hamburg
+Helsinki
+Ho Chi Minh City
+Hong Kong
+Houston
+Illichivsk
+Istanbul
+Izmir
+Jakarta
+Jebel Ali
+Jeddah
+Kaliningrad
+Kaohsiung
+Khor Fakkan
+Kingston
+Klaipeda
+Kobe
+Kuwait
+La Spezia
+Laem Chabang
+Lazaro Cardenas
+Le Havre
+Lima
+Limassol
+Liepaja
+Long Beach
+Los Angeles
+Lyttelton
+Manila
+Manzanillo
+Marseille
+Melbourne
+Mersin
+Miami
+Milan
+Mombasa
+Montevideo
+Montreal
+Mumbai
+Muscat
+Nagoya
+New Orleans
+New York
+Newark
+Nhava Sheva
+Ningbo
+Novorossiysk
+Oakland
+Odessa
+Osaka
+Panama
+Pasir Gudang
+Piraeus
+Port Chalmers
+Port Kelang
+Port Of Spain
+Port Said
+Port Sudan
+Poti
+Prince Rupert
+Qingdao
+Riga
+Rio De Janeiro
+Rotterdam
+Salalah
+Salvador
+San Antonio
+San Pedro
+Santiago
+Santos
+Savannah
+Savona
+Seattle
+Seoul
+Shanghai
+Sharjah
+Shenzhen
+Shimizu
+Singapore
+Sohar
+Southampton
+St Petersburg
+Suape
+Suez Canal
+Surabaya
+Sydney
+Taichung
+Taipei
+Tallinn
+Tampico
+Tangier
+Thessaloniki
+Tianjin
+Tokyo
+Trabzon
+Tripoli
+Tuapse
+Umm Qasr
+Valencia
+Valparaiso
+Vancouver
+Varna
+Veracruz
+Vladivostok
+Vostochny
+Wellington
+Wilhelmshaven
+Xiamen
+Yanbu
+Yokohama

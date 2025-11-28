@@ -1,0 +1,118 @@
+# Content Generation Prompt for Port Pages
+
+## Instructions for AI Content Generation
+
+Generate unique, SEO-optimized content for car shipping services to/from [PORT_NAME].
+
+### Content Structure:
+
+1. **Page Title**: "Car Shipping to/from [PORT_NAME] | Marine Transport Logistics"
+
+2. **Meta Description** (150-160 characters):
+   "Professional car shipping services to/from [PORT_NAME]. Reliable container & RoRo transport. Get instant quote. Track your vehicle 24/7."
+
+3. **H1 Heading**: "Car Shipping Services to/from [PORT_NAME]"
+
+4. **Introduction** (150-200 words):
+   - Introduce MTL's services for [PORT_NAME]
+   - Mention reliability, experience, and professionalism
+   - Include primary keywords naturally
+   - Highlight unique selling points
+
+5. **Why Choose MTL for [PORT_NAME] Shipping** (200-250 words):
+   - Competitive pricing
+   - Door-to-door service
+   - Full insurance coverage
+   - Real-time tracking
+   - Expert customs clearance
+   - 24/7 customer support
+
+6. **Shipping Methods** (150-200 words):
+   - Container Shipping (20ft/40ft)
+   - RoRo (Roll-on/Roll-off)
+   - Consolidated shipping
+   - Explain benefits of each method
+
+7. **About [PORT_NAME]** (200-250 words):
+   - Port location and importance
+   - Main shipping routes
+   - Port facilities
+   - Connection to major cities
+   - Strategic importance for car shipping
+
+8. **Shipping Process** (200-250 words):
+   - Step 1: Request quote
+   - Step 2: Vehicle preparation
+   - Step 3: Documentation
+   - Step 4: Pick-up and transport to port
+   - Step 5: Customs clearance
+   - Step 6: Ocean freight
+   - Step 7: Destination port clearance
+   - Step 8: Final delivery
+
+9. **Required Documents** (100-150 words):
+   - Bill of Lading
+   - Title/Ownership documents
+   - Photo ID
+   - Export/Import permits
+   - Insurance certificate
+
+10. **Frequently Asked Questions** (300-400 words):
+    - How much does it cost to ship a car to [PORT_NAME]?
+    - How long does shipping take?
+    - Is my vehicle insured during transport?
+    - Can I ship personal items in the car?
+    - What condition should my car be in?
+    - How do I track my shipment?
+
+### IMPO⚠️ CRITICAL DESIGN REQUIREMENTS:
+1. DO NOT include contact forms in the content - forms are in the header
+2. DO NOT add phone numbers in the content - phone is in the header
+3. DO NOT create "Call to Action" sections with buttons - navigation is in header
+4. DO NOT add separate contact columns or blocks
+5. The page uses EXISTING header and footer from the main site
+6. Focus ONLY on informational content about the port and shipping services
+
+🔗 INTERNAL LINKING REQUIREMENTS (VERY IMPORTANT):
+1. When mentioning "get a quote" or "request quote" - link to homepage: "/"
+2. When mentioning "contact us" - link to homepage contact section: "/#visit-office"
+3. Mention popular US origin ports: New York, Houston, Savannah, Los Angeles, Long Beach
+4. Link to other port pages when relevant (e.g., "We also ship to Dubai, Shanghai, Rotterdam")
+5. Create natural flow between pages for better SEO and user experience
+6. Use anchor text with keywords (e.g., "car shipping to Dubai" not just "click here")
+
+📸 CONTENT REQUIREMENTS:
+1. Content length: approximately 1000 words (not too long, not too short)
+2. Each page MUST be 100% UNIQUE - never duplicate content between ports
+3. Include port-specific details and characteristics
+4. Mention regional specifics and local market conditions
+5. Add relevant statistics and facts about the port
+6. Include information about nearby cities and regions served naturally
+- Use semantic variations
+- Add internal links to other port pages
+- Include location-specific information
+- Maintain 2-3% keyword density
+- Use proper heading hierarchy (H1, H2, H3)
+- Write in active voice
+- Keep sentences concise and readable
+- Target 1000 words total
+
+### SEO Requirements:
+- Use [PORT_NAME] 8-12 times throughout content
+- Include related keywords naturally
+- Use semantic variations
+- Add internal links to other port pages
+- Include location-specific information
+- Maintain 2-3% keyword density
+- Use proper heading hierarchy (H1, H2, H3)
+- Keep sentences concise and readable
+- Target 1500-2000 words total
+
+### Tone and Style:
+- Professional yet approachable
+- Informative and helpful
+- Build trust and credibility
+- Focus on customer benefits
+- Use clear, simple language
+- Avoid jargon when possible
+- Include specific details and facts

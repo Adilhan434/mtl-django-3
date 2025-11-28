@@ -1,0 +1,43 @@
+# ============================================
+# ПЕРЕМЕННЫЕ ОКРУЖЕНИЯ ДЛЯ БЭК-ЕНДА (DEBIAN)
+# ============================================
+# Файл: /home/mtlworld/.env
+# 
+# ⚠️ ВАЖНО: Этот файл содержит СЕКРЕТНЫЕ данные!
+# НЕ копируйте его на хостинг (фронт-енд)!
+
+# Django настройки
+DJANGO_SECRET_KEY=your-super-secret-key-here-change-this-in-production
+DEBUG=False
+ALLOWED_HOSTS=mtlworld.net,www.mtlworld.net,YYY.YYY.YYY.YYY
+
+# База данных PostgreSQL
+DB_ENGINE=django.db.backends.postgresql
+DB_NAME=mtl_production
+DB_USER=mtl_user
+DB_PASSWORD=mtl_secure_pass_2025
+DB_HOST=localhost
+DB_PORT=5432
+
+# Email настройки (для отправки писем с форм)
+EMAIL_BACKEND=django.core.mail.backends.smtp.EmailBackend
+EMAIL_HOST=smtp.gmail.com
+EMAIL_PORT=587
+EMAIL_USE_TLS=True
+EMAIL_HOST_USER=your-email@gmail.com
+EMAIL_HOST_PASSWORD=your-app-password
+DEFAULT_FROM_EMAIL=noreply@mtlworld.net
+CONTACT_EMAIL_RECIPIENT=support@mtlworld.com
+
+# AI сервис (если используется)
+AI_API_KEY=your-ai-api-key-here
+AI_SERVICE_URL=http://localhost:5000
+
+# Безопасность
+CSRF_TRUSTED_ORIGINS=https://mtlworld.net,https://www.mtlworld.net
+SECURE_PROXY_SSL_HEADER=HTTP_X_FORWARDED_PROTO,https
+
+# Социальные сети
+FACEBOOK_URL=https://www.facebook.com/MarineTransportLogistics/
+INSTAGRAM_URL=https://www.instagram.com/mtlshipping/
+TELEGRAM_URL=https://t.me/Mtlworld_bot
